@@ -5,4 +5,6 @@ streamlit>=1.38
 python-dotenv>=1.0
 tqdm>=4.66
 fastapi>=0.115
+# opentelemetry 1.46 changed _logs.get_logger; FastAPI telemetry then returns 500 on every request.
+opentelemetry-api<1.46
 uvicorn>=0.30
