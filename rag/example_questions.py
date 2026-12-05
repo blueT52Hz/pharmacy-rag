@@ -1,7 +1,7 @@
-"""Câu hỏi gợi ý dùng chung cho Streamlit (app.py) và API (api.py)."""
+"""Câu hỏi gợi ý trả về ở GET /info."""
 
 EXAMPLE_QUESTIONS = [
-    "Metformin chống chỉ định với những trường hợp nào?",
-    "Liều dùng ibuprofen 200mg cho người lớn là bao nhiêu?",
-    "Tác dụng phụ thường gặp của amoxicillin là gì?",
+    "APIRAGAN 500 uống cùng rượu được không?",
+    "Paracetamol tương tác với thức ăn nào?",
+    "Thuốc kê đơn là gì?",
 ]
