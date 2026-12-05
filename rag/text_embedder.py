@@ -23,3 +23,10 @@ class TextEmbedder:
 
     def embed_query(self, text: str) -> list[float]:
         return self._encode([text], "query: ", 1)[0]
+
+    def count_query_tokens(self, text: str) -> int:
+        """Số token model thực sự đọc khi embed câu hỏi: gồm tiền tố e5, cắt theo độ dài tối đa."""
+        if self.uses_e5_prefix:
+            text = f"query: {text}"
+        encoded = self.model.tokenizer(text, truncation=True, max_length=self.model.max_seq_length)
+        return len(encoded["input_ids"])

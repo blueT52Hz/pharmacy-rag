@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from rag.config import RAG_API_HOST, RAG_API_PORT, RAG_INTERNAL_KEY, TOP_K
 from rag.example_questions import EXAMPLE_QUESTIONS
 from rag.rag_pipeline import RagPipeline, RetrievedChunk
+from rag.usage_record import UsageRecord
 
 logger = logging.getLogger("base-rag.api")
 
@@ -89,17 +90,22 @@ def chat(req: ChatRequest) -> StreamingResponse:
 
     # Generator đồng bộ: Starlette chạy nó trong threadpool nên embed/LLM không chặn event loop.
     def events() -> Iterator[str]:
+        usage: list[UsageRecord] = []  # token / chi phí từng lời gọi mô hình của lượt này
+
+        def used() -> list[dict]:
+            return [record.to_dict() for record in usage]
+
         try:
             yield sse("status", {"stage": "retrieve", "label": "Đang tìm đoạn nhãn thuốc liên quan..."})
-            chunks = pipeline.retrieve(question, top_k)
+            chunks = pipeline.retrieve(question, top_k, usage)
             yield sse("sources", {"sources": [to_source(c) for c in chunks]})
             yield sse("status", {"stage": "generate", "label": "Đang soạn câu trả lời..."})
-            for text in pipeline.stream_answer(question, chunks):
+            for text in pipeline.stream_answer(question, chunks, usage):
                 yield sse("delta", {"text": text})
-            yield sse("done", {"answerId": None})
-        except Exception:  # lỗi mạng / API key / model slug sai — không lộ chi tiết ra FE
+            yield sse("done", {"answerId": None, "usage": used()})
+        except Exception:  # lỗi mạng / API key / model slug sai - không lộ chi tiết ra FE
             logger.exception("Lỗi khi trả lời câu hỏi")
-            yield sse("error", {"message": "Trợ lý gặp lỗi khi trả lời. Kiểm tra log server RAG."})
+            yield sse("error", {"message": "Trợ lý gặp lỗi khi trả lời. Kiểm tra log server RAG.", "usage": used()})
 
     return StreamingResponse(
         events(),
