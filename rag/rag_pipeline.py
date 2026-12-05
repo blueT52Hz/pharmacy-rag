@@ -1,51 +1,54 @@
-"""Pipeline baseline: embed câu hỏi -> top-k Chroma -> lấy text từ SQLite -> LLM trả lời."""
+"""Pipeline trả lời: nhận diện thuốc -> hybrid search Qdrant -> chèn chunk tổng quan -> LLM."""
 import logging
+import time
 from dataclasses import dataclass
 from typing import Iterator
 
-from rag.chroma_vector_store import get_collection, query_similar
+from qdrant_client import QdrantClient
+
 from rag.config import EMBEDDING_MODEL
+from rag.corpus_meta_store import read_meta
+from rag.drug_mention_detector import build_drug_filter, detect_drugs
+from rag.hybrid_retriever import HybridRetriever, RetrievedChunk
 from rag.openrouter_llm_client import stream_chat
-from rag.sqlite_drug_store import count_drugs, fetch_chunks_with_drug, open_connection
-from rag.text_chunker import SECTION_LABELS
+from rag.section_labels import section_label
+from rag.system_prompt import NO_CONTEXT_ANSWER, SYSTEM_PROMPT
 from rag.text_embedder import TextEmbedder
 from rag.usage_record import UsageRecord
 
-logger = logging.getLogger("base-rag.pipeline")
-
-SYSTEM_PROMPT = """Bạn là trợ lý tra cứu thông tin thuốc cho nhà thuốc.
-Quy tắc:
-- Chỉ trả lời dựa trên phần NGỮ CẢNH được cung cấp (trích từ nhãn thuốc; có thể là tiếng Việt hoặc tiếng Anh).
-- Luôn trả lời bằng tiếng Việt, rõ ràng, có cấu trúc; giữ nguyên tên thuốc, hoạt chất, liều và đơn vị.
-- Ghi số nguồn dạng [1], [2] ngay sau ý lấy từ nguồn đó.
-- Nếu ngữ cảnh không đủ để trả lời, nói rõ "Không tìm thấy thông tin này trong dữ liệu" và không được bịa.
-- Nếu các nguồn thuộc nhiều sản phẩm / nhà sản xuất khác nhau, nêu rõ thông tin thuộc sản phẩm nào.
-- Kết thúc bằng một câu lưu ý: thông tin chỉ để tham khảo, cần hỏi ý kiến bác sĩ hoặc dược sĩ."""
-
-NO_CONTEXT_ANSWER = "Không tìm thấy đoạn dữ liệu nào liên quan. Hãy kiểm tra lại chỉ mục (build_index.py)."
+logger = logging.getLogger("pharmacy-rag.pipeline")
+META_CACHE_SECONDS = 30
 
 
 @dataclass
-class RetrievedChunk:
-    chunk_id: str
-    ndc: str
-    ten_thuoc: str
-    nha_san_xuat: str
-    ke_don: str
-    section_label: str
-    text: str
-    score: float  # độ tương đồng cosine (1 - distance)
+class RetrievalResult:
+    chunks: list[RetrievedChunk]
+    corpus_version: str
+    notes: list[str]
+
+
+class CorpusNotReady(Exception):
+    """Chưa có `corpus_meta`: kho kiến thức chưa build xong lần đầu."""
 
 
 class RagPipeline:
-    def __init__(self):
-        self.embedder = TextEmbedder(EMBEDDING_MODEL)
-        self.collection = get_collection()
+    def __init__(self, client: QdrantClient, embedder: TextEmbedder):
+        self.client = client
+        self.embedder = embedder
+        self.retriever = HybridRetriever(client, embedder)
+        self._meta: dict | None = None
+        self._meta_read_at = 0.0
+
+    def meta(self) -> dict | None:
+        # Chỉ cache khi đã có corpus, để lần build đầu xong là dùng được ngay.
+        if self._meta is None or time.monotonic() - self._meta_read_at > META_CACHE_SECONDS:
+            self._meta = read_meta(self.client)
+            self._meta_read_at = time.monotonic()
+        return self._meta
 
     def stats(self) -> dict:
-        with open_connection() as conn:
-            drugs = count_drugs(conn)
-        return {"drugs": drugs, "chunks": self.collection.count()}
+        meta = self.meta()
+        return {key: meta["stats"][key] if meta else 0 for key in ("drugs", "chunks")}
 
     def _embedding_usage(self, question: str) -> UsageRecord:
         # Model chạy local nên không tốn tiền.
@@ -57,51 +60,41 @@ class RagPipeline:
             cost_usd=0.0,
         )
 
-    def retrieve(self, question: str, top_k: int, usage: list[UsageRecord] | None = None) -> list[RetrievedChunk]:
-        vector = self.embedder.embed_query(question)
+    def retrieve(self, question: str, top_k: int, usage: list[UsageRecord] | None = None) -> RetrievalResult:
+        meta = self.meta()
+        if meta is None:
+            raise CorpusNotReady()
         if usage is not None:
             try:
                 usage.append(self._embedding_usage(question))
             except Exception:  # đếm token hỏng không được làm hỏng việc trả lời
                 logger.warning("Không đếm được token embedding", exc_info=True)
-        hits = query_similar(self.collection, vector, top_k)
-        with open_connection() as conn:
-            rows = fetch_chunks_with_drug(conn, [chunk_id for chunk_id, _ in hits])
-        results: list[RetrievedChunk] = []
-        for chunk_id, distance in hits:
-            row = rows.get(chunk_id)
-            if row is None:  # vector còn nhưng SQLite thiếu (chỉ mục lệch) -> bỏ qua
-                continue
-            results.append(
-                RetrievedChunk(
-                    chunk_id=chunk_id,
-                    ndc=row["ndc"],
-                    ten_thuoc=row["ten_thuoc"],
-                    nha_san_xuat=row["nha_san_xuat"],
-                    ke_don=row["ke_don"],
-                    section_label=SECTION_LABELS.get(row["section"], row["section"]),
-                    text=row["text"],
-                    score=1.0 - distance,
-                )
-            )
-        return results
+        detected = detect_drugs(question, self.retriever)
+        found = self.retriever.search(question, top_k, build_drug_filter(detected))
+        # Tổng quan của thuốc được hỏi luôn đứng đầu, để AI thấy dòng "Chưa có dữ liệu trong corpus".
+        overviews = self.retriever.overview_chunks([drug["drug_id"] for drug in detected.drugs])
+        by_id = {chunk.chunk_id: chunk for chunk in found}
+        merged = {chunk.chunk_id: by_id.get(chunk.chunk_id, chunk) for chunk in overviews}
+        for chunk in found:
+            merged.setdefault(chunk.chunk_id, chunk)
+        return RetrievalResult(list(merged.values()), meta["currentVersion"], detected.notes)
 
     @staticmethod
-    def build_messages(question: str, chunks: list[RetrievedChunk]) -> list[dict]:
-        context = "\n\n".join(
-            f"[{i}] {c.ten_thuoc} (NDC {c.ndc}, NSX: {c.nha_san_xuat}, kê đơn: {c.ke_don})\n{c.text}"
-            for i, c in enumerate(chunks, start=1)
-        )
-        user_content = f"NGỮ CẢNH:\n{context}\n\nCÂU HỎI: {question}"
+    def build_messages(question: str, result: RetrievalResult) -> list[dict]:
+        sources = [
+            f"[{number}] {chunk.title} · {section_label(chunk.section)}\n{chunk.text}"
+            for number, chunk in enumerate(result.chunks, start=1)
+        ]
+        context = "\n\n".join([*result.notes, *sources])
         return [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_content},
+            {"role": "user", "content": f"NGỮ CẢNH:\n{context}\n\nCÂU HỎI: {question}"},
         ]
 
     def stream_answer(
-        self, question: str, chunks: list[RetrievedChunk], usage: list[UsageRecord] | None = None
+        self, question: str, result: RetrievalResult, usage: list[UsageRecord] | None = None
     ) -> Iterator[str]:
-        if not chunks:
+        if not result.chunks:
             yield NO_CONTEXT_ANSWER
             return
-        yield from stream_chat(self.build_messages(question, chunks), usage)
+        yield from stream_chat(self.build_messages(question, result), usage)
