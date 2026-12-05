@@ -1,4 +1,5 @@
 """Pipeline baseline: embed câu hỏi -> top-k Chroma -> lấy text từ SQLite -> LLM trả lời."""
+import logging
 from dataclasses import dataclass
 from typing import Iterator
 
@@ -8,6 +9,9 @@ from rag.openrouter_llm_client import stream_chat
 from rag.sqlite_drug_store import count_drugs, fetch_chunks_with_drug, open_connection
 from rag.text_chunker import SECTION_LABELS
 from rag.text_embedder import TextEmbedder
+from rag.usage_record import UsageRecord
+
+logger = logging.getLogger("base-rag.pipeline")
 
 SYSTEM_PROMPT = """Bạn là trợ lý tra cứu thông tin thuốc cho nhà thuốc.
 Quy tắc:
@@ -43,8 +47,24 @@ class RagPipeline:
             drugs = count_drugs(conn)
         return {"drugs": drugs, "chunks": self.collection.count()}
 
-    def retrieve(self, question: str, top_k: int) -> list[RetrievedChunk]:
-        hits = query_similar(self.collection, self.embedder.embed_query(question), top_k)
+    def _embedding_usage(self, question: str) -> UsageRecord:
+        # Model chạy local nên không tốn tiền.
+        return UsageRecord(
+            kind="embedding",
+            model=EMBEDDING_MODEL,
+            input_tokens=self.embedder.count_query_tokens(question),
+            output_tokens=0,
+            cost_usd=0.0,
+        )
+
+    def retrieve(self, question: str, top_k: int, usage: list[UsageRecord] | None = None) -> list[RetrievedChunk]:
+        vector = self.embedder.embed_query(question)
+        if usage is not None:
+            try:
+                usage.append(self._embedding_usage(question))
+            except Exception:  # đếm token hỏng không được làm hỏng việc trả lời
+                logger.warning("Không đếm được token embedding", exc_info=True)
+        hits = query_similar(self.collection, vector, top_k)
         with open_connection() as conn:
             rows = fetch_chunks_with_drug(conn, [chunk_id for chunk_id, _ in hits])
         results: list[RetrievedChunk] = []
@@ -78,8 +98,10 @@ class RagPipeline:
             {"role": "user", "content": user_content},
         ]
 
-    def stream_answer(self, question: str, chunks: list[RetrievedChunk]) -> Iterator[str]:
+    def stream_answer(
+        self, question: str, chunks: list[RetrievedChunk], usage: list[UsageRecord] | None = None
+    ) -> Iterator[str]:
         if not chunks:
             yield NO_CONTEXT_ANSWER
             return
-        yield from stream_chat(self.build_messages(question, chunks))
+        yield from stream_chat(self.build_messages(question, chunks), usage)

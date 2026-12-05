@@ -61,6 +61,8 @@ Mở http://localhost:8501. Sidebar hiển thị số thuốc / số vector và 
 - BE đặt `RAG_SERVICE_URL=http://127.0.0.1:8790`; `RAG_INTERNAL_KEY` hai bên phải trùng nhau (để trống = không kiểm).
 - `GET /info`, `POST /chat` (stream SSE). Hợp đồng chi tiết: `plans/261105-0118-pos-rag-assistant/design.md` (gốc do-an).
   Bản RAG hoàn chỉnh giữ đúng hợp đồng này thì FE/BE không phải sửa.
+- Sự kiện `done` và `error` kèm `usage`: mỗi lời gọi mô hình một phần tử `{kind: "embedding"|"llm", model, inputTokens, outputTokens, costUsd}` để BE lưu thống kê.
+- `costUsd` lấy từ nhà cung cấp LLM (OpenRouter), không trả thì `null`; embedding chạy local nên bằng 0.
 - Không chạy `build_index.py` khi API đang mở (giống Streamlit).
 
 ## Lưu ý
