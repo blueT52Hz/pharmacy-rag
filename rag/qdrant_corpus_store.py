@@ -11,6 +11,8 @@ SPARSE = "sparse"
 _KEYWORD_FIELDS = ("doc_id", "doc_type", "section", "drug_id", "ddinter_ids", "registration_number")
 _DELETE_BATCH = 500
 _SCROLL_BATCH = 2000
+# Chờ Qdrant merge segment và dựng HNSW. Build 374k chunk trên VPS 4 vCPU mất khoảng 27 phút.
+GREEN_TIMEOUT_S = 2 * 60 * 60
 
 
 def create_client() -> QdrantClient:
@@ -108,7 +110,7 @@ class QdrantCorpusStore:
     def list_collections(self, prefix: str) -> list[str]:
         return [item.name for item in self.client.get_collections().collections if item.name.startswith(prefix)]
 
-    def wait_green(self, collection: str, timeout_s: int = 1800) -> None:
+    def wait_green(self, collection: str, timeout_s: int = GREEN_TIMEOUT_S) -> None:
         deadline = time.monotonic() + timeout_s
         while self.client.get_collection(collection).status != models.CollectionStatus.GREEN:
             if time.monotonic() > deadline:
