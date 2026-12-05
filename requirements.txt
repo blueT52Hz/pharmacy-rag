@@ -1,10 +1,9 @@
-chromadb>=0.5,<2
 sentence-transformers>=3.0
+numpy>=1.26
+# Cùng minor với image qdrant/qdrant:v1.20.x trong docker compose.
+qdrant-client==1.20.0
+boto3>=1.36
 openai>=1.40
-streamlit>=1.38
 python-dotenv>=1.0
-tqdm>=4.66
 fastapi>=0.115
-# opentelemetry 1.46 changed _logs.get_logger; FastAPI telemetry then returns 500 on every request.
-opentelemetry-api<1.46
 uvicorn>=0.30

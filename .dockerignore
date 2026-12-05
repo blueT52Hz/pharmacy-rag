@@ -7,6 +7,8 @@ venv
 __pycache__
 **/__pycache__
 *.pyc
-storage/*.log
+storage/
+data/
+*.ipynb
 *.log
 plans
