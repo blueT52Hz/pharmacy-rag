@@ -10,6 +10,7 @@ câu hỏi -> nhận diện thuốc -> hybrid search (dense + BM25, RRF) -> LLM 
 - **Embedding:** `intfloat/multilingual-e5-small`, khoá theo revision, chạy local.
 - **Kho vector:** Qdrant; point `corpus_meta` ghi model, tham số và phiên bản đang phục vụ.
 - **Phiên bản corpus:** `YYYYMMDD-HHmmss` (giờ Việt Nam), do backend cấp khi export.
+- **Cấu trúc `rag/`:** `settings/` (nạp YAML, prompt), `retrieval/` (hybrid search, rerank, pipeline), `chat/` (vòng gọi tool, LLM, SSE), `corpus/` (chunk, kho Qdrant/MinIO), `reindex/` (job reindex, build offline, nạp vector), cùng `config.py` (biến môi trường) và `tools/`.
 
 ## 1. Cài đặt
 
@@ -45,15 +46,25 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 
 | Lệnh | Việc |
 |---|---|
-| `python -m rag.reindex_job --latest` | Cập nhật từng phần theo bản export mới nhất |
-| `python -m rag.reindex_job --version <V> --full` | Build lại toàn bộ trên máy này (CPU, mất nhiều giờ) |
-| `python -m rag.offline_build --input documents.jsonl.gz --export-json export.json --device cuda` | Build vector ở máy khác (Colab GPU), ra `vectors-<V>.tar.gz` |
-| `python -m rag.import_vectors --file vectors-<V>.tar.gz` | Nạp file trên vào Qdrant; từ chối khi lệch export, cấu hình hoặc vector |
+| `python -m rag.reindex.reindex_job --latest` | Cập nhật từng phần theo bản export mới nhất |
+| `python -m rag.reindex.reindex_job --version <V> --full` | Build lại toàn bộ trên máy này (CPU, mất nhiều giờ) |
+| `python -m rag.reindex.offline_build --input documents.jsonl.gz --export-json export.json --device cuda` | Build vector ở máy khác (Colab GPU), ra `vectors-<V>.tar.gz` |
+| `python -m rag.reindex.import_vectors --file vectors-<V>.tar.gz` | Nạp file trên vào Qdrant; từ chối khi lệch export, cấu hình hoặc vector |
 | `python -m rag.tools.rebuild_snapshot --version <V> --out snapshot.jsonl.gz` | Tái tạo nội dung Qdrant ở phiên bản V |
 
 - Mã thoát của job: 0 thành công, 1 lỗi, 2 đang có job khác.
 - Đổi model, revision hoặc `CHUNK_SIZE` thì lần reindex kế tiếp tự build lại toàn bộ. Trong lúc đó câu hỏi được embed bằng model mới trên chỉ mục cũ, nên đổi model hãy dùng đường Colab rồi mới đổi image.
 - Notebook: `colab-offline-build.ipynb`.
+
+## Cấu hình YAML và đánh giá
+
+- Tham số chất lượng nằm trong `configs/`: `base.yaml` (mặc định) gộp với `development.yaml` hoặc `production.yaml` theo biến `APP_ENV` (mặc định `production`), rồi tới file experiment nếu có. Tham số chỉ mục (`index`) cố định trong `base.yaml`, experiment chứa khóa `index` sẽ báo lỗi. Khóa sai chính tả cũng báo lỗi nêu đường dẫn khóa.
+- Prompt nằm ở `prompts/` (`system_prompt.txt`, `tool_descriptions.yaml`, `query_rewrite.txt`), đường dẫn khai báo trong nhóm `prompts` của YAML.
+- Ưu tiên: ở production, env cũ (`TOP_K`, `LLM_MODEL`, `LLM_TEMPERATURE`, `PREFETCH_LIMIT`, `DETECT_TOP_K`, `MAX_DETECTED_DRUGS`) ghi đè YAML. Khi chạy với file experiment, experiment thắng env cho các khóa này. Env của khóa `index` luôn áp dụng.
+- Chạy một experiment: `python -m experiments.run_experiment configs/experiments/exp_002.yaml` (kết quả ở `experiments/results/<name>.json`). Quét lưới: `python -m experiments.sweep experiments/sweep-grid-example.yaml`. Đánh giá trực tiếp: `python -m evaluation.run_eval --config <yaml>`.
+- `APP_ENV` phải là `development` hoặc `production` (không đặt = `production`); khóa gốc lạ trong `configs/*.yaml` là lỗi. Mã thoát của `run_experiment`/`run_eval`: 0 đạt ngưỡng, 1 không đạt ngưỡng, 2 không có dữ liệu. Cờ `--dataset <file>` có ở cả hai lệnh (và `sweep`); `--framework ragas|deepeval|both` chỉ có ở `run_eval`.
+- Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (ragas, deepeval; không có trong image Docker).
+- Hiện chưa có bộ dữ liệu vàng (`evaluation/datasets/`) và khung đánh giá chưa được chạy lần nào. Dataset rỗng hoặc không có câu `answerable: true` thì lệnh thoát mã 2 với thông báo rõ.
 
 ## Lưu ý
 

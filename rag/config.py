@@ -1,8 +1,10 @@
-"""Cấu hình tập trung: model, kho vector, kho corpus, tham số RAG (đọc từ file .env nếu có)."""
+"""Cấu hình tập trung: secret, kho vector, kho corpus, vận hành (env/.env) và hằng số chỉ mục (từ YAML)."""
 import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+
+from rag.settings.settings_loader import get_settings
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
@@ -16,8 +18,6 @@ def _env(name: str, default: str) -> str:
 # LLM qua OpenRouter (API tương thích OpenAI)
 OPENROUTER_API_KEY = _env("OPENROUTER_API_KEY", "")
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-LLM_MODEL = _env("LLM_MODEL", "deepseek/deepseek-v4-flash")
-LLM_TEMPERATURE = float(_env("LLM_TEMPERATURE", "0.2"))
 
 # Qdrant: alias trỏ tới collection tài liệu đang phục vụ; collection meta chỉ có một point.
 QDRANT_URL = _env("QDRANT_URL", "http://127.0.0.1:6333")
@@ -32,20 +32,16 @@ S3_SECRET_KEY = _env("S3_SECRET_KEY", "")
 S3_BUCKET = _env("S3_BUCKET", "pharmacy-rag")
 S3_REGION = _env("S3_REGION", "us-east-1")
 
-# Embedding: khoá theo revision để vector build trên Colab và trên VPS cùng một model.
-EMBEDDING_MODEL = _env("EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
-EMBEDDING_MODEL_REVISION = _env("EMBEDDING_MODEL_REVISION", "614241f622f53c4eeff9890bdc4f31cfecc418b3")
-EMBEDDING_DIM = int(_env("EMBEDDING_DIM", "384"))
-
-# Chunking, BM25, truy xuất
-CHUNK_SIZE = int(_env("CHUNK_SIZE", "800"))
-CHUNK_OVERLAP_SENTENCES = int(_env("CHUNK_OVERLAP_SENTENCES", "1"))
-BM25_K1 = float(_env("BM25_K1", "1.2"))
-BM25_B = float(_env("BM25_B", "0.75"))
-PREFETCH_LIMIT = int(_env("PREFETCH_LIMIT", "30"))
-TOP_K = int(_env("TOP_K", "6"))
-DETECT_TOP_K = int(_env("DETECT_TOP_K", "10"))
-MAX_DETECTED_DRUGS = int(_env("MAX_DETECTED_DRUGS", "3"))
+# Tham số chỉ mục lấy từ configs/base.yaml (nhóm index, env cũ vẫn ghi đè trong settings_loader).
+# Khoá embedding theo revision để vector build trên Colab và trên VPS cùng một model.
+_INDEX = get_settings().index
+EMBEDDING_MODEL = _INDEX.embedding_model
+EMBEDDING_MODEL_REVISION = _INDEX.embedding_model_revision
+EMBEDDING_DIM = _INDEX.embedding_dim
+CHUNK_SIZE = _INDEX.chunk_size
+CHUNK_OVERLAP_SENTENCES = _INDEX.chunk_overlap_sentences
+BM25_K1 = _INDEX.bm25_k1
+BM25_B = _INDEX.bm25_b
 
 # Job reindex
 INDEX_BATCH_SIZE = int(_env("INDEX_BATCH_SIZE", "64"))
@@ -64,5 +60,3 @@ RAG_API_PORT = int(_env("RAG_API_PORT", "8790"))
 # Gọi công cụ: địa chỉ nội bộ của BE (không đi qua nginx công khai). Rỗng = công cụ dữ liệu không dùng được.
 BACKEND_INTERNAL_URL = _env("BACKEND_INTERNAL_URL", "").rstrip("/")
 TOOL_HTTP_TIMEOUT_S = 10
-MAX_TOOL_CALLS = 4  # mỗi lượt hỏi
-HISTORY_MAX_CHARS = 12000  # lịch sử đưa vào LLM, bỏ từ lượt cũ nhất

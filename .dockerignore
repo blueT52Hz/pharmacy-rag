@@ -12,3 +12,6 @@ data/
 *.ipynb
 *.log
 plans
+evaluation
+experiments
+tests

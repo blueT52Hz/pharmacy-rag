@@ -1,0 +1,79 @@
+"""Các dataclass bất biến mô tả cấu hình RAG (nạp từ configs/*.yaml bởi settings_loader)."""
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class IndexSettings:
+    """Tham số chỉ mục: cố định, đổi là phải dựng lại vector."""
+    embedding_model: str
+    embedding_model_revision: str
+    embedding_dim: int
+    chunk_size: int
+    chunk_overlap_sentences: int
+    bm25_k1: float
+    bm25_b: float
+
+
+@dataclass(frozen=True)
+class RerankerSettings:
+    enabled: bool
+    model: str
+    candidates: int
+    top_n: int
+
+
+@dataclass(frozen=True)
+class RetrievalSettings:
+    top_k: int
+    prefetch_limit: int
+    detect_top_k: int
+    max_detected_drugs: int
+    min_drug_name_length: int
+    prepend_overview: bool
+    reranker: RerankerSettings
+
+
+@dataclass(frozen=True)
+class QueryRewriteSettings:
+    enabled: bool
+    model: str | None
+    prompt_file: str
+
+
+@dataclass(frozen=True)
+class GenerationSettings:
+    model: str
+    temperature: float
+    max_tokens: int | None
+    max_tool_calls: int
+    history_max_chars: int
+    enabled_tools: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class PromptSettings:
+    dir: str
+    system_prompt_file: str
+    tool_descriptions_file: str
+
+
+@dataclass(frozen=True)
+class EvaluationSettings:
+    judge_model: str
+    judge_temperature: float
+    dataset: str
+    holdout_dataset: str
+    metrics: dict[str, float]  # tên metric -> trọng số xếp hạng
+    cache_dir: str
+
+
+@dataclass(frozen=True)
+class Settings:
+    index: IndexSettings
+    retrieval: RetrievalSettings
+    query_rewrite: QueryRewriteSettings
+    generation: GenerationSettings
+    prompts: PromptSettings
+    evaluation: EvaluationSettings
+    app_env: str
+    env_overrides: tuple[str, ...]  # các khóa YAML bị biến môi trường ghi đè

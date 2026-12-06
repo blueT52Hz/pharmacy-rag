@@ -1,0 +1,4 @@
+# Tang so doan truy xuat len 10.
+name: exp_002_top_k_10
+retrieval:
+  top_k: 10

@@ -11,30 +11,34 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from rag.chat_turn_context import ChatTurnContext
-from rag.config import RAG_API_HOST, RAG_API_PORT, RAG_INTERNAL_KEY, TOP_K
-from rag.corpus_object_store import VERSION_PATTERN, CorpusObjectStore
-from rag.example_questions import EXAMPLE_QUESTIONS
-from rag.qdrant_corpus_store import create_client
-from rag.rag_pipeline import RagPipeline
-from rag.reindex_supervisor import ReindexSupervisor
-from rag.sse_payloads import sse
-from rag.text_embedder import TextEmbedder
-from rag.tool_executor import ToolExecutor
-from rag.tool_loop import run_tool_loop
+from rag.chat.chat_turn_context import ChatTurnContext
+from rag.config import RAG_API_HOST, RAG_API_PORT, RAG_INTERNAL_KEY
+from rag.corpus.corpus_object_store import VERSION_PATTERN, CorpusObjectStore
+from rag.chat.example_questions import EXAMPLE_QUESTIONS
+from rag.corpus.qdrant_corpus_store import create_client
+from rag.retrieval.rag_pipeline import RagPipeline
+from rag.reindex.reindex_supervisor import ReindexSupervisor
+from rag.settings.settings_loader import get_settings
+from rag.chat.sse_payloads import sse
+from rag.settings.settings_models import Settings
+from rag.retrieval.text_embedder import TextEmbedder
+from rag.chat.tool_executor import ToolExecutor
+from rag.chat.tool_loop import run_tool_loop
 
 logger = logging.getLogger("pharmacy-rag.api")
 
 pipeline: RagPipeline | None = None
 supervisor: ReindexSupervisor | None = None
+settings: Settings | None = None
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Tải model embedding một lần lúc khởi động, không để câu hỏi đầu tiên phải chờ.
-    global pipeline, supervisor
+    global pipeline, supervisor, settings
+    settings = get_settings()
     client = create_client()
-    pipeline = RagPipeline(client, TextEmbedder())
+    pipeline = RagPipeline(client, TextEmbedder(), settings)
     supervisor = ReindexSupervisor(CorpusObjectStore(), client)
     yield
 
@@ -106,7 +110,7 @@ def chat(req: ChatRequest) -> StreamingResponse:
         context=req.context.model_dump(),
         command=req.command,
         ticket=req.toolTicket,
-        top_k=req.topK or TOP_K,
+        top_k=req.topK or settings.retrieval.top_k,
     )
 
     # Generator đồng bộ: Starlette chạy nó trong threadpool nên embed/LLM không chặn event loop.
@@ -116,7 +120,7 @@ def chat(req: ChatRequest) -> StreamingResponse:
 
         try:
             yield sse("status", {"stage": "generate", "label": "Đang suy nghĩ..."})
-            for event, data in run_tool_loop(turn, ToolExecutor(pipeline)):
+            for event, data in run_tool_loop(turn, ToolExecutor(pipeline), settings):
                 yield sse(event, data)
             yield sse("done", {"answerId": None, "usage": used(), "corpusVersion": turn.corpus_version})
         except Exception:  # lỗi mạng / API key / model slug sai - không lộ chi tiết ra FE
