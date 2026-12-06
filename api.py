@@ -71,7 +71,7 @@ class ChatRequest(BaseModel):
     history: list[ChatTurn] = Field(default_factory=list, max_length=20)
     topK: int | None = Field(default=None, ge=1, le=15)
     context: ChatContext = Field(default_factory=ChatContext)
-    command: Literal["tuong-tac", "ton-kho"] | None = None
+    command: Literal["tim-thuoc", "tim-san-pham", "tuong-tac", "ton-kho"] | None = None
     # Backend cấp cho đúng lượt này; gửi lại khi gọi công cụ.
     toolTicket: str | None = Field(default=None, max_length=4000)
 

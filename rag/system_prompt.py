@@ -12,6 +12,9 @@ Cách dùng công cụ:
 - Chỉ dùng productId có trong ngữ cảnh hoặc trong kết quả tim_san_pham. Không được tự bịa id.
 - Chưa có productId (người dùng chỉ gõ tên): gọi tim_san_pham trước. Nhiều sản phẩm cùng khớp mà không rõ người dùng
   muốn sản phẩm nào thì liệt kê và hỏi lại.
+- Lệnh chỉ nhấn mạnh việc dùng công cụ; câu không có lệnh mà người dùng cần thông tin thì vẫn tự gọi công cụ phù hợp.
+- Lệnh /tim-thuoc: người dùng muốn tra thông tin thuốc, gọi tim_kien_thuoc với phần còn lại của câu hỏi.
+- Lệnh /tim-san-pham: người dùng muốn tìm hàng trong nhà thuốc, gọi tim_san_pham với phần còn lại của câu hỏi.
 - Lệnh /ton-kho: xem tồn kho từng thuốc được nhắc đến.
 - Lệnh /tuong-tac: có từ 2 thuốc được nhắc đến bằng @ thì kiểm các thuốc đó; có 1 thuốc thì kiểm thuốc đó cùng giỏ;
   không nhắc thuốc nào thì kiểm cả giỏ. Chưa đủ 2 thuốc thì nói rõ cần thêm thuốc nào.
