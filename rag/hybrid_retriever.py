@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from qdrant_client import QdrantClient, models
 
 from rag.bm25_sparse_encoder import encode_query
-from rag.config import PREFETCH_LIMIT, QDRANT_ALIAS
+from rag.config import QDRANT_ALIAS
+from rag.settings_models import RetrievalSettings
 from rag.text_embedder import TextEmbedder
 
 _OVERVIEW_SCROLL_LIMIT = 100
@@ -36,17 +37,19 @@ def to_chunk(payload: dict, score: float) -> RetrievedChunk:
 
 
 class HybridRetriever:
-    def __init__(self, client: QdrantClient, embedder: TextEmbedder):
+    def __init__(self, client: QdrantClient, embedder: TextEmbedder, settings: RetrievalSettings):
         self.client = client
         self.embedder = embedder
+        self.settings = settings
 
     def search(self, question: str, limit: int, query_filter: models.Filter | None = None) -> list[RetrievedChunk]:
         dense = self.embedder.embed_query(question)
-        prefetch = [models.Prefetch(query=dense, using="dense", limit=PREFETCH_LIMIT, filter=query_filter)]
+        prefetch_limit = self.settings.prefetch_limit
+        prefetch = [models.Prefetch(query=dense, using="dense", limit=prefetch_limit, filter=query_filter)]
         sparse = encode_query(question)
         if sparse.indices:  # câu hỏi toàn ký tự đặc biệt thì chỉ còn dense
             vector = models.SparseVector(indices=sparse.indices, values=sparse.values)
-            prefetch.append(models.Prefetch(query=vector, using="sparse", limit=PREFETCH_LIMIT, filter=query_filter))
+            prefetch.append(models.Prefetch(query=vector, using="sparse", limit=prefetch_limit, filter=query_filter))
         response = self.client.query_points(
             QDRANT_ALIAS,
             prefetch=prefetch,

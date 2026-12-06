@@ -5,10 +5,12 @@ from dataclasses import dataclass
 
 from qdrant_client import QdrantClient
 
-from rag.config import EMBEDDING_MODEL
 from rag.corpus_meta_store import read_meta
+from rag.cross_encoder_reranker import CrossEncoderReranker
 from rag.drug_mention_detector import DetectedDrugs, build_drug_filter, detect_drugs
 from rag.hybrid_retriever import HybridRetriever, RetrievedChunk
+from rag.query_rewriter import rewrite_query
+from rag.settings_models import Settings
 from rag.text_embedder import TextEmbedder
 from rag.usage_record import UsageRecord
 
@@ -28,10 +30,14 @@ class CorpusNotReady(Exception):
 
 
 class RagPipeline:
-    def __init__(self, client: QdrantClient, embedder: TextEmbedder):
+    def __init__(self, client: QdrantClient, embedder: TextEmbedder, settings: Settings):
         self.client = client
         self.embedder = embedder
-        self.retriever = HybridRetriever(client, embedder)
+        self.settings = settings
+        self.retriever = HybridRetriever(client, embedder, settings.retrieval)
+        reranker = settings.retrieval.reranker
+        # Tạo một lần khi bật; model chỉ được tải ở lần rerank đầu.
+        self.reranker = CrossEncoderReranker(reranker.model) if reranker.enabled else None
         self._meta: dict | None = None
         self._meta_read_at = 0.0
 
@@ -50,7 +56,7 @@ class RagPipeline:
         # Model chạy local nên không tốn tiền.
         return UsageRecord(
             kind="embedding",
-            model=EMBEDDING_MODEL,
+            model=self.settings.index.embedding_model,
             input_tokens=self.embedder.count_query_tokens(question),
             output_tokens=0,
             cost_usd=0.0,
@@ -77,12 +83,28 @@ class RagPipeline:
             logger.warning("Không đếm được token embedding", exc_info=True)
         detected = self._pinned_drugs(drug_ids) if drug_ids else DetectedDrugs()
         if not detected.drugs:  # không chỉ định, hoặc thuốc chưa có trong corpus
-            detected = detect_drugs(question, self.retriever)
-        found = self.retriever.search(question, top_k, build_drug_filter(detected))
-        # Tổng quan của thuốc được hỏi luôn đứng đầu, để AI thấy dòng "Chưa có dữ liệu trong corpus".
+            detected = detect_drugs(question, self.retriever, self.settings.retrieval)
+        # Chỉ câu truy vấn tìm kiếm được viết lại; nhận diện thuốc ở trên dùng câu gốc của người dùng.
+        query = rewrite_query(question, self.settings, usage)
+        found = self._search(query, top_k, build_drug_filter(detected))
+        return RetrievalResult(self._merge_overviews(found, detected), meta["currentVersion"], detected.notes)
+
+    def _search(self, query: str, top_k: int, drug_filter) -> list[RetrievedChunk]:
+        if self.reranker is None:
+            return self.retriever.search(query, top_k, drug_filter)
+        # Lấy `candidates` ứng viên rồi rerank; số kết quả cuối do top_n quyết định (cắt về candidates),
+        # top_k của request không áp dụng khi reranker bật.
+        config = self.settings.retrieval.reranker
+        found = self.retriever.search(query, config.candidates, drug_filter)
+        return self.reranker.rerank(query, found, min(config.top_n, config.candidates))
+
+    def _merge_overviews(self, found: list[RetrievedChunk], detected: DetectedDrugs) -> list[RetrievedChunk]:
+        """Tổng quan của thuốc được hỏi luôn đứng đầu, để AI thấy dòng "Chưa có dữ liệu trong corpus"."""
+        if not self.settings.retrieval.prepend_overview:
+            return list(found)
         overviews = self.retriever.overview_chunks([drug["drug_id"] for drug in detected.drugs])
         by_id = {chunk.chunk_id: chunk for chunk in found}
         merged = {chunk.chunk_id: by_id.get(chunk.chunk_id, chunk) for chunk in overviews}
         for chunk in found:
             merged.setdefault(chunk.chunk_id, chunk)
-        return RetrievalResult(list(merged.values()), meta["currentVersion"], detected.notes)
+        return list(merged.values())

@@ -3,10 +3,10 @@ from typing import Iterator
 
 from rag.chat_messages import build_messages
 from rag.chat_turn_context import ChatTurnContext
-from rag.config import MAX_TOOL_CALLS
 from rag.openrouter_llm_client import ToolCall, stream_completion
+from rag.settings_models import Settings
 from rag.sse_payloads import to_source
-from rag.tool_definitions import TOOL_LABELS, TOOLS, build_tool_choice
+from rag.tool_definitions import TOOL_LABELS, build_tool_choice, build_tools
 from rag.tool_executor import ToolExecutor
 
 _EMPTY_ANSWER = "Tôi chưa soạn được câu trả lời, vui lòng hỏi lại."
@@ -22,17 +22,19 @@ def _assistant_message(text: str, calls: list[ToolCall]) -> dict:
     }
 
 
-def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor) -> Iterator[tuple[str, dict]]:
-    messages = build_messages(turn)
-    choice = build_tool_choice(turn.command, turn.context)
+def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Settings) -> Iterator[tuple[str, dict]]:
+    generation = settings.generation
+    tools = build_tools(settings)
+    messages = build_messages(turn, settings)
+    choice = build_tool_choice(turn.command, turn.context, generation.enabled_tools)
     calls_used = 0
     answered = False
     while True:
-        if calls_used >= MAX_TOOL_CALLS:
+        if calls_used >= generation.max_tool_calls:
             choice = "none"  # hết lượt công cụ: model phải trả lời
         text = ""
         calls: list[ToolCall] = []
-        for kind, value in stream_completion(messages, TOOLS, choice, turn.usage):
+        for kind, value in stream_completion(messages, tools, choice, turn.usage, generation):
             if kind == "text":
                 # Chữ của vòng sau tách đoạn với chữ đã hiện ở vòng trước.
                 separator = "\n\n" if answered and not text else ""
@@ -44,7 +46,7 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor) -> Iterator[tup
         if not calls or choice == "none":
             break
         # Mỗi tool_call nêu trong message phải có message trả lời, nên chỉ giữ số còn được chạy.
-        calls = calls[: MAX_TOOL_CALLS - calls_used]
+        calls = calls[: generation.max_tool_calls - calls_used]
         messages.append(_assistant_message(text, calls))
         for call in calls:
             yield "tool-start", {"callId": call.id, "name": call.name, "label": TOOL_LABELS.get(call.name, "Đang xử lý...")}

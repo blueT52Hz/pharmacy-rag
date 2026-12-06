@@ -1,0 +1,7 @@
+# Nguong that se dat sau khi co dataset that.
+metrics:
+  faithfulness: 0.0
+  answer_relevancy: 0.0
+  context_precision: 0.0
+  context_recall: 0.0
+refusal_rate_min: 0.0

@@ -1,0 +1,65 @@
+# Cau hinh goc cua pharmacy-rag. Mac dinh phai cho hanh vi production giong het hien tai.
+# Thu tu gop: base.yaml -> {APP_ENV}.yaml -> experiment (neu co).
+
+# Tham so chi muc: co dinh, vector da dung tren Colab va VPS phai cung mot bo tham so.
+# Experiment KHONG duoc chua khoa nay.
+index:
+  embedding_model: intfloat/multilingual-e5-small
+  embedding_model_revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  embedding_dim: 384
+  chunk_size: 800
+  chunk_overlap_sentences: 1
+  bm25_k1: 1.2
+  bm25_b: 0.75
+
+# Truy xuat: hybrid dense + BM25 tren Qdrant, tuy chon rerank bang cross-encoder.
+retrieval:
+  top_k: 6
+  prefetch_limit: 30
+  detect_top_k: 10
+  max_detected_drugs: 3
+  min_drug_name_length: 4
+  prepend_overview: true
+  reranker:
+    enabled: false
+    model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+    candidates: 20
+    top_n: 6
+
+# Viet lai cau hoi truoc khi truy xuat (model null = dung generation.model).
+query_rewrite:
+  enabled: false
+  model: null
+  prompt_file: query_rewrite.txt
+
+# Sinh cau tra loi qua OpenRouter. max_tokens null = khong gui tham so.
+generation:
+  model: deepseek/deepseek-v4-flash
+  temperature: 0.2
+  max_tokens: null
+  max_tool_calls: 4
+  history_max_chars: 12000
+  enabled_tools:
+    - tim_kien_thuoc
+    - tim_san_pham
+    - xem_ton_kho
+    - kiem_tra_tuong_tac
+
+# File prompt, tinh tu thu muc prompts.dir.
+prompts:
+  dir: prompts
+  system_prompt_file: system_prompt.txt
+  tool_descriptions_file: tool_descriptions.yaml
+
+# Danh gia (RAGAS/DeepEval). metrics: ten metric -> trong so xep hang.
+evaluation:
+  judge_model: deepseek/deepseek-v4-flash
+  judge_temperature: 0
+  dataset: evaluation/datasets/golden_dataset.json
+  holdout_dataset: evaluation/datasets/holdout_dataset.json
+  metrics:
+    faithfulness: 1.0
+    answer_relevancy: 1.0
+    context_precision: 1.0
+    context_recall: 1.0
+  cache_dir: evaluation/.cache

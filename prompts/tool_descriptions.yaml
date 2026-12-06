@@ -1,0 +1,18 @@
+# Mô tả tool gửi cho model. Schema JSON (kiểu, required) do code dựng trong rag/tool_definitions.py;
+# file này chỉ giữ chuỗi mô tả. Tham số không có mô tả thì không khai báo trong `parameters`.
+tim_kien_thuoc:
+  description: "Tìm kiến thức về thuốc (thông tin thuốc Dược Quốc gia, tương tác DDInter) trong kho kiến thức. Bắt buộc gọi trước khi trả lời câu hỏi kiến thức về thuốc."
+  parameters:
+    cau_truy_van: "Câu cần tìm, viết đầy đủ tên thuốc / hoạt chất."
+    product_ids: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."
+tim_san_pham:
+  description: "Tìm hàng hoá của nhà thuốc theo tên, mã, mã vạch hoặc số đăng ký để lấy productId."
+  parameters: {}
+xem_ton_kho:
+  description: "Xem tồn kho theo lô (số lượng, hạn dùng, trạng thái) của một hàng hoá."
+  parameters:
+    product_id: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."
+kiem_tra_tuong_tac:
+  description: "Kiểm tra tương tác và trùng hoạt chất giữa từ 2 hàng hoá trở lên."
+  parameters:
+    product_ids: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."

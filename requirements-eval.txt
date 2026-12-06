@@ -1,0 +1,7 @@
+-r requirements.txt
+# Phien ban moi nhat tren PyPI, kiem tra ngay 2026-12-06 (chua cai/chay thu).
+ragas==0.4.4
+deepeval==4.3.7
+# Judge cua ragas goi OpenRouter qua ChatOpenAI.
+langchain-openai>=0.2
+langchain-huggingface>=0.1
