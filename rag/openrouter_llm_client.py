@@ -1,5 +1,6 @@
-"""Gọi LLM qua OpenRouter (API tương thích OpenAI), trả kết quả dạng stream."""
+"""Gọi LLM qua OpenRouter (API tương thích OpenAI) có công cụ, trả kết quả dạng stream."""
 import logging
+from dataclasses import dataclass
 from typing import Iterator
 
 from openai import OpenAI
@@ -10,6 +11,13 @@ from rag.usage_record import UsageRecord
 logger = logging.getLogger("base-rag.llm")
 
 _client: OpenAI | None = None
+
+
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    arguments: str  # JSON do model sinh, chưa kiểm
 
 
 def _get_client() -> OpenAI:
@@ -37,24 +45,54 @@ def _read_usage(usage) -> UsageRecord | None:
         return None
 
 
-def stream_chat(messages: list[dict], usage: list[UsageRecord] | None = None) -> Iterator[str]:
-    """Yield từng đoạn text của câu trả lời; có `usage` thì thêm số liệu token / chi phí vào đó."""
-    # `with`: người hỏi ngắt giữa chừng (generator bị đóng) thì đóng luôn kết nối tới LLM, không sinh tiếp token.
-    with _get_client().chat.completions.create(
-        model=LLM_MODEL,
-        messages=messages,
-        temperature=LLM_TEMPERATURE,
-        stream=True,
-        # OpenRouter luôn trả usage và bỏ qua cờ này; nhà cung cấp tương thích OpenAI khác thì cần.
-        stream_options={"include_usage": True},
-        extra_headers={"X-Title": "Baseline RAG hoi dap thuoc"},
-    ) as stream:
-        for event in stream:
-            # Chunk mang usage có thể có hoặc không có `choices`.
-            if usage is not None and getattr(event, "usage", None) is not None:
-                record = _read_usage(event.usage)
-                if record:
-                    # Giữ số liệu mới nhất: có nhà cung cấp gửi usage cộng dồn ở nhiều chunk.
-                    usage[:] = [u for u in usage if u.kind != "llm"] + [record]
-            if event.choices and event.choices[0].delta.content:
-                yield event.choices[0].delta.content
+def _collect_tool_call(calls: dict[int, ToolCall], delta) -> None:
+    """Một lời gọi công cụ đến thành nhiều mảnh, ghép theo `index`."""
+    call = calls.setdefault(delta.index, ToolCall(id="", name="", arguments=""))
+    if delta.id:
+        call.id = delta.id
+    if delta.function:
+        call.name = call.name or delta.function.name or ""  # tên đến trọn trong một mảnh, có nơi gửi lặp lại
+        call.arguments += delta.function.arguments or ""
+
+
+def stream_completion(
+    messages: list[dict], tools: list[dict], tool_choice: str | dict, usage: list[UsageRecord]
+) -> Iterator[tuple[str, object]]:
+    """Một lời gọi model: yield ("text", str) khi chữ về, cuối cùng ("tool_calls", list[ToolCall]) nếu có.
+
+    Mỗi lần gọi thêm một bản ghi usage của riêng nó.
+    """
+    calls: dict[int, ToolCall] = {}
+    record: UsageRecord | None = None
+    try:
+        # `with`: người hỏi ngắt giữa chừng (generator bị đóng) thì đóng luôn kết nối tới LLM, không sinh tiếp token.
+        with _get_client().chat.completions.create(
+            model=LLM_MODEL,
+            messages=messages,
+            tools=tools,
+            tool_choice=tool_choice,
+            temperature=LLM_TEMPERATURE,
+            stream=True,
+            # OpenRouter luôn trả usage và bỏ qua cờ này; nhà cung cấp tương thích OpenAI khác thì cần.
+            stream_options={"include_usage": True},
+            extra_headers={"X-Title": "Baseline RAG hoi dap thuoc"},
+        ) as stream:
+            for event in stream:
+                # Chunk mang usage có thể có hoặc không có `choices`; giữ số liệu mới nhất vì có nơi gửi cộng dồn.
+                if getattr(event, "usage", None) is not None:
+                    record = _read_usage(event.usage) or record
+                if not event.choices:
+                    continue
+                delta = event.choices[0].delta
+                for part in delta.tool_calls or []:
+                    _collect_tool_call(calls, part)
+                if delta.content:
+                    yield "text", delta.content
+    finally:
+        if record:
+            usage.append(record)
+    if calls:
+        ordered = [calls[index] for index in sorted(calls)]
+        for number, call in enumerate(ordered):
+            call.id = call.id or f"call_{number}"
+        yield "tool_calls", ordered

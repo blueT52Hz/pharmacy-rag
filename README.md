@@ -31,10 +31,12 @@ Mở `.env`, điền `OPENROUTER_API_KEY`, `QDRANT_URL` và `S3_*`.
 
 - Mặc định lắng nghe `127.0.0.1:8790`. BE đặt `RAG_SERVICE_URL=http://127.0.0.1:8790`; `RAG_INTERNAL_KEY` hai bên phải trùng nhau (để trống = không kiểm).
 - `GET /info`: số thuốc, số đoạn, `corpusVersion`.
-- `POST /chat` (SSE): `status`, `sources`, `delta`, `done`, `error`.
+- `POST /chat` (SSE): `status`, `tool-start`, `tool-result`, `sources`, `delta`, `done`, `error`.
+  - Body: `question`, `history`, `topK`, `context {mentions, earlierMentions, cart}`, `command`, `toolTicket`.
+  - AI tự gọi công cụ (tối đa 4 lần mỗi lượt): `tim_kien_thuoc` tìm tại chỗ; `tim_san_pham`, `xem_ton_kho`, `kiem_tra_tuong_tac` gọi ngược backend ở `BACKEND_INTERNAL_URL` bằng `X-Internal-Key` + `toolTicket`. Thiếu một trong hai thì ba công cụ này báo lỗi, câu trả lời vẫn hoàn tất.
   - `sources[].snippet` là nguyên văn đoạn LLM đã đọc, kèm `contentHash`, `corpusVersion`, `docType`.
   - `done` có `corpusVersion` và `usage`.
-  - Corpus chưa build lần đầu: `error` "Kiến thức chatbot đang được xây dựng, vui lòng thử lại sau".
+  - Corpus chưa build lần đầu: `tim_kien_thuoc` báo "Kho kiến thức chưa sẵn sàng", các công cụ khác vẫn dùng được.
 - `POST /admin/reindex {version, full}` trả 202; `GET /admin/reindex/status`. Cùng khoá `X-Internal-Key`.
 
 ## 3. Index corpus
@@ -55,5 +57,5 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 
 ## Lưu ý
 
-- Mỗi câu hỏi xử lý độc lập (không nhớ hội thoại).
+- Luôn nhớ hội thoại: `history` được đưa vào LLM (tối đa 12.000 ký tự, bỏ từ lượt cũ nhất).
 - Thông tin chỉ để tham khảo, không thay thế tư vấn của bác sĩ / dược sĩ.

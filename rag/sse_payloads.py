@@ -4,8 +4,6 @@ import json
 from rag.hybrid_retriever import RetrievedChunk
 from rag.section_labels import LEVEL_LABELS, section_label
 
-NOT_READY_MESSAGE = "Kiến thức chatbot đang được xây dựng, vui lòng thử lại sau"
-
 
 def sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"

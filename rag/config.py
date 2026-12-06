@@ -60,3 +60,9 @@ WORK_DIR = Path(_env("WORK_DIR", "/tmp/rag-work"))
 RAG_INTERNAL_KEY = _env("RAG_INTERNAL_KEY", "")
 RAG_API_HOST = _env("RAG_API_HOST", "127.0.0.1")
 RAG_API_PORT = int(_env("RAG_API_PORT", "8790"))
+
+# Gọi công cụ: địa chỉ nội bộ của BE (không đi qua nginx công khai). Rỗng = công cụ dữ liệu không dùng được.
+BACKEND_INTERNAL_URL = _env("BACKEND_INTERNAL_URL", "").rstrip("/")
+TOOL_HTTP_TIMEOUT_S = 10
+MAX_TOOL_CALLS = 4  # mỗi lượt hỏi
+HISTORY_MAX_CHARS = 12000  # lịch sử đưa vào LLM, bỏ từ lượt cũ nhất
