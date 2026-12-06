@@ -1,6 +1,6 @@
 """Chấm bằng RAGAS (0.4.x, API legacy `ragas.metrics` + `evaluate`), judge qua OpenRouter. Import trễ."""
 from rag.config import OPENROUTER_API_KEY, OPENROUTER_BASE_URL
-from rag.settings_models import Settings
+from rag.settings.settings_models import Settings
 
 
 

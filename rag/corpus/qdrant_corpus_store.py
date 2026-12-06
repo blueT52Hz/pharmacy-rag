@@ -3,7 +3,7 @@ import time
 
 from qdrant_client import QdrantClient, models
 
-from rag.chunk_encoder import EncodedChunk
+from rag.corpus.chunk_encoder import EncodedChunk
 from rag.config import EMBEDDING_DIM, QDRANT_API_KEY, QDRANT_URL
 
 DENSE = "dense"

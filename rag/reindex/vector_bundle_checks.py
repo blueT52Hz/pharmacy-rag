@@ -4,7 +4,7 @@ from typing import Iterable
 
 import numpy as np
 
-from rag.chunk_encoder import EncodedChunk
+from rag.corpus.chunk_encoder import EncodedChunk
 from rag.config import (
     BM25_B,
     BM25_K1,
@@ -14,8 +14,8 @@ from rag.config import (
     PARITY_MIN_COSINE,
     PARITY_SAMPLE,
 )
-from rag.corpus_meta_store import chunk_config
-from rag.text_embedder import TextEmbedder
+from rag.corpus.corpus_meta_store import chunk_config
+from rag.retrieval.text_embedder import TextEmbedder
 
 
 def find_mismatches(build: dict, export_json: dict) -> list[str]:

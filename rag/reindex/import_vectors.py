@@ -1,6 +1,6 @@
 """Nạp bundle build trên Colab vào Qdrant, không embed lại (trừ vài chunk kiểm tra).
 
-python -m rag.import_vectors --file vectors-<version>.tar.gz
+python -m rag.reindex.import_vectors --file vectors-<version>.tar.gz
 """
 import argparse
 import logging
@@ -9,15 +9,15 @@ import sys
 from pathlib import Path
 
 from rag.config import WORK_DIR
-from rag.corpus_meta_store import now_iso
-from rag.corpus_object_store import CorpusObjectStore, export_key
-from rag.corpus_publication import new_collection_name, prune_documents, publish_collection
-from rag.qdrant_corpus_store import QdrantCorpusStore, create_client
-from rag.reindex_lock import acquire_reindex_lock
-from rag.reindex_manifest import build_manifest
-from rag.text_embedder import TextEmbedder
-from rag.vector_bundle import iter_bundle
-from rag.vector_bundle_checks import find_incompatible_vectors, find_mismatches
+from rag.corpus.corpus_meta_store import now_iso
+from rag.corpus.corpus_object_store import CorpusObjectStore, export_key
+from rag.corpus.corpus_publication import new_collection_name, prune_documents, publish_collection
+from rag.corpus.qdrant_corpus_store import QdrantCorpusStore, create_client
+from rag.reindex.reindex_lock import acquire_reindex_lock
+from rag.reindex.reindex_manifest import build_manifest
+from rag.retrieval.text_embedder import TextEmbedder
+from rag.reindex.vector_bundle import iter_bundle
+from rag.reindex.vector_bundle_checks import find_incompatible_vectors, find_mismatches
 
 logger = logging.getLogger("pharmacy-rag.import")
 

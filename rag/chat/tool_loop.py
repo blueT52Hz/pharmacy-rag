@@ -1,13 +1,13 @@
 """Vòng LLM <-> công cụ của một lượt hỏi, sinh ra các sự kiện (tên, dữ liệu) để gửi về backend."""
 from typing import Iterator
 
-from rag.chat_messages import build_messages
-from rag.chat_turn_context import ChatTurnContext
-from rag.openrouter_llm_client import ToolCall, stream_completion
-from rag.settings_models import Settings
-from rag.sse_payloads import to_source
-from rag.tool_definitions import TOOL_LABELS, build_tool_choice, build_tools
-from rag.tool_executor import ToolExecutor
+from rag.chat.chat_messages import build_messages
+from rag.chat.chat_turn_context import ChatTurnContext
+from rag.chat.openrouter_llm_client import ToolCall, stream_completion
+from rag.settings.settings_models import Settings
+from rag.chat.sse_payloads import to_source
+from rag.chat.tool_definitions import TOOL_LABELS, build_tool_choice, build_tools
+from rag.chat.tool_executor import ToolExecutor
 
 _EMPTY_ANSWER = "Tôi chưa soạn được câu trả lời, vui lòng hỏi lại."
 

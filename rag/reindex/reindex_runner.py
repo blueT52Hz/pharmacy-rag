@@ -7,16 +7,16 @@ from typing import Callable
 from qdrant_client import QdrantClient
 
 from rag.config import BM25_B, BM25_K1, QDRANT_ALIAS, WORK_DIR
-from rag.corpus_diff_writer import CorpusDiffWriter
-from rag.corpus_export_file import verify_export_file
-from rag.corpus_meta_store import build_meta, is_compatible, now_iso, read_meta, write_meta
-from rag.corpus_object_store import CorpusObjectStore, export_key
-from rag.corpus_publication import new_collection_name, prune_documents, publish_collection
-from rag.qdrant_corpus_store import QdrantCorpusStore
-from rag.reindex_index_steps import IndexStats, build_full, build_incremental
-from rag.reindex_manifest import build_manifest, compute_warnings
-from rag.reindex_progress import ReindexProgress
-from rag.text_embedder import TextEmbedder
+from rag.corpus.corpus_diff_writer import CorpusDiffWriter
+from rag.corpus.corpus_export_file import verify_export_file
+from rag.corpus.corpus_meta_store import build_meta, is_compatible, now_iso, read_meta, write_meta
+from rag.corpus.corpus_object_store import CorpusObjectStore, export_key
+from rag.corpus.corpus_publication import new_collection_name, prune_documents, publish_collection
+from rag.corpus.qdrant_corpus_store import QdrantCorpusStore
+from rag.reindex.reindex_index_steps import IndexStats, build_full, build_incremental
+from rag.reindex.reindex_manifest import build_manifest, compute_warnings
+from rag.reindex.reindex_progress import ReindexProgress
+from rag.retrieval.text_embedder import TextEmbedder
 
 logger = logging.getLogger("pharmacy-rag.reindex")
 ERROR_MAX_CHARS = 500

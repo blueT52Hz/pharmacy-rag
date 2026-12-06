@@ -1,8 +1,8 @@
 """Trạng thái của một lượt hỏi, dùng chung giữa các vòng gọi công cụ."""
 from dataclasses import dataclass, field
 
-from rag.hybrid_retriever import RetrievedChunk
-from rag.usage_record import UsageRecord
+from rag.retrieval.hybrid_retriever import RetrievedChunk
+from rag.chat.usage_record import UsageRecord
 
 _CONTEXT_GROUPS = ("mentions", "earlierMentions", "cart")
 

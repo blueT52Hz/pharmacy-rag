@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from evaluation.run_eval import EXIT_NO_DATA, run_eval
-from rag.settings_loader import SettingsError, deep_merge, load_settings
+from rag.settings.settings_loader import SettingsError, deep_merge, load_settings
 
 RESULTS_DIR = Path(__file__).parent / "results"
 

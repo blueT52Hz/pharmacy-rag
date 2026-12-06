@@ -1,6 +1,6 @@
 """Danh sách công cụ AI được gọi: schema gửi cho model, nhãn trạng thái và công cụ ứng với lệnh `/`."""
-from rag.prompt_files import load_tool_descriptions
-from rag.settings_models import Settings
+from rag.settings.prompt_files import load_tool_descriptions
+from rag.settings.settings_models import Settings
 
 KNOWLEDGE_TOOL = "tim_kien_thuoc"
 PRODUCT_TOOL = "tim_san_pham"

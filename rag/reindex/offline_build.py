@@ -1,6 +1,6 @@
 """Build toàn bộ vector từ file export, không cần Qdrant hay MinIO (chạy trên Colab GPU).
 
-python -m rag.offline_build --input documents.jsonl.gz --export-json export.json --device cuda --out vectors.tar.gz
+python -m rag.reindex.offline_build --input documents.jsonl.gz --export-json export.json --device cuda --out vectors.tar.gz
 """
 import argparse
 import json
@@ -10,12 +10,12 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from rag.chunk_encoder import ChunkEncoder, compute_avg_chunk_length
+from rag.corpus.chunk_encoder import ChunkEncoder, compute_avg_chunk_length
 from rag.config import BM25_B, BM25_K1, EMBEDDING_DIM, EMBEDDING_MODEL, EMBEDDING_MODEL_REVISION, INDEX_BATCH_SIZE
-from rag.corpus_export_file import iter_documents, verify_export_file
-from rag.corpus_meta_store import chunk_config
-from rag.text_embedder import TextEmbedder
-from rag.vector_bundle import BundleWriter
+from rag.corpus.corpus_export_file import iter_documents, verify_export_file
+from rag.corpus.corpus_meta_store import chunk_config
+from rag.retrieval.text_embedder import TextEmbedder
+from rag.reindex.vector_bundle import BundleWriter
 
 _REPORT_EVERY = 1000
 

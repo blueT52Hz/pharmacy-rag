@@ -1,10 +1,10 @@
 """Viết lại câu hỏi thành câu truy vấn tìm kiếm (tùy chọn, bật bằng query_rewrite.enabled trong YAML)."""
 import logging
 
-from rag.openrouter_llm_client import complete_text
-from rag.prompt_files import load_text
-from rag.settings_models import Settings
-from rag.usage_record import UsageRecord
+from rag.chat.openrouter_llm_client import complete_text
+from rag.settings.prompt_files import load_text
+from rag.settings.settings_models import Settings
+from rag.chat.usage_record import UsageRecord
 
 logger = logging.getLogger("pharmacy-rag.query-rewrite")
 

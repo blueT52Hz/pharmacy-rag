@@ -4,9 +4,9 @@ from dataclasses import dataclass, field
 
 from qdrant_client import models
 
-from rag.bm25_sparse_encoder import strip_accents
-from rag.hybrid_retriever import HybridRetriever
-from rag.settings_models import RetrievalSettings
+from rag.retrieval.bm25_sparse_encoder import strip_accents
+from rag.retrieval.hybrid_retriever import HybridRetriever
+from rag.settings.settings_models import RetrievalSettings
 
 _NOT_ALNUM = re.compile(r"[\W_]+")
 _DDINTER_DOC_TYPES = ("ddinter_pair", "ddinter_unknown", "ddinter_disease", "ddinter_food")

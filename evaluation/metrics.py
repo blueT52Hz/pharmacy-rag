@@ -1,5 +1,5 @@
 """Chấm điểm: RAGAS, DeepEval và tỉ lệ từ chối. Samples: dict {question, answer, contexts, ground_truth}."""
-from rag.settings_models import Settings
+from rag.settings.settings_models import Settings
 
 REFUSAL_PHRASE = "Không tìm thấy thông tin này trong dữ liệu"
 

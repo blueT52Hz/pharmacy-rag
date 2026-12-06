@@ -3,10 +3,10 @@ from dataclasses import dataclass
 
 from qdrant_client import QdrantClient, models
 
-from rag.bm25_sparse_encoder import encode_query
+from rag.retrieval.bm25_sparse_encoder import encode_query
 from rag.config import QDRANT_ALIAS
-from rag.settings_models import RetrievalSettings
-from rag.text_embedder import TextEmbedder
+from rag.settings.settings_models import RetrievalSettings
+from rag.retrieval.text_embedder import TextEmbedder
 
 _OVERVIEW_SCROLL_LIMIT = 100
 

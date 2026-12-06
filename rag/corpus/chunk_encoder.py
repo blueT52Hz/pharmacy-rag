@@ -4,9 +4,9 @@ from typing import Iterable
 
 import numpy as np
 
-from rag.bm25_sparse_encoder import SparseVec, document_length, encode_document
-from rag.corpus_chunker import CorpusChunk, chunk_document
-from rag.text_embedder import TextEmbedder
+from rag.retrieval.bm25_sparse_encoder import SparseVec, document_length, encode_document
+from rag.corpus.corpus_chunker import CorpusChunk, chunk_document
+from rag.retrieval.text_embedder import TextEmbedder
 
 
 @dataclass

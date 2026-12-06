@@ -1,7 +1,7 @@
 """CLI chạy một lần index trong tiến trình riêng.
 
-python -m rag.reindex_job --version 20261205-020000 [--full]
-python -m rag.reindex_job --latest --full     # build lần đầu bằng tay
+python -m rag.reindex.reindex_job --version 20261205-020000 [--full]
+python -m rag.reindex.reindex_job --latest --full     # build lần đầu bằng tay
 Mã thoát: 0 thành công, 1 lỗi, 2 đang có job khác.
 """
 import argparse
@@ -10,7 +10,7 @@ import os
 import sys
 
 from rag.config import RAG_INDEX_THREADS
-from rag.reindex_lock import acquire_reindex_lock
+from rag.reindex.reindex_lock import acquire_reindex_lock
 
 logger = logging.getLogger("pharmacy-rag.reindex")
 
@@ -40,11 +40,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     with lock:
         _limit_resources()
-        from rag.corpus_object_store import LATEST_EXPORT_KEY, CorpusObjectStore
-        from rag.qdrant_corpus_store import QdrantCorpusStore, create_client
-        from rag.reindex_progress import PROGRESS_PATH
-        from rag.reindex_runner import ReindexRunner
-        from rag.text_embedder import TextEmbedder
+        from rag.corpus.corpus_object_store import LATEST_EXPORT_KEY, CorpusObjectStore
+        from rag.corpus.qdrant_corpus_store import QdrantCorpusStore, create_client
+        from rag.reindex.reindex_progress import PROGRESS_PATH
+        from rag.reindex.reindex_runner import ReindexRunner
+        from rag.retrieval.text_embedder import TextEmbedder
 
         store = CorpusObjectStore()
         version = args.version

@@ -2,12 +2,12 @@
 import dataclasses
 from dataclasses import dataclass
 
-from rag.chat_turn_context import ChatTurnContext
-from rag.rag_pipeline import RagPipeline
-from rag.settings_models import Settings
-from rag.tool_definitions import KNOWLEDGE_TOOL
-from rag.tool_executor import ToolExecutor
-from rag.tool_loop import run_tool_loop
+from rag.chat.chat_turn_context import ChatTurnContext
+from rag.retrieval.rag_pipeline import RagPipeline
+from rag.settings.settings_models import Settings
+from rag.chat.tool_definitions import KNOWLEDGE_TOOL
+from rag.chat.tool_executor import ToolExecutor
+from rag.chat.tool_loop import run_tool_loop
 
 
 @dataclass

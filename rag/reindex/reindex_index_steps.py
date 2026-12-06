@@ -4,14 +4,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterator
 
-from rag.chunk_encoder import ChunkEncoder, compute_avg_chunk_length
+from rag.corpus.chunk_encoder import ChunkEncoder, compute_avg_chunk_length
 from rag.config import INDEX_BATCH_SIZE
-from rag.corpus_chunker import chunk_document
-from rag.corpus_diff_writer import CorpusDiffWriter
-from rag.corpus_export_file import iter_documents
-from rag.qdrant_corpus_store import QdrantCorpusStore
-from rag.reindex_progress import ReindexProgress
-from rag.text_embedder import TextEmbedder
+from rag.corpus.corpus_chunker import chunk_document
+from rag.corpus.corpus_diff_writer import CorpusDiffWriter
+from rag.corpus.corpus_export_file import iter_documents
+from rag.corpus.qdrant_corpus_store import QdrantCorpusStore
+from rag.reindex.reindex_progress import ReindexProgress
+from rag.retrieval.text_embedder import TextEmbedder
 
 
 @dataclass

@@ -3,7 +3,7 @@ import json
 import logging
 
 from rag.config import OPENROUTER_API_KEY, OPENROUTER_BASE_URL
-from rag.settings_models import Settings
+from rag.settings.settings_models import Settings
 
 log = logging.getLogger(__name__)
 

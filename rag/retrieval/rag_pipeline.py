@@ -5,14 +5,14 @@ from dataclasses import dataclass
 
 from qdrant_client import QdrantClient
 
-from rag.corpus_meta_store import read_meta
-from rag.cross_encoder_reranker import CrossEncoderReranker
-from rag.drug_mention_detector import DetectedDrugs, build_drug_filter, detect_drugs
-from rag.hybrid_retriever import HybridRetriever, RetrievedChunk
-from rag.query_rewriter import rewrite_query
-from rag.settings_models import Settings
-from rag.text_embedder import TextEmbedder
-from rag.usage_record import UsageRecord
+from rag.corpus.corpus_meta_store import read_meta
+from rag.retrieval.cross_encoder_reranker import CrossEncoderReranker
+from rag.retrieval.drug_mention_detector import DetectedDrugs, build_drug_filter, detect_drugs
+from rag.retrieval.hybrid_retriever import HybridRetriever, RetrievedChunk
+from rag.retrieval.query_rewriter import rewrite_query
+from rag.settings.settings_models import Settings
+from rag.retrieval.text_embedder import TextEmbedder
+from rag.chat.usage_record import UsageRecord
 
 logger = logging.getLogger("pharmacy-rag.pipeline")
 META_CACHE_SECONDS = 30

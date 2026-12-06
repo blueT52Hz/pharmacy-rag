@@ -7,8 +7,8 @@ from typing import Iterator
 
 import numpy as np
 
-from rag.bm25_sparse_encoder import SparseVec
-from rag.chunk_encoder import EncodedChunk
+from rag.retrieval.bm25_sparse_encoder import SparseVec
+from rag.corpus.chunk_encoder import EncodedChunk
 from rag.config import EMBEDDING_DIM
 
 _MEMBERS = ("build.json", "chunks.jsonl", "dense.npy")
