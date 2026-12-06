@@ -5,7 +5,12 @@ PRODUCT_TOOL = "tim_san_pham"
 STOCK_TOOL = "xem_ton_kho"
 INTERACTION_TOOL = "kiem_tra_tuong_tac"
 
-COMMAND_TOOL = {"tuong-tac": INTERACTION_TOOL, "ton-kho": STOCK_TOOL}
+COMMAND_TOOL = {
+    "tim-thuoc": KNOWLEDGE_TOOL,
+    "tim-san-pham": PRODUCT_TOOL,
+    "tuong-tac": INTERACTION_TOOL,
+    "ton-kho": STOCK_TOOL,
+}
 
 TOOL_LABELS = {
     KNOWLEDGE_TOOL: "Đang tìm dữ liệu thuốc...",
@@ -68,7 +73,12 @@ def build_tool_choice(command: str | None, context: dict) -> str | dict:
     """Lệnh `/` chỉ ép công cụ khi ngữ cảnh đã đủ productId, để model không phải bịa id."""
     mentions = _ids(context.get("mentions", []))
     forced = None
-    if command == "ton-kho" and mentions:
+    # Hai lệnh tìm không cần productId (tham số là chữ người dùng gõ) nên ép được ngay.
+    if command == "tim-thuoc":
+        forced = KNOWLEDGE_TOOL
+    elif command == "tim-san-pham":
+        forced = PRODUCT_TOOL
+    elif command == "ton-kho" and mentions:
         forced = STOCK_TOOL
     elif command == "tuong-tac":
         cart = _ids(context.get("cart", []))
