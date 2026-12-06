@@ -11,15 +11,17 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from rag.chat_turn_context import ChatTurnContext
 from rag.config import RAG_API_HOST, RAG_API_PORT, RAG_INTERNAL_KEY, TOP_K
 from rag.corpus_object_store import VERSION_PATTERN, CorpusObjectStore
 from rag.example_questions import EXAMPLE_QUESTIONS
 from rag.qdrant_corpus_store import create_client
-from rag.rag_pipeline import CorpusNotReady, RagPipeline
+from rag.rag_pipeline import RagPipeline
 from rag.reindex_supervisor import ReindexSupervisor
-from rag.sse_payloads import NOT_READY_MESSAGE, sse, to_source
+from rag.sse_payloads import sse
 from rag.text_embedder import TextEmbedder
-from rag.usage_record import UsageRecord
+from rag.tool_executor import ToolExecutor
+from rag.tool_loop import run_tool_loop
 
 logger = logging.getLogger("pharmacy-rag.api")
 
@@ -52,11 +54,26 @@ class ChatTurn(BaseModel):
     content: str = Field(max_length=8000)
 
 
+class ContextProduct(BaseModel):
+    productId: str = Field(max_length=64)
+    name: str = Field(max_length=500)
+    drugId: str | None = Field(default=None, max_length=64)
+
+
+class ChatContext(BaseModel):
+    mentions: list[ContextProduct] = Field(default_factory=list, max_length=50)
+    earlierMentions: list[ContextProduct] = Field(default_factory=list, max_length=50)
+    cart: list[ContextProduct] = Field(default_factory=list, max_length=50)
+
+
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
-    # Chưa dùng history (mỗi câu độc lập); vẫn nhận để giữ chung hợp đồng.
     history: list[ChatTurn] = Field(default_factory=list, max_length=20)
     topK: int | None = Field(default=None, ge=1, le=15)
+    context: ChatContext = Field(default_factory=ChatContext)
+    command: Literal["tuong-tac", "ton-kho"] | None = None
+    # Backend cấp cho đúng lượt này; gửi lại khi gọi công cụ.
+    toolTicket: str | None = Field(default=None, max_length=4000)
 
 
 class ReindexRequest(BaseModel):
@@ -74,7 +91,7 @@ def info() -> dict:
     return {
         "pipeline": "baseline",
         "version": "1",
-        "features": {"history": False, "feedback": False},
+        "features": {"history": True, "feedback": False},
         "stats": stats,
         "corpusVersion": meta["currentVersion"] if meta else None,
         "suggestions": EXAMPLE_QUESTIONS,
@@ -83,26 +100,25 @@ def info() -> dict:
 
 @app.post("/chat", dependencies=[Depends(require_internal_key)])
 def chat(req: ChatRequest) -> StreamingResponse:
-    question = req.question.strip()
-    top_k = req.topK or TOP_K
+    turn = ChatTurnContext(
+        question=req.question.strip(),
+        history=[item.model_dump() for item in req.history],
+        context=req.context.model_dump(),
+        command=req.command,
+        ticket=req.toolTicket,
+        top_k=req.topK or TOP_K,
+    )
 
     # Generator đồng bộ: Starlette chạy nó trong threadpool nên embed/LLM không chặn event loop.
     def events() -> Iterator[str]:
-        usage: list[UsageRecord] = []  # token / chi phí từng lời gọi mô hình của lượt này
-
-        def used() -> list[dict]:
-            return [record.to_dict() for record in usage]
+        def used() -> list[dict]:  # token / chi phí từng lời gọi mô hình của lượt này
+            return [record.to_dict() for record in turn.usage]
 
         try:
-            yield sse("status", {"stage": "retrieve", "label": "Đang tìm dữ liệu thuốc liên quan..."})
-            result = pipeline.retrieve(question, top_k, usage)
-            yield sse("sources", {"sources": [to_source(c, result.corpus_version) for c in result.chunks]})
-            yield sse("status", {"stage": "generate", "label": "Đang soạn câu trả lời..."})
-            for text in pipeline.stream_answer(question, result, usage):
-                yield sse("delta", {"text": text})
-            yield sse("done", {"answerId": None, "usage": used(), "corpusVersion": result.corpus_version})
-        except CorpusNotReady:
-            yield sse("error", {"message": NOT_READY_MESSAGE, "usage": []})
+            yield sse("status", {"stage": "generate", "label": "Đang suy nghĩ..."})
+            for event, data in run_tool_loop(turn, ToolExecutor(pipeline)):
+                yield sse(event, data)
+            yield sse("done", {"answerId": None, "usage": used(), "corpusVersion": turn.corpus_version})
         except Exception:  # lỗi mạng / API key / model slug sai - không lộ chi tiết ra FE
             logger.exception("Lỗi khi trả lời câu hỏi")
             yield sse("error", {"message": "Trợ lý gặp lỗi khi trả lời. Kiểm tra log server RAG.", "usage": used()})
