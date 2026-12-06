@@ -1,7 +1,7 @@
 """Dựng messages cho LLM: prompt hệ thống, lịch sử hội thoại, ngữ cảnh của lượt này rồi câu hỏi."""
 from rag.chat_turn_context import ChatTurnContext
-from rag.config import HISTORY_MAX_CHARS
-from rag.system_prompt import SYSTEM_PROMPT
+from rag.prompt_files import load_system_prompt
+from rag.settings_models import Settings
 
 _GROUP_TITLES = (
     ("mentions", "Thuốc được nhắc đến bằng @ trong câu hỏi này"),
@@ -10,13 +10,13 @@ _GROUP_TITLES = (
 )
 
 
-def trim_history(history: list[dict]) -> list[dict]:
+def trim_history(history: list[dict], max_chars: int) -> list[dict]:
     """Lấy các lượt mới nhất vừa trong trần ký tự, giữ thứ tự cũ -> mới."""
     kept: list[dict] = []
     total = 0
     for turn in reversed(history):
         total += len(turn["content"])
-        if total > HISTORY_MAX_CHARS:
+        if total > max_chars:
             break
         if turn["content"]:
             kept.append({"role": turn["role"], "content": turn["content"]})
@@ -35,8 +35,9 @@ def context_message(turn: ChatTurnContext) -> str:
     return "\n\n".join(blocks)
 
 
-def build_messages(turn: ChatTurnContext) -> list[dict]:
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, *trim_history(turn.history)]
+def build_messages(turn: ChatTurnContext, settings: Settings) -> list[dict]:
+    system = {"role": "system", "content": load_system_prompt(settings)}
+    messages = [system, *trim_history(turn.history, settings.generation.history_max_chars)]
     extra = context_message(turn)
     if extra:
         messages.append({"role": "system", "content": f"NGỮ CẢNH CỦA LƯỢT NÀY:\n{extra}"})

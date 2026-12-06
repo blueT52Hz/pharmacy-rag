@@ -1,0 +1,4 @@
+# Lưới mẫu: tích Descartes 3 x 2 = 6 cấu hình. Khóa chấm trỏ vào nhóm trong configs/base.yaml.
+# Không được chứa khóa index.* (tham số chỉ mục cố định).
+retrieval.top_k: [4, 6, 10]
+generation.temperature: [0.0, 0.2]

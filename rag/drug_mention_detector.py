@@ -5,11 +5,10 @@ from dataclasses import dataclass, field
 from qdrant_client import models
 
 from rag.bm25_sparse_encoder import strip_accents
-from rag.config import DETECT_TOP_K, MAX_DETECTED_DRUGS
 from rag.hybrid_retriever import HybridRetriever
+from rag.settings_models import RetrievalSettings
 
 _NOT_ALNUM = re.compile(r"[\W_]+")
-_MIN_NAME_LENGTH = 4  # tên quá ngắn ("C") khớp tràn lan
 _DDINTER_DOC_TYPES = ("ddinter_pair", "ddinter_unknown", "ddinter_disease", "ddinter_food")
 _SPACED_UNIT = re.compile(r"\b(\d+) (mg|mcg|g|ml|iu|ui)\b")
 _STRENGTH = re.compile(r"\d+(?:mg|mcg|g|ml|iu|ui)?")  # "500", "500mg"; không gồm "b1", "3b"
@@ -39,39 +38,40 @@ def _name_stem(name: str) -> str:
     return ""
 
 
-def _mentions_stem(normalized_question: str, stem: str) -> bool:
+def _mentions_stem(normalized_question: str, stem: str, min_length: int) -> bool:
     """Hỏi tên không kèm hàm lượng. Câu hỏi nêu hàm lượng khác thì không tính là nhắc tới thuốc này."""
-    if len(stem) < _MIN_NAME_LENGTH or stem in _GENERIC_STEMS:
+    if len(stem) < min_length or stem in _GENERIC_STEMS:
         return False
     parts = normalized_question.split(f" {stem} ")[1:]
     return any(not _STRENGTH_IN_QUESTION.match(rest) for rest in parts)
 
 
-def _mentions(question: str, normalized_question: str, payload: dict) -> bool:
+def _mentions(question: str, normalized_question: str, payload: dict, min_length: int) -> bool:
+    # min_length: tên quá ngắn ("C") khớp tràn lan
     name = normalize_name(payload.get("drug_name") or "")
-    if len(name) >= _MIN_NAME_LENGTH and f" {name} " in normalized_question:
+    if len(name) >= min_length and f" {name} " in normalized_question:
         return True
-    if _mentions_stem(normalized_question, _name_stem(name)):
+    if _mentions_stem(normalized_question, _name_stem(name), min_length):
         return True
     registration = "".join((payload.get("registration_number") or "").split()).upper()
     return bool(registration) and registration in question.upper()
 
 
-def detect_drugs(question: str, retriever: HybridRetriever) -> DetectedDrugs:
+def detect_drugs(question: str, retriever: HybridRetriever, settings: RetrievalSettings) -> DetectedDrugs:
     overview_only = models.Filter(
         must=[models.FieldCondition(key="doc_type", match=models.MatchValue(value="drug_overview"))]
     )
     normalized_question = f" {normalize_name(question)} "
     groups: dict[tuple, dict[str, dict]] = {}  # khoá nhóm -> drug_id -> payload, theo thứ tự điểm
-    for candidate in retriever.search(question, DETECT_TOP_K, overview_only):
+    for candidate in retriever.search(question, settings.detect_top_k, overview_only):
         payload = candidate.payload
-        if not _mentions(question, normalized_question, payload):
+        if not _mentions(question, normalized_question, payload, settings.min_drug_name_length):
             continue
         key = (tuple(sorted(payload.get("ddinter_ids") or [])), normalize_name(payload.get("drug_name") or ""))
         groups.setdefault(key, {}).setdefault(payload["drug_id"], payload)
 
     detected = DetectedDrugs()
-    for members in list(groups.values())[:MAX_DETECTED_DRUGS]:
+    for members in list(groups.values())[: settings.max_detected_drugs]:
         representative = next(iter(members.values()))
         detected.drugs.append(representative)
         if len(members) > 1:

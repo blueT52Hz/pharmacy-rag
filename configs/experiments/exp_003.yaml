@@ -1,0 +1,5 @@
+# Bat reranker cross-encoder.
+name: exp_003_reranker
+retrieval:
+  reranker:
+    enabled: true
