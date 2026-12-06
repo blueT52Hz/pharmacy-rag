@@ -7,9 +7,9 @@ import threading
 from qdrant_client import QdrantClient
 
 from rag.config import PROJECT_ROOT
-from rag.corpus_meta_store import read_meta
-from rag.corpus_object_store import CorpusObjectStore, export_key
-from rag.reindex_progress import PROGRESS_PATH, read_progress
+from rag.corpus.corpus_meta_store import read_meta
+from rag.corpus.corpus_object_store import CorpusObjectStore, export_key
+from rag.reindex.reindex_progress import PROGRESS_PATH, read_progress
 
 logger = logging.getLogger("pharmacy-rag.supervisor")
 RECENT_RUNS = 10
@@ -54,7 +54,7 @@ class ReindexSupervisor:
         while job:
             version, full = job
             try:
-                command = [sys.executable, "-m", "rag.reindex_job", "--version", version]
+                command = [sys.executable, "-m", "rag.reindex.reindex_job", "--version", version]
                 result = subprocess.run(command + (["--full"] if full else []), cwd=PROJECT_ROOT)
                 if result.returncode:
                     logger.error("Job reindex %s thoát mã %s", version, result.returncode)

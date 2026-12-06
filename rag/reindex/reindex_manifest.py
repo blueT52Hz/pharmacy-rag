@@ -1,6 +1,6 @@
 """`manifest.json` của một lần index, và cảnh báo khi số tài liệu giảm mạnh."""
 from rag.config import BM25_B, BM25_K1, EMBEDDING_MODEL, EMBEDDING_MODEL_REVISION, SHRINK_WARN_RATIO
-from rag.corpus_meta_store import chunk_config, now_iso
+from rag.corpus.corpus_meta_store import chunk_config, now_iso
 
 
 def compute_warnings(prev: dict[str, int] | None, new: dict[str, int], ratio: float = SHRINK_WARN_RATIO) -> list[str]:

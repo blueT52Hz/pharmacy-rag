@@ -4,8 +4,8 @@ from pathlib import Path
 
 import yaml
 
-from rag.settings_loader import PROJECT_ROOT
-from rag.settings_models import Settings
+from rag.settings.settings_loader import PROJECT_ROOT
+from rag.settings.settings_models import Settings
 
 
 def _resolve(settings: Settings, filename: str) -> Path:

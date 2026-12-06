@@ -6,8 +6,8 @@ from typing import Iterator
 from openai import OpenAI
 
 from rag.config import OPENROUTER_API_KEY, OPENROUTER_BASE_URL
-from rag.settings_models import GenerationSettings
-from rag.usage_record import UsageRecord
+from rag.settings.settings_models import GenerationSettings
+from rag.chat.usage_record import UsageRecord
 
 logger = logging.getLogger("base-rag.llm")
 

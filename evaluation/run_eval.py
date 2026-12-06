@@ -12,9 +12,9 @@ import yaml
 from evaluation.golden_dataset import load_dataset
 from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
 from evaluation.result_cache import cached
-from rag.answer_collector import collect_answer
-from rag.settings_loader import load_settings
-from rag.settings_models import Settings
+from rag.chat.answer_collector import collect_answer
+from rag.settings.settings_loader import load_settings
+from rag.settings.settings_models import Settings
 
 THRESHOLDS_PATH = Path(__file__).parent / "thresholds.yaml"
 EXIT_NO_DATA = 2
@@ -40,9 +40,9 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
         return {"empty": True, "scores": {}, "refusal_rate": None, "passed": False, "failures": [EMPTY_MESSAGE]}
 
     # Chỉ dựng pipeline (Qdrant + embedding) khi chắc chắn có việc để làm.
-    from rag.qdrant_corpus_store import create_client
-    from rag.rag_pipeline import RagPipeline
-    from rag.text_embedder import TextEmbedder
+    from rag.corpus.qdrant_corpus_store import create_client
+    from rag.retrieval.rag_pipeline import RagPipeline
+    from rag.retrieval.text_embedder import TextEmbedder
     pipeline = RagPipeline(create_client(), TextEmbedder(), settings)
 
     def collect(item):

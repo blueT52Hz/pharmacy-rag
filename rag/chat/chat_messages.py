@@ -1,7 +1,7 @@
 """Dựng messages cho LLM: prompt hệ thống, lịch sử hội thoại, ngữ cảnh của lượt này rồi câu hỏi."""
-from rag.chat_turn_context import ChatTurnContext
-from rag.prompt_files import load_system_prompt
-from rag.settings_models import Settings
+from rag.chat.chat_turn_context import ChatTurnContext
+from rag.settings.prompt_files import load_system_prompt
+from rag.settings.settings_models import Settings
 
 _GROUP_TITLES = (
     ("mentions", "Thuốc được nhắc đến bằng @ trong câu hỏi này"),

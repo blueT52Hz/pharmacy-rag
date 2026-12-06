@@ -1,8 +1,8 @@
 """Định dạng sự kiện SSE gửi về backend."""
 import json
 
-from rag.hybrid_retriever import RetrievedChunk
-from rag.section_labels import LEVEL_LABELS, section_label
+from rag.retrieval.hybrid_retriever import RetrievedChunk
+from rag.corpus.section_labels import LEVEL_LABELS, section_label
 
 
 def sse(event: str, data: dict) -> str:

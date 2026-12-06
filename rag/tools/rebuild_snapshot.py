@@ -9,8 +9,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from rag.corpus_export_file import iter_documents
-from rag.corpus_object_store import CorpusObjectStore, export_key
+from rag.corpus.corpus_export_file import iter_documents
+from rag.corpus.corpus_object_store import CorpusObjectStore, export_key
 
 _TYPE_ORDER = (
     "drug_overview", "drug_section", "ddinter_pair", "ddinter_unknown", "ddinter_disease", "ddinter_food",

@@ -2,7 +2,7 @@
 import logging
 import threading
 
-from rag.hybrid_retriever import RetrievedChunk
+from rag.retrieval.hybrid_retriever import RetrievedChunk
 
 logger = logging.getLogger("pharmacy-rag.reranker")
 

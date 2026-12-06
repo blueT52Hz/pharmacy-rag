@@ -5,10 +5,10 @@ import time
 from qdrant_client import QdrantClient
 
 from rag.config import QDRANT_ALIAS
-from rag.corpus_meta_store import build_meta, write_meta
-from rag.corpus_object_store import CorpusObjectStore, export_key
-from rag.corpus_retention import select_documents_to_delete
-from rag.qdrant_corpus_store import QdrantCorpusStore
+from rag.corpus.corpus_meta_store import build_meta, write_meta
+from rag.corpus.corpus_object_store import CorpusObjectStore, export_key
+from rag.corpus.corpus_retention import select_documents_to_delete
+from rag.corpus.qdrant_corpus_store import QdrantCorpusStore
 
 logger = logging.getLogger("pharmacy-rag.publication")
 

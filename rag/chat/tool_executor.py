@@ -3,12 +3,12 @@ import json
 import logging
 from dataclasses import dataclass
 
-from rag.backend_tool_client import BackendToolClient
-from rag.chat_turn_context import ChatTurnContext
-from rag.openrouter_llm_client import ToolCall
-from rag.rag_pipeline import CorpusNotReady, RagPipeline
-from rag.section_labels import section_label
-from rag.tool_definitions import INTERACTION_TOOL, KNOWLEDGE_TOOL, PRODUCT_TOOL, STOCK_TOOL
+from rag.chat.backend_tool_client import BackendToolClient
+from rag.chat.chat_turn_context import ChatTurnContext
+from rag.chat.openrouter_llm_client import ToolCall
+from rag.retrieval.rag_pipeline import CorpusNotReady, RagPipeline
+from rag.corpus.section_labels import section_label
+from rag.chat.tool_definitions import INTERACTION_TOOL, KNOWLEDGE_TOOL, PRODUCT_TOOL, STOCK_TOOL
 
 logger = logging.getLogger("pharmacy-rag.tools")
 
