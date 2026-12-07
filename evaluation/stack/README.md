@@ -88,7 +88,7 @@ Kết quả ghi ở `evaluation/.cache/smoke-run.json` (gitignore). Id là id tr
 
 Judge khai báo ở `evaluation.judge_model` trong YAML (đang `google/gemini-3.1-flash-lite`); `run_eval`/`smoke_run --score` từ chối chạy nếu trùng `generation.model`. Mỗi câu chỉ chấm bằng metric hợp loại câu: kiến thức (Answer Relevancy, Faithfulness, Contextual Precision/Recall/Relevancy, Hallucination), liều (thêm `dose_unit`), ngoài dữ liệu (`refusal_correct`), tool (Tool/Argument Correctness, Task Completion, `tool_result_handling`) cộng `tool_sequence`, `unnecessary_tool_calls`, `strict_args_match` tính bằng code và `key_facts_coverage`. Lỗi judge được cô lập theo (câu, metric) và đếm ở `judge_errors`; điểm judge lỗi không vào cache.
 
-Kết quả `run_eval` có thêm: `metrics_by_item`, `metrics_summary` (`by_metric`, `by_type`, mỗi ô có `mean`, `n`, `judge_errors`), `nonfunctional` (latency p50/p95, token, cost, error rate) và `consistency` (cấu hình `evaluation.consistency_runs`/`consistency_subset_size`; `consistency_runs: 1` là tắt).
+Kết quả `run_eval` có thêm: `metrics_by_item`, `metrics_summary` (`by_metric`, `by_type`, mỗi ô có `mean`, `n`, `judge_errors`), `nonfunctional` (latency p50/p95, token, cost, error rate) và `consistency` (cấu hình `evaluation.consistency_runs`/`consistency_subset_size`; `consistency_runs: 1` là tắt; CLI `--consistency-runs N` ghi đè, `--no-deep` bỏ cả bộ metric và Consistency). `experiments.sweep` luôn chạy với `deep=False` (chỉ đường chấm cũ). Điểm key_facts được cache theo từng câu; điểm judge lỗi không vào cache.
 
 Chấm thử vài câu (cần stack đã `reset`, tốn tiền judge):
 

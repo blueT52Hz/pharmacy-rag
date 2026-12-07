@@ -13,9 +13,8 @@ from evaluation.golden_dataset import load_dataset
 from evaluation.golden_metrics import compute_golden_metrics
 from evaluation.judge_guard import assert_judge_differs
 from evaluation.key_facts_scorer import score_key_facts
-from evaluation.nonfunctional_metrics import nonfunctional_summary
 from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
-from evaluation.result_cache import cached
+from evaluation.result_cache import cached, read_cache, write_cache
 from evaluation.stack.stack_env import apply_rag_env
 from rag.settings.settings_loader import load_settings
 from rag.settings.settings_models import Settings
@@ -30,11 +29,32 @@ def _meta(golden) -> dict:
 
 
 def _key_facts_scorer(settings: Settings, effective: str):
-    """Hàm chấm key_facts có cache đĩa (khóa gồm câu hỏi, câu trả lời, ý bắt buộc, cấu hình)."""
+    """Hàm chấm key_facts có cache đĩa THEO TỪNG CÂU (khóa gồm câu hỏi, câu trả lời, ý bắt buộc, cấu hình).
+
+    Cache từng câu để các lô khác nhau (golden_metrics, score_items, consistency) dùng chung điểm, không chấm lại;
+    điểm None (judge lỗi) không được lưu để lần sau thử lại.
+    """
+    cache_dir = settings.evaluation.cache_dir
+
+    def key_of(case: dict) -> list[str]:
+        digest = hashlib.sha256(json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+        return [digest, effective, "key_facts"]
+
     def score(cases: list[dict]) -> list[float | None]:
-        key = hashlib.sha256(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
-        return cached(settings.evaluation.cache_dir, [key, effective, "key_facts"],
-                      lambda: {"scores": score_key_facts(cases, settings)})["scores"]
+        out: list[float | None] = [None] * len(cases)
+        missing = []
+        for idx, case in enumerate(cases):
+            hit = read_cache(cache_dir, key_of(case))
+            if hit is not None:
+                out[idx] = hit["score"]
+            else:
+                missing.append(idx)
+        if missing:
+            for idx, value in zip(missing, score_key_facts([cases[i] for i in missing], settings)):
+                out[idx] = value
+                if value is not None:
+                    write_cache(cache_dir, key_of(cases[idx]), {"score": value})
+        return out
     return score
 
 
@@ -49,7 +69,9 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
     return failures
 
 
-def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas") -> dict:
+def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas",
+             deep: bool = True) -> dict:
+    """`deep=False` bỏ bộ metric DeepEval theo loại câu và Consistency (sweep chỉ cần đường chấm cũ để xếp hạng)."""
     assert_judge_differs(settings)  # chặn judge trùng model sinh trước khi tốn tiền
     # Gọi ở đây (không chỉ ở main) để sweep/run_experiment cũng trỏ RAG vào stack eval; phải chạy trước khi
     # `rag.config` được nạp (load_dataset -> kiểm fixture đã có thể nạp nó).
@@ -95,16 +117,28 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     golden = compute_golden_metrics(answered, refused, key_facts_fn)
     golden["counts"].update(total=len(items), errors=len(errors), scored_by_content_metrics=len(samples))
     # Bộ metric DeepEval theo loại câu (PHA-83); import trễ vì kéo theo `rag.*` (phải sau apply_rag_env).
-    from evaluation.consistency_check import run_consistency
-    from evaluation.deepeval_metric_runner import score_items
-    metrics = score_items(results, settings, key_facts_fn)
+    from evaluation.nonfunctional_metrics import nonfunctional_summary
+    metrics = {"metrics_by_item": [], "metrics_summary": {"by_metric": {}, "by_type": {}}}
+    consistency = None
+    extra_failures = []
+    if deep:
+        # Tiền runner đã chi: lỗi bất ngờ ở bước chấm/Consistency không được làm mất cả kết quả, chỉ ghi vào failures.
+        try:
+            from evaluation.deepeval_metric_runner import score_items
+            metrics = score_items(results, settings, key_facts_fn)
+        except Exception as exc:
+            extra_failures.append(f"bộ metric DeepEval lỗi: {type(exc).__name__}: {str(exc)[:200]}")
+        try:
+            from evaluation.consistency_check import run_consistency
+            consistency = run_consistency(runner, items, {_meta(i).get("id"): r for i, r in results},
+                                          settings.evaluation.consistency_runs,
+                                          settings.evaluation.consistency_subset_size, key_facts_fn)
+        except Exception as exc:
+            extra_failures.append(f"Consistency lỗi: {type(exc).__name__}: {str(exc)[:200]}")
     summary = metrics["metrics_summary"]["by_metric"]
     judge_errors = sum(cell["judge_errors"] for cell in summary.values())
-    consistency = run_consistency(runner, items, {_meta(i).get("id"): r for i, r in results},
-                                  settings.evaluation.consistency_runs, settings.evaluation.consistency_subset_size,
-                                  key_facts_fn)
     thresholds = yaml.safe_load(THRESHOLDS_PATH.read_text(encoding="utf-8")) or {}
-    failures = [*no_samples, *(f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds))]
+    failures = [*no_samples, *extra_failures, *(f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds))]
     failures += [f"metrics: {f}" for f in
                  _check({m: c["mean"] for m, c in summary.items() if c["mean"] is not None}, None, thresholds)]
     if judge_errors:
@@ -136,10 +170,17 @@ def main() -> None:
     parser.add_argument("--dataset", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--framework", choices=["ragas", "deepeval", "both", "none"], default="ragas",
-                        help="đường chấm cũ; `none` bỏ qua (bộ metric DeepEval theo loại câu luôn chạy)")
+                        help="đường chấm cũ; `none` bỏ qua (bộ metric DeepEval theo loại câu vẫn chạy trừ khi --no-deep)")
+    parser.add_argument("--no-deep", action="store_true", help="bỏ bộ metric DeepEval theo loại câu và Consistency")
+    parser.add_argument("--consistency-runs", type=int, default=None,
+                        help="ghi đè evaluation.consistency_runs (1 = tắt Consistency)")
     args = parser.parse_args()
     settings = load_settings(args.config)
-    result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework)
+    if args.consistency_runs is not None:
+        settings = dataclasses.replace(settings, evaluation=dataclasses.replace(
+            settings.evaluation, consistency_runs=args.consistency_runs))
+    result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework,
+                      deep=not args.no_deep)
     if result.get("empty"):
         sys.exit(EXIT_NO_DATA)
     print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "metrics_summary", "nonfunctional", "consistency",

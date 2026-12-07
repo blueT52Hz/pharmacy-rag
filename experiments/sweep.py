@@ -69,7 +69,8 @@ def run_sweep(grid_path: Path, dataset_path: Path | None = None) -> list[dict]:
     weights = load_settings({}).evaluation.metrics
     for override in overrides:
         settings = load_settings(override)
-        result = run_eval(settings, dataset_path or Path(settings.evaluation.dataset))
+        # Sweep xếp hạng bằng `scores` (đường cũ): bỏ bộ metric theo loại câu và Consistency để khỏi nhân chi phí theo lưới.
+        result = run_eval(settings, dataset_path or Path(settings.evaluation.dataset), deep=False)
         if result.get("empty"):
             return []  # dataset rỗng: dừng sớm, không chạy các cấu hình còn lại
         results.append({"overrides": override, "scores": result["scores"],
