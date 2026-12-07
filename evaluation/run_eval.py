@@ -1,10 +1,7 @@
 """Chạy đánh giá: python -m evaluation.run_eval --config <experiment.yaml> --dataset <path> (từ gốc dự án)."""
-import argparse
 import dataclasses
 import hashlib
 import json
-import logging
-import sys
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -13,11 +10,10 @@ import yaml
 from evaluation.golden_dataset import load_dataset
 from evaluation.golden_metrics import compute_golden_metrics
 from evaluation.judge_guard import assert_judge_differs
-from evaluation.key_facts_scorer import score_key_facts
+from evaluation.key_facts_cached_scorer import _key_facts_scorer  # noqa: F401 (re-export cho smoke_run)
 from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
-from evaluation.result_cache import cached, read_cache, write_cache
+from evaluation.result_cache import cached
 from evaluation.stack.stack_env import apply_rag_env
-from rag.settings.settings_loader import load_settings
 from rag.settings.settings_models import Settings
 
 THRESHOLDS_PATH = Path(__file__).parent / "thresholds.yaml"
@@ -27,36 +23,6 @@ EMPTY_MESSAGE = "Chua co du lieu de danh gia (dataset rong hoac khong co cau ans
 
 def _meta(golden) -> dict:
     return golden.additional_metadata or {}
-
-
-def _key_facts_scorer(settings: Settings, effective: str):
-    """Hàm chấm key_facts có cache đĩa THEO TỪNG CÂU (khóa gồm câu hỏi, câu trả lời, ý bắt buộc, cấu hình).
-
-    Cache từng câu để các lô khác nhau (golden_metrics, score_items, consistency) dùng chung điểm, không chấm lại;
-    điểm None (judge lỗi) không được lưu để lần sau thử lại.
-    """
-    cache_dir = settings.evaluation.cache_dir
-
-    def key_of(case: dict) -> list[str]:
-        digest = hashlib.sha256(json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
-        return [digest, effective, "key_facts"]
-
-    def score(cases: list[dict]) -> list[float | None]:
-        out: list[float | None] = [None] * len(cases)
-        missing = []
-        for idx, case in enumerate(cases):
-            hit = read_cache(cache_dir, key_of(case))
-            if hit is not None:
-                out[idx] = hit["score"]
-            else:
-                missing.append(idx)
-        if missing:
-            for idx, value in zip(missing, score_key_facts([cases[i] for i in missing], settings)):
-                out[idx] = value
-                if value is not None:
-                    write_cache(cache_dir, key_of(cases[idx]), {"score": value})
-        return out
-    return score
 
 
 def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) -> list[str]:
@@ -210,35 +176,7 @@ def _write_out(result: dict, out_path: Path | None) -> None:
         out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    parser = argparse.ArgumentParser(description="Đánh giá RAG trên bộ câu hỏi vàng")
-    parser.add_argument("--config", type=Path, default=None, help="file experiment YAML")
-    parser.add_argument("--dataset", type=Path, default=None)
-    parser.add_argument("--out", type=Path, default=None)
-    parser.add_argument("--framework", choices=["ragas", "deepeval", "both", "none"], default="ragas",
-                        help="đường chấm cũ; `none` bỏ qua (bộ metric DeepEval theo loại câu vẫn chạy trừ khi --no-deep)")
-    parser.add_argument("--no-deep", action="store_true", help="bỏ bộ metric DeepEval theo loại câu và Consistency")
-    parser.add_argument("--consistency-runs", type=int, default=None,
-                        help="ghi đè evaluation.consistency_runs (1 = tắt Consistency)")
-    parser.add_argument("--no-mlflow", action="store_true", help="không ghi kết quả vào MLflow")
-    parser.add_argument("--run-name", default=None, help="tên MLflow run (mặc định: eval)")
-    parser.add_argument("--ids", default=None, help="chỉ chạy các id golden này, cách nhau bằng dấu phẩy (vd g083,g001)")
-    args = parser.parse_args()
-    settings = load_settings(args.config)
-    if args.consistency_runs is not None:
-        settings = dataclasses.replace(settings, evaluation=dataclasses.replace(
-            settings.evaluation, consistency_runs=args.consistency_runs))
-    result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework,
-                      deep=not args.no_deep, run_name=args.run_name, use_mlflow=not args.no_mlflow,
-                      ids=[i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None)
-    if result.get("empty"):
-        sys.exit(EXIT_NO_DATA)
-    print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "metrics_summary", "nonfunctional", "consistency",
-                                             "refusal_rate", "passed", "gating_enabled", "failures", "mlflow")},
-                     ensure_ascii=False, indent=2))
-    sys.exit(0 if result["passed"] else 1)
-
-
 if __name__ == "__main__":
+    from evaluation.run_eval_cli import main
+
     main()
