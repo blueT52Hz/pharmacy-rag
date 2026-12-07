@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import statistics
+from contextlib import nullcontext
 from typing import Callable
 
 from evaluation.eval_runner import EvalRunner, RunResult
@@ -30,7 +31,7 @@ def pick_subset(goldens: list, size: int) -> list:
 
 
 def run_consistency(runner: EvalRunner, goldens: list, first_results: dict[str, RunResult], runs: int,
-                    subset_size: int, key_facts_fn: KeyFactsFn) -> dict | None:
+                    subset_size: int, key_facts_fn: KeyFactsFn, item_wrapper=None) -> dict | None:
     """Lần 1 dùng kết quả đã có (`first_results` theo id), chạy thêm `runs - 1` lần. None khi tắt hoặc tập con rỗng.
 
     Trả {runs, subset_size, key_facts_std_mean, key_facts_items, tool_sequence_agreement_rate, run_errors}:
@@ -45,7 +46,11 @@ def run_consistency(runner: EvalRunner, goldens: list, first_results: dict[str, 
     all_runs: dict[str, list[RunResult]] = {}
     for golden in subset:
         gid = _meta(golden)["id"]
-        all_runs[gid] = [first_results[gid]] + [runner.run(golden) for _ in range(runs - 1)]
+        reruns = []
+        for _ in range(runs - 1):
+            with item_wrapper(golden) if item_wrapper else nullcontext():  # span gốc để MLflow gom trace (nếu bật)
+                reruns.append(runner.run(golden))
+        all_runs[gid] = [first_results[gid]] + reruns
 
     stds, agree, run_errors = [], 0, 0
     for golden in subset:

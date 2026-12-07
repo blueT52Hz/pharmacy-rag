@@ -23,7 +23,7 @@ def run_experiment(config_path: Path, dataset_path: Path | None = None) -> dict:
     name = str(raw.get("name") or config_path.stem) if isinstance(raw, dict) else config_path.stem
     settings = load_settings(config_path)
     out_path = RESULTS_DIR / f"{name}.json"
-    result = run_eval(settings, dataset_path or Path(settings.evaluation.dataset), out_path)
+    result = run_eval(settings, dataset_path or Path(settings.evaluation.dataset), out_path, run_name=name)
     if result.get("empty"):
         # run_eval không ghi file khi không có dữ liệu; ghi tối thiểu để biết experiment đã được thử.
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)

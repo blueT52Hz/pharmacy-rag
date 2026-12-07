@@ -5,6 +5,7 @@ import hashlib
 import json
 import logging
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import yaml
@@ -69,13 +70,8 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
     return failures
 
 
-def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas",
-             deep: bool = True) -> dict:
-    """`deep=False` bỏ bộ metric DeepEval theo loại câu và Consistency (sweep chỉ cần đường chấm cũ để xếp hạng)."""
-    assert_judge_differs(settings)  # chặn judge trùng model sinh trước khi tốn tiền
-    # Gọi ở đây (không chỉ ở main) để sweep/run_experiment cũng trỏ RAG vào stack eval; phải chạy trước khi
-    # `rag.config` được nạp (load_dataset -> kiểm fixture đã có thể nạp nó).
-    apply_rag_env()
+def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep: bool, session, holder: dict) -> dict:
+    """Thân của run_eval. `holder["results"]` được điền dần để khi bị ngắt, phiên MLflow vẫn ghi được phần đã có."""
     items = load_dataset(dataset_path)
     answerable = [i for i in items if _meta(i).get("answerable", True)]
     if not answerable:
@@ -91,7 +87,10 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     tickets = TicketSource.from_stack_env()  # đăng nhập trước khi nạp model embedding: sai mật khẩu báo lỗi ngay
     runner = EvalRunner(RagPipeline(create_client(), TextEmbedder(), settings), settings, tickets)
 
-    results = [(item, runner.run(item)) for item in items]
+    results = holder.setdefault("results", [])
+    for item in items:
+        with session.trace_item(item) if session else nullcontext():  # span gốc: một trace mỗi câu
+            results.append((item, runner.run(item)))
     errors = [(i, r) for i, r in results if r.error]
     ok = [(i, r) for i, r in results if not r.error]  # câu lỗi (LLM/tool) không vào điểm; số lượng ở counts.errors
     answered = [(i, r) for i, r in ok if _meta(i).get("answerable", True)]
@@ -130,9 +129,10 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
             extra_failures.append(f"bộ metric DeepEval lỗi: {type(exc).__name__}: {str(exc)[:200]}")
         try:
             from evaluation.consistency_check import run_consistency
+            wrapper = (lambda g: session.trace_item(g, "consistency")) if session else None
             consistency = run_consistency(runner, items, {_meta(i).get("id"): r for i, r in results},
                                           settings.evaluation.consistency_runs,
-                                          settings.evaluation.consistency_subset_size, key_facts_fn)
+                                          settings.evaluation.consistency_subset_size, key_facts_fn, wrapper)
         except Exception as exc:
             extra_failures.append(f"Consistency lỗi: {type(exc).__name__}: {str(exc)[:200]}")
     summary = metrics["metrics_summary"]["by_metric"]
@@ -157,7 +157,36 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
               "metrics_by_item": metrics["metrics_by_item"], "metrics_summary": metrics["metrics_summary"],
               "nonfunctional": nonfunctional_summary([r for _, r in results]), "consistency": consistency,
               "settings": dataclasses.asdict(settings)}
-    if out_path is not None:
+    return result
+
+
+def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas",
+             deep: bool = True, run_name: str | None = None, parent_key: str | None = None,
+             use_mlflow: bool = True) -> dict:
+    """`deep=False` bỏ bộ metric DeepEval theo loại câu và Consistency (sweep chỉ cần đường chấm cũ để xếp hạng).
+
+    Có MLFLOW_TRACKING_URI thì mỗi lượt là một MLflow run (xem mlflow_session); `use_mlflow=False` tắt hẳn.
+    """
+    assert_judge_differs(settings)  # chặn judge trùng model sinh trước khi tốn tiền
+    # Gọi ở đây (không chỉ ở main) để sweep/run_experiment cũng trỏ RAG vào stack eval; phải chạy trước khi
+    # `rag.config` được nạp (load_dataset -> kiểm fixture đã có thể nạp nó).
+    apply_rag_env()
+    session = None
+    if use_mlflow:
+        from evaluation.mlflow_session import MlflowSession
+        session = MlflowSession.open(run_name or "eval", settings, parent_key=parent_key)
+    holder: dict = {}
+    try:
+        result = _run_eval_core(settings, dataset_path, framework, deep, session, holder)
+    except BaseException:  # kể cả Ctrl+C: giữ lại trace và phần kết quả đã có
+        if session:
+            session.finish({}, holder.get("results", []), dataset_path, status="aborted")
+        raise
+    if session and result.get("empty"):
+        session.discard()  # không có gì để ghi: đừng để lại spool "đang chạy" cho replay
+    result["mlflow"] = (session.finish(result, holder.get("results", []), dataset_path)
+                        if session and not result.get("empty") else {"status": "disabled"})
+    if out_path is not None and not result.get("empty"):
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
@@ -174,17 +203,19 @@ def main() -> None:
     parser.add_argument("--no-deep", action="store_true", help="bỏ bộ metric DeepEval theo loại câu và Consistency")
     parser.add_argument("--consistency-runs", type=int, default=None,
                         help="ghi đè evaluation.consistency_runs (1 = tắt Consistency)")
+    parser.add_argument("--no-mlflow", action="store_true", help="không ghi kết quả vào MLflow")
+    parser.add_argument("--run-name", default=None, help="tên MLflow run (mặc định: eval)")
     args = parser.parse_args()
     settings = load_settings(args.config)
     if args.consistency_runs is not None:
         settings = dataclasses.replace(settings, evaluation=dataclasses.replace(
             settings.evaluation, consistency_runs=args.consistency_runs))
     result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework,
-                      deep=not args.no_deep)
+                      deep=not args.no_deep, run_name=args.run_name, use_mlflow=not args.no_mlflow)
     if result.get("empty"):
         sys.exit(EXIT_NO_DATA)
     print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "metrics_summary", "nonfunctional", "consistency",
-                                             "refusal_rate", "passed", "gating_enabled", "failures")},
+                                             "refusal_rate", "passed", "gating_enabled", "failures", "mlflow")},
                      ensure_ascii=False, indent=2))
     sys.exit(0 if result["passed"] else 1)
 
