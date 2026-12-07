@@ -90,7 +90,8 @@ def to_test_case(golden, result: RunResult):
         expected_output=golden.expected_output,
         context=golden.context or None,
         retrieval_context=result.retrieval_context or None,
-        tools_called=[ToolCall(name=t["name"], input_parameters=t["input_parameters"]) for t in result.tools_called],
+        tools_called=[ToolCall(name=t["name"], input_parameters=t["input_parameters"], output=t.get("output"))
+                      for t in result.tools_called] or None,
         expected_tools=golden.expected_tools or None,
-        additional_metadata=golden.additional_metadata,
+        metadata=golden.additional_metadata,  # LLMTestCase (deepeval 4.3.7) dùng `metadata`, không có `additional_metadata`
     )

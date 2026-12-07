@@ -53,8 +53,12 @@ prompts:
 
 # Danh gia (RAGAS/DeepEval). metrics: ten metric -> trong so xep hang.
 evaluation:
-  judge_model: deepseek/deepseek-v4-flash
+  # Judge phai khac model sinh (evaluation.judge_guard chan neu trung). Tam thoi dung gemini flash lite.
+  judge_model: google/gemini-3.1-flash-lite
   judge_temperature: 0
+  # Consistency: chay lai moi cau trong tap con N lan (runs <= 1 thi tat), tap con chon xac dinh theo nhom cau.
+  consistency_runs: 3
+  consistency_subset_size: 20
   dataset: evaluation/datasets/golden-v1.json
   holdout_dataset: evaluation/datasets/holdout-v1.json
   metrics:

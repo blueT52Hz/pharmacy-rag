@@ -9,10 +9,13 @@ from rag.chat.openrouter_llm_client import ToolCall
 from rag.chat.tool_executor import ToolExecutor, ToolOutcome
 
 
+TOOL_OUTPUT_MAX_CHARS = 4000  # cắt nội dung kết quả tool khi ghi (đủ cho judge, không phình file kết quả)
+
+
 class RecordingToolExecutor(ToolExecutor):
     def __init__(self, pipeline):
         super().__init__(pipeline)
-        # Mỗi phần tử: {name, input_parameters, ok, error}, theo thứ tự gọi.
+        # Mỗi phần tử: {name, input_parameters, ok, error, output}, theo thứ tự gọi.
         self.calls: list[dict] = []
 
     def run(self, call: ToolCall, turn: ChatTurnContext) -> ToolOutcome:
@@ -29,5 +32,6 @@ class RecordingToolExecutor(ToolExecutor):
             "input_parameters": arguments,
             "ok": event.get("ok") if event else None,
             "error": event.get("error") if event else None,
+            "output": outcome.content[:TOOL_OUTPUT_MAX_CHARS],  # Tool Result Handling cần nội dung tool đã trả
         })
         return outcome
