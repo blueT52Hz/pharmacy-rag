@@ -1,0 +1,57 @@
+# Stack eval riêng cho pharmacy-rag (PHA-80). Project: pharmacy-eval.
+# Gồm Postgres + backend (image có sẵn) + Qdrant. Không có MinIO, OCR, RAG.
+# Chạy qua: python -m evaluation.stack.eval_stack_cli <lệnh> (xem README.md).
+name: pharmacy-eval
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pharmacy-eval-pg:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${EVAL_PG_PORT:-5543}:5432"
+
+  backend:
+    # Image dựng sẵn từ repo backend, không build ở đây và không sửa backend.
+    image: ${EVAL_BACKEND_IMAGE:-pharmacy-backend:latest}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/pharmacy_eval
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      DQG_SECRET_KEY: ${DQG_SECRET_KEY}
+      RAG_INTERNAL_KEY: ${RAG_INTERNAL_KEY}
+      PORT: "3790"
+      TZ: Asia/Ho_Chi_Minh
+      NODE_ENV: development
+      # Để trống: OCR_SERVICE_URL, S3_ENDPOINT, RAG_CORPUS_S3_* (backend tự tắt các tính năng này).
+    volumes:
+      # Script dựng corpus chạy trong container, ghi ra thư mục corpus của fixture.
+      - ./build_fixture_corpus.ts:/app/eval/build_fixture_corpus.ts:ro
+      - ./fixture-v1/corpus:/app/eval-out
+    ports:
+      - "127.0.0.1:${EVAL_BACKEND_PORT:-3890}:3790"
+    restart: "no"
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - pharmacy-eval-qdrant:/qdrant/storage
+    ports:
+      - "127.0.0.1:${EVAL_QDRANT_PORT:-6433}:6333"
+
+volumes:
+  pharmacy-eval-pg:
+  pharmacy-eval-qdrant:

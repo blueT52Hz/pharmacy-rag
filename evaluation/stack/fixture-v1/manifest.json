@@ -1,0 +1,47 @@
+{
+  "fixture": "fixture-v1",
+  "corpusVersion": "fixture_v1",
+  "createdAt": "2026-12-07T00:09:47+00:00",
+  "productionMigrationHead": "20261207100000_hdsd_ten_nguon",
+  "rowCounts": {
+    "national_units": 9,
+    "drugs": 583,
+    "drug_packagings": 600,
+    "drug_leaflet_drafts": 583,
+    "drug_leaflet_versions": 583,
+    "national_drug_ddinter_mapping": 745,
+    "ddinter_drugs": 176,
+    "ddinter_interactions_final": 5051,
+    "drug_disease_interactions": 839,
+    "drug_food_interactions": 96,
+    "branches": 2,
+    "users": 2,
+    "auths": 1,
+    "products": 21,
+    "stock_batches": 24,
+    "stock_movements": 22
+  },
+  "files": {
+    "corpus/documents.jsonl.gz": "d9aa99e950ed8f17afc2c854ede159db9f21875cabb3b4838f7b31a66c59edf5",
+    "corpus/export.json": "98f3b1a56f3187e6e30d488553912766853534b8e0ab7ce015dcc3900e4bfd03",
+    "data/ddinter_drugs.csv.gz": "486665fdeb71e89855071bc33c3532e070e87627942e28541ea74d5de4bd3825",
+    "data/ddinter_interactions_final.csv.gz": "2e19da5d0609d71711d4a562b7bc0ec88107422138288b69909aa506e0e4a683",
+    "data/drug_disease_interactions.csv.gz": "2e4da2498c67fc3636369479de7b0a6e7a6496d124faadc5b6c16905e9a8e2aa",
+    "data/drug_food_interactions.csv.gz": "0fd949ea54b9b051c9f706bcb79e05e8b9cac4818cc22111a7d3c87268ed8235",
+    "data/drug_leaflet_drafts.csv.gz": "334858bb283ef71b56c1f59c9db6f82d9886b9b426cb7dfd6b110b37a766b9e8",
+    "data/drug_leaflet_versions.csv.gz": "5cc03dca6683641cd076d4de7a11cf56af7c1f3fcf6b8884337f64dee577108c",
+    "data/drug_packagings.csv.gz": "88c15285d84c0bcf521cf0bbfaa28418899666c796ed92d4fdaeb32ccc9ca615",
+    "data/drugs.csv.gz": "ee5987d0e290ad87a9c3ed711d9eed962fce18e7fd853c48f32dc553f7f31feb",
+    "data/national_drug_ddinter_mapping.csv.gz": "ad8184a584d678fe3337926bc4578692d389289a356aaee846e6b75694d350e9",
+    "data/national_units.csv.gz": "44fd75d531bb4207cfeb319728d4a521f7c471d5ef1e22910766813b21a76e4c",
+    "export-meta.json": "5a1107343a9cb442037e27f5400e29be9079a30fd5f6fbf1d0b3151c740daa8a",
+    "handwritten.sql": "f83542de3c5a1e6cf649f34104f3ff0eb2c67b526d3ee9236c4b6b73a3f08d51",
+    "leaflet-source/leaflets.jsonl.gz": "a1731813b53bdda3ef35e701633a7c0cec9e65131342f469651d1818e45ee0f7"
+  },
+  "embedding": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dim": 384
+  },
+  "collection": "drug_corpus_fixture_v1"
+}

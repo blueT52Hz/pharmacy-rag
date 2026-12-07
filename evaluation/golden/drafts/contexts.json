@@ -1,0 +1,1798 @@
+[
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-000",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:fbf99d68-0d1f-431b-9fd1-fae2a9dadff4:tac_dung_phu:1",
+        "doc_id": "drug:fbf99d68-0d1f-431b-9fd1-fae2a9dadff4:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "fbf99d68-0d1f-431b-9fd1-fae2a9dadff4",
+        "split_key": "fbf99d68-0d1f-431b-9fd1-fae2a9dadff4",
+        "title": "Irbevel 150",
+        "text": "Thuốc: Irbevel 150 | Hoạt chất: Irbesartan 150mg | Mục: Tác dụng không mong muốn\nGan – mặt: Vàng da (ít gặp); viêm gan, bất thường chức năng gan (hiếm gặp).\nDa - mô dưới da: Viêm mạch bạch cầu (không rõ tần suất).\nCơ – xương và mô liên kết: Đau cơ xương khớp (thường gặp): đau khớp, đau cơ (trong một vài trường hợp liên quan đến tăng nồng độ creatin kinase trong huyết tương), hiện tượng chuột rút (không rõ tần suất).\nThận tiết niệu: Suy giảm chức năng thận, bao gồm suy thận ở bệnh nhân có nguy cơ (không rõ tần suất).\nSinh sản: Rối loạn chức năng sinh sản (ít gặp).\nRói loạn chung: Met moi (thurong gap); tire ngue (it gap).\nXét nghiệm: Tình trạng tăng kali huyết xảy ra ở bệnh nhân đại tháo đường khi điều trị bằng irbesatan thường xuyên hơn so với nhóm chứng (rất thường gặp); thường xuyên ghi nhận tinh trạng tăng đáng kể creatin kinase ở\n.\n- những đối tượng được điều trị bằng irbesartan. Tuy nhiên sự gia tăng nào liên quan đến lâm sàng cơ xương khớp (thường gặp).\nHướng dẫn xử trí tác dụng không mong muốn"
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-001",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6163506e-25bc-429f-a959-65313f2d0f87:qua_lieu:0",
+        "doc_id": "drug:6163506e-25bc-429f-a959-65313f2d0f87:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "6163506e-25bc-429f-a959-65313f2d0f87",
+        "split_key": "6163506e-25bc-429f-a959-65313f2d0f87",
+        "title": "Miratsan 1000 Tab",
+        "text": "Thuốc: Miratsan 1000 Tab | Hoạt chất: Cefadroxil (dưới dạng cefadroxil monohydrat) (Cefadroxil) 1000mg | Mục: Quá liều\n1 | Quá liều\nKhông có sẵn báo cáo lâm sàng nào về việc sử dụng quá liều cefadroxil.\nTuy nhiên, theo kinh nghiệm có được với các cephalosporin khác, các\n- diệt khuẩn của thuốc là do ức chế tổng hợp thành tế bào vi khuẩn. Thuốc gắn vào một hoặc nhiều protein gắn penicillin (PBP) qua đó ức chế tổng hợp thành phần cấu tạo màng tế bào vi khuẩn và ức chế bước cuối cùng của quá trình sinh tổng hợp thành tế bào.\nCơ chế kháng thuốc báo khuẩn và ức\nCefadroxil có thể hoạt động chống lại các sinh vật sản xuất một số loại beta-lactamase như TEM-1 với số lượng ít đến trung bình. Tuy nhiên, nó bị bất hoạt bởi beta-lactamase có thể thủy phân cephalosporin hiệu\n: có nguồn gốc quả như beta-lactamase phổ rộng và cephalosporinase có n nhiễm sắc loạiAmpC.\nCefadroxil không có tác dụng với các chủng vi khuẩn có khả năng làm thay đổi cấu trúc protein gắn penicillin, làm giảm ái lực của protein gắn penicillin với kháng sinh beta lactam."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-002",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:7e23ad93-1002-4713-bccb-36ac6e2ef65c:tac_dung_phu:3",
+        "doc_id": "drug:7e23ad93-1002-4713-bccb-36ac6e2ef65c:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "7e23ad93-1002-4713-bccb-36ac6e2ef65c",
+        "split_key": "7e23ad93-1002-4713-bccb-36ac6e2ef65c",
+        "title": "Hangitor 40",
+        "text": "Thuốc: Hangitor 40 | Hoạt chất: Telmisartan 40mg | Mục: Tác dụng không mong muốn\nDa và mô dưới da: Ngứa, tăng tiết mồ hôi, phát ban (ít gặp); phù mạch (có thể gây tử vong), chàm, ban đỏ, mày đay, phát ban do thuốc, ban da nhiễm độc (hiếm gặp).\nCơ xương và mô liên kết: Đau lưng (đau thần kinh tọa), co thắt cơ, đau cơ (ít gặp); đau khớp, đau chỉ, đau gân, các triệu chứng giống viêm gân (hiếm gặp).\nThận và tiết niệu: Suy thận bao gồm suy thận cấp (it gặp).\nKhác: Đau ngực, suy nhược cơ thể (ít gặp); bệnh giống cúm (hiếm gặp).\nCác chỉ số xét nghiệm: Tăng creatinin huyết (ít gặp); giảm hemoglobin, tăng acid uric huyết, tăng enzym gan, creatinin phosphokinase huyết\n(hiếm gặp).\nMột số tác dụng không mong muốn có thể nghiêm trọng và cần được chăm sóc y tế ngay lập tức. Do đó, đến gặp bác sĩ ngay lập tức nếu gặp bất kỳ triệu chứng nào sau đây: nhiễm trùng huyết (bệnh nhiễm trùng nặng với phản ứng viêm toàn thân), phù mạch; những tác dụng này hiếm gặp nhưng cực kỳ nghiêm trọng. Cần ngừng dùng thuốc và đến gặp bác sĩ ngay lập tức."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-003",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:e85414c1-4dd0-4ddb-a269-88283aa6b0d6:qua_lieu:0",
+        "doc_id": "drug:e85414c1-4dd0-4ddb-a269-88283aa6b0d6:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "e85414c1-4dd0-4ddb-a269-88283aa6b0d6",
+        "split_key": "e85414c1-4dd0-4ddb-a269-88283aa6b0d6",
+        "title": "Gelactive P",
+        "text": "Thuốc: Gelactive P | Hoạt chất: Mỗi 10ml chứa: Magnesi hydroxyd 800mg (Magnesium hydroxide); Nhôm hydroxyd gel khô 800mg; Simethicon nhũ tương 30% (tương đương simethicon 80mg) 266,67mg (Simethicone) | Mục: Quá liều\nQuá liều\nCác triệu chứng nghiêm trọng không xảy ra khi sử dụng thuốc quá liều. Một số triệu chứng đã được báo cáo bao gồm tiêu chảy, đau bụng, nôn.\n- Liều lớn GELACTIVE P có thể gây ra hoặc làm trầm trọng thêm chứng tắc ruột ở những bệnh nhân có nguy cơ cao.\nCách xử trí khi dùng quá liều\nNhôm và magnesi được đào thải qua đường nước tiểu. Điều trị quá liều cấp tính bao gồm tiêm tĩnh mạch calci gluconat, bù nước, lợi tiểu. Trong trường hợp suy giảm chức năng thận, thẩm tách máu và thẩm tách phúc mạc là cần thiết."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-004",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:423e1620-2d48-41dc-8085-d69889452eef:chi_dinh:0",
+        "doc_id": "drug:423e1620-2d48-41dc-8085-d69889452eef:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "423e1620-2d48-41dc-8085-d69889452eef",
+        "split_key": "423e1620-2d48-41dc-8085-d69889452eef",
+        "title": "Miberic 100",
+        "text": "Thuốc: Miberic 100 | Hoạt chất: Allopurinol 100mg | Mục: Chỉ định\nViên nén\nĐiều trị bệnh gout nguyên phát hoặc bệnh gout thứ phát – tăng acid uric do các bệnh lý khác\n(bệnh về hệ tạo máu, bệnh thận) hoặc tăng acid uric trong điều trị một số bệnh (điều trị khối u ác tỉnh).\n- Điều trị bệnh gout mãn tính khi đã xuất hiện các tỉnh thể tophi. bệnh gout tái phát. viêm khớp do gout đi kèm với tăng acid uric niệu, sỏi urat hoặc suy thận.\nĐiều trị tăng acid uric urat niệu.\nĐiều trị và phòng ngừa soi urat.\nPhỏng ngừa tái phát sỏi thận calci ở những bệnh nhân tăng acid uric khi đã áp dụng chế độ ăn kiêng, bù dịch và các biện pháp tương tự nhưng thất bại."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-005",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:d82d7c56-4cc3-4f0b-8cae-67ff4ddbf49b:qua_lieu:1",
+        "doc_id": "drug:d82d7c56-4cc3-4f0b-8cae-67ff4ddbf49b:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "d82d7c56-4cc3-4f0b-8cae-67ff4ddbf49b",
+        "split_key": "d82d7c56-4cc3-4f0b-8cae-67ff4ddbf49b",
+        "title": "Verapamil 40mg",
+        "text": "Thuốc: Verapamil 40mg | Hoạt chất: Verapamil hydroclorid (Verapamil) 40mg | Mục: Quá liều\nGiải độc đặc hiệu: Cần loại bỏ tác dụng ức chế tim, hạ huyết áp và làm chậm nhịp tim.\nThuốc giải độc đặc hiệu: 10-20 ml Calci gluconat 10% tiêm tĩnh mạch, lặp lại nếu cần thiết hoặc truyền nhỏ giọt tĩnh mạch (5 mmol/giờ).\nMột số biện pháp cần thiết: Trường hợp blốc nhĩ thất độ 2 hoặc độ 3, nhịp xoang chậm có thể điều trị bằng atropin, isoprenalin hoặc dùng máy tạo nhịp nhân tạo. Trường hợp huyết áp vẫn thấp, có thể dùng dopamin, dobutamin hoặc noradrenalin. Khi có dấu hiệu suy cơ tim, có thể dùng dopamin, dobutamin, tiêm lặp lại calci gluconat nếu cần thiết."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-006",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:3ea735ff-8afb-4b16-80a3-c861d6a0cadd:tac_dung_phu:0",
+        "doc_id": "drug:3ea735ff-8afb-4b16-80a3-c861d6a0cadd:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "3ea735ff-8afb-4b16-80a3-c861d6a0cadd",
+        "split_key": "3ea735ff-8afb-4b16-80a3-c861d6a0cadd",
+        "title": "Vacobrom",
+        "text": "Thuốc: Vacobrom | Hoạt chất: Bromhexine hydrochloride 4mg | Mục: Tác dụng không mong muốn\nRối loạn hệ miễn dịch\nHiếm (>1/10.000 đến < 1/1.000): Quá mẫn\nKhông biết (không thể ước lượng từ dữ liệu sẵn có): Sốc phản vệ, phản ứng phản vệ.\nRối loạn hệ hô hấp, ngực và trung thất\nKhông biết (không thể ước lượng từ dữ liệu sẵn có): Co thắt phế quản.\nRối loạn dạ dày ruột\nKhông phổ biến (>1/1.000 đến <1/100): Buồn nôn, nôn, tiêu chảy và đau bụng trên.\nRối loạn da và mô dưới da\nHiếm (>1/10.000 đến < 1/1.000): Phát ban.\nKhông biết (không thể ước lượng từ dữ liệu sẵn có): Phù mạch, mày đay, ngứa.\nHướng dẫn cách xử trí ADR\nCác ADR thường nhẹ và qua khỏi trong quá trình điều trị (trừ co thắt phế quản khi dùng thuốc cho người bị hen suyễn).\nThông báo ngay cho bác sĩ hoặc dược sĩ những tác dụng không mong muốn gặp phải khi sử dụng thuốc."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-007",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:5b2f5a51-d38a-4a3a-94ff-8f16fcba7510:qua_lieu:0",
+        "doc_id": "drug:5b2f5a51-d38a-4a3a-94ff-8f16fcba7510:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "5b2f5a51-d38a-4a3a-94ff-8f16fcba7510",
+        "split_key": "5b2f5a51-d38a-4a3a-94ff-8f16fcba7510",
+        "title": "Amxolstad 15",
+        "text": "Thuốc: Amxolstad 15 | Hoạt chất: Ambroxol hydrochloride 15mg | Mục: Quá liều\n14.\n15.\n16.\nKhông có dữ liệu về sử dụng thuốc quá liều, không dùng quá liều chỉ định của thuốc.\nTích cực theo dõi để có biện pháp xử lý kịp thời."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-008",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:993b7e4d-25ae-47cd-a10f-2096f7cb63c0:bao_quan:0",
+        "doc_id": "drug:993b7e4d-25ae-47cd-a10f-2096f7cb63c0:bao_quan",
+        "doc_type": "drug_section",
+        "section": "bao_quan",
+        "drug_id": "993b7e4d-25ae-47cd-a10f-2096f7cb63c0",
+        "split_key": "993b7e4d-25ae-47cd-a10f-2096f7cb63c0",
+        "title": "Vắc xin uốn ván bạch hầu hấp phụ (Td)",
+        "text": "Thuốc: Vắc xin uốn ván bạch hầu hấp phụ (Td) | Hoạt chất: Giải độc tố uốn ván tinh chế Mỗi liều 0,5ml vắc xin chứa: Giải độc tố uốn ván tinh chế ít nhất 20 đvqt; Giải độc tố bạch hầu tinh chế Giải độc tố bạch hầu tinh | Mục: Bảo quản\nỞ nhiệt độ từ +2 °C đến +8 °C, tránh đông đá.\n| HẠN DÙNG: 30 tháng kể từ ngày cơ sở sản xuất bắt đầu tiến hành thử nghiệm công hiệu cho kết quả có giá trị.\n| Đọc kỹ hướng dẫn sử dụng trước khi dùng.\nVắc xin bán theo đơn.\nĐể xa tầm tay trẻ em."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-009",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:8ec6bb25-e171-4948-8f93-6472d6a3c37c:tac_dung_phu:1",
+        "doc_id": "drug:8ec6bb25-e171-4948-8f93-6472d6a3c37c:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "8ec6bb25-e171-4948-8f93-6472d6a3c37c",
+        "split_key": "8ec6bb25-e171-4948-8f93-6472d6a3c37c",
+        "title": "Bihasal 10",
+        "text": "Thuốc: Bihasal 10 | Hoạt chất: Bisoprolol fumarat (Bisoprolol) 10mg | Mục: Tác dụng không mong muốn\nNhịp tim chậm (ở những bệnh nhân tăng huyết áp/đau thắt ngực).\nCác rối loạn về mạch\nThường gặp. Cảm giác lạnh hay tê cóng tay chân, hạ huyết áp đặc biệt ở bệnh nhân suy tim.\nÍt gặp: Hạ huyết áp thế đứng.\nCác rối loạn về hô hấp, ngực và trung thất\nÍt gặp Co thắt phế quản ở những bệnh nhân bị hen phế quản hay có tiền sử tắc nghẽn đường thở.\nCác rối loạn về cơ xương và mô liên kết\nItgặp Yếu cơ, vọp bẻ.\nCác rối loạn về hệ sinh sản và tuyển vi\nHiếm gặp: Rối loạn cương dương.\nCác rối loạn khác\nThường gặp: Suy nhược (ở những bệnh nhân suy tim man tỉnh), mệt mỏi *\nÍt gặp: Suy nhược (ở những bệnh nhân tăng huyết áp đau thắt ngực).\nCác xét nghiệm\nHiền gặp Tăng triglycerid, tăng men gan (ALAT,ASAT).\n(* ) Đặc biệt xuất hiện khi bắt đầu điều trị ở bệnh nhân cao huyết áp hoặc đau thắt ngực. Nhìn chung nhẹ và thưởng biến mất sau 1 – 2 tuần."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-010",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:dfa03ee4-3480-4239-b681-7cfa51691723:chi_dinh:0",
+        "doc_id": "drug:dfa03ee4-3480-4239-b681-7cfa51691723:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "dfa03ee4-3480-4239-b681-7cfa51691723",
+        "split_key": "dfa03ee4-3480-4239-b681-7cfa51691723",
+        "title": "Etodolac 200",
+        "text": "Thuốc: Etodolac 200 | Hoạt chất: Etodolac 200mg | Mục: Chỉ định\nXem xét cẩn thận những lợi ích và rủi ro tiềm ẩn của ETODOLAC 200 và các lựa chọn điều trị khác trước khi quyết định sử dụng ETODOLAC 200. Sử dụng liều thấp nhất có hiệu quả trong thời gian ngắn nhất phù hợp với mục tiêu điều trị bệnh của từng cá nhân. ETODOLAC 200 được chỉ định để:\nSử dụng cấp tính hoặc lâu dài nhằm kiểm soát dấu hiệu và triệu chứng trong trường\nSHOP TH hợp:\n+ Viêm xương khớp.\n+Viêm khớp dạng thấp.\n- Kiểm soát các cơn đau cấp tính."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-011",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:539ff5c4-e1af-4741-b956-6f970bc135cc:thai_ky_cho_con_bu:0",
+        "doc_id": "drug:539ff5c4-e1af-4741-b956-6f970bc135cc:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "539ff5c4-e1af-4741-b956-6f970bc135cc",
+        "split_key": "539ff5c4-e1af-4741-b956-6f970bc135cc",
+        "title": "Can-putaleng",
+        "text": "Thuốc: Can-putaleng | Hoạt chất: Mỗi gói 4,5g chứa: L-ornithin L-aspartat 3g | Mục: Phụ nữ có thai, cho con bú\nTác dụng gây quái thai hoặc phôi không được biết đến. Không có kinh nghiệm sử dụng trong khi mang thai hoặc cho con bú.\nKhông nên sử dụng thuốc ở phụ nữ có thai và cho con bú. Tuy nhiên nếu việc điều trị là cần thiết, cần cân nhắc rủi ro nguy cơ và lợi ích.\n100109-C.T.C"
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-012",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:bf82d2cb-766a-47d8-85fe-ae41d8d43cf2:thai_ky_cho_con_bu:0",
+        "doc_id": "drug:bf82d2cb-766a-47d8-85fe-ae41d8d43cf2:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "bf82d2cb-766a-47d8-85fe-ae41d8d43cf2",
+        "split_key": "bf82d2cb-766a-47d8-85fe-ae41d8d43cf2",
+        "title": "Mibeonate – N",
+        "text": "Thuốc: Mibeonate – N | Hoạt chất: Betamethason (dưới dạng Betamethason valerat) 0,1% (Betamethasone); Neomycin sulfat 0,5% (Neomycin) | Mục: Phụ nữ có thai, cho con bú\nBÚ\nSử dụng thuốc cho phụ nữ có thai\n- Giới hạn dữ liệu việc sử dụng MIBEONATE – N ở phụ nữ có\nAN\nBÌNH DƯƠNG\nTỔNG GIÁM ĐỐC\nDS. Trần Đình Hương\n:370\nLIE\nH\nDER\nJAN A\n002 x OAD\nDOG MAID thai. Neomycin có trong máu mẹ có thể đi qua nhau thai và có thể làm tăng nguy cơ về mặt lý thuyết độc tính trên thai nhi. Không khuyến cáo sử dụng MIBEONATE–N cho phụ nữ có thai.\nSử dụng thuốc cho phụ nữ cho con bú\nKhông khuyến cáo sử dụng MIBEONATE – N cho phụ nữ cho con bú."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-013",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:cdda7e0f-2fca-4b16-b195-b11bf78edd56:qua_lieu:0",
+        "doc_id": "drug:cdda7e0f-2fca-4b16-b195-b11bf78edd56:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "cdda7e0f-2fca-4b16-b195-b11bf78edd56",
+        "split_key": "cdda7e0f-2fca-4b16-b195-b11bf78edd56",
+        "title": "Usipo 200",
+        "text": "Thuốc: Usipo 200 | Hoạt chất: Sacubitril/Valsartan 226,21mg (tương đương sacubitril 97,2mg (Sacubitril); valsartan 102,8mg) (Valsartan) | Mục: Quá liều\nDữ liệu liên quan đến quá liều ở người còn hạn chế. Một liều đơn 583 mg sacubitril/617 mg valsartan và dùng đa liều 437 mg sacubitril/463 mg valsartan ( 14 ngày) đã được nghiên cứu trên các đối tượng khỏe mạnh và cho thấy sự dung nạp tốt.\nHạ huyết áp là triệu chứng quá liều có thể xảy ra nhất do tác động làm giảm huyết áp của sacubitril/valsartan. Nên thực hiện điều trị triệu chứng.\nSacubitril/valsartan không thể được loại bỏ bằng lọc máu do sự gắn kết cao với\n- protein."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-014",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:5691dc28-72f2-4f18-9913-690a7b266c54:chi_dinh:0",
+        "doc_id": "drug:5691dc28-72f2-4f18-9913-690a7b266c54:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "5691dc28-72f2-4f18-9913-690a7b266c54",
+        "split_key": "5691dc28-72f2-4f18-9913-690a7b266c54",
+        "title": "Zenmiris 500",
+        "text": "Thuốc: Zenmiris 500 | Hoạt chất: Cefprozil (dưới dạng Cefprozil monohydrat 523,1mg) (Cefprozil) 500mg | Mục: Chỉ định\nCefprozil được chỉ định để điều trị các nhiễm khuẩn nhẹ và trung bình gây ra bởi các vi khuẩn nhạy cảm:\nNhiễm khuẩn đường hô hấp trên\nViêm họng, viêm amidan do Streptococcus pyogenes.\nLưu ý: Penicillin tiêm bắp thường được sử dụng để dự phòng và điều trị nhiễm khuẩn do liên cầu bao gồm dự phỏng sốt thấp khớp. Cefprozil nói chung có hiệu quả trong việc loại bỏ Streptococcus pyogenes khỏi vỏm họng, tuy nhiên không có dữ liệu về hiệu quả của cefprozil trong dự phòng sốt thấp khớp.\nViêm tai giữa do Streptococcus pneumoniae, Haemophilus influenzae (bao gồm các chủng sản xuất ß-lactamase), Moraxella catarrhalis (bao gồm các chủng sản xuất B-lactamase).\nLưu ý: Trong điều trị viêm tại giữa gây ra bởi các chủng sản xuất ß-lactamase, cefprozil có tỷ lệ diệt khuẩn thấp hơn các thuốc có chứa chất ức chế Blactamase. Cân nhắc khi sử dụng cefprozil, tỷ lệ diệt khuẩn thấp cần cân bằng với tính nhạy cảm của vi khuẩn ở địa phương và nguy cơ tăng độc tính của các chát úrc ché ß-lactamase."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-015",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:2ba63f20-ca82-4fe1-a55d-bed4aa947191:thai_ky_cho_con_bu:3",
+        "doc_id": "drug:2ba63f20-ca82-4fe1-a55d-bed4aa947191:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "2ba63f20-ca82-4fe1-a55d-bed4aa947191",
+        "split_key": "2ba63f20-ca82-4fe1-a55d-bed4aa947191",
+        "title": "Lacisartan HCT 100/12.5",
+        "text": "Thuốc: Lacisartan HCT 100/12.5 | Hoạt chất: Losartan kali 100mg, Hydroclorothiazid 12,5mg | Mục: Phụ nữ có thai, cho con bú\nLiều cao thiazid có thể gây ức chế tiết sữa. Nếu phải sử dụng\nLacisartan HCTtrong khi cho con bú, nên sử dụng liều thấp nhất có thể.\nẢNH HƯỞNG CỦA THUỐC ĐỐI VỚI CÔNG VIỆC\nChưa có nghiên cứu về sự ảnh hưởng của Lacisartan HCT lên khả năng lái xe và vận hành máy móc. Tuy nhiên, choáng váng và buồn ngủ có thể xảy ra khi sử dụng thuốc điều trị tăng huyết áp, đặc biệt lúc khởi đầu điều trị hay tăng liều. Do đó bệnh nhân cần chú ý các tác dụng không mong muốn này."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-016",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:f8d1cc1e-947d-4cb0-9e3e-dde47e18809a:qua_lieu:0",
+        "doc_id": "drug:f8d1cc1e-947d-4cb0-9e3e-dde47e18809a:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "f8d1cc1e-947d-4cb0-9e3e-dde47e18809a",
+        "split_key": "f8d1cc1e-947d-4cb0-9e3e-dde47e18809a",
+        "title": "Mibepred ODT 5",
+        "text": "Thuốc: Mibepred ODT 5 | Hoạt chất: Prednisolon (dưới dạng Prednisolon natri metasulfobenzoat 7,86mg) (Prednisolone) 5mg | Mục: Quá liều\nQuá liều\nDùng kéo dài prednisolon có thể gây ra các triệu chứng tâm thần, mặt tròn, lắng đọng mở bất thường, i dịch. ăn nhiều, tăng cân, rậm lông, trứng cá, văn da, bầm máu, tăng tiết mồ hòi, nhiễm sắc tố da, da vay khô, tóc thưa, tăng huyết áp, nhịp tim nhanh, viêm tĩnh mạch huyết khối, giảm sức đề kháng với nhiễm trùng, cân bằng nitrogen âm tính, chậm liền vết thương và xương, đau đầu, yếu mệt, rối loạn kinh nguyệt, các triệu chứng mãn kinh nặng hơn, bệnh thần kinh, loãng xương, gãy xương, loét dạ dày – tá tràng, giảm dung nạp glucose, hạ kali huyết và suy thượng thận. Gan to và chướng bụng đã gặp ở trẻ em.\nCách xử trí khi dùng quá liều\nĐiều trị quá liều cấp: rửa dạ dày hoặc gây nôn ngay lập tức, sau đó điều trị triệu chứng và hỗ trợ.\nĐiều trị quá liều mãn tính ở bệnh nhân mắc bệnh nặng phải tiếp tục dùng steroid, có thể giảm liều prednisolon tạm thời hoặc luân phiên ngày điều trị."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-017",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:1bb9ce82-5838-4a1a-ba84-51787fbff156:thai_ky_cho_con_bu:0",
+        "doc_id": "drug:1bb9ce82-5838-4a1a-ba84-51787fbff156:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "1bb9ce82-5838-4a1a-ba84-51787fbff156",
+        "split_key": "1bb9ce82-5838-4a1a-ba84-51787fbff156",
+        "title": "Elossy Baby",
+        "text": "Thuốc: Elossy Baby | Hoạt chất: Xylometazolin hydroclorid (Xylometazoline (nasal)) 0,025% | Mục: Phụ nữ có thai, cho con bú\n8.1 Phụ nữ mang thai\nChưa rõ ảnh hưởng của xylometazolin trên bào thai, chỉ nên dùng thuốc này khi thật cần thiết.\n8.2 Phụ nữ cho con bú\nChưa rõ xylometazolin có tiết vào sữa mẹ không, thận trọng khi dùng thuốc cho phụ nữ đang cho con bú.\n9. Ảnh hưởng lên khả năng lái xe và vận hành máy móc:\nThuốc không ảnh hưởng hoặc ảnh hưởng không đáng kể lên khả năng lái xe và vận hành máy móc.\n10. Tương tác với các thuốc khác và các dạng tương tác khác:\nSử dụng đồng thời xylometazoline và các thuốc ức chế monoamine oxidase (MADIs) hoặc các thuốc chống trầm cảm ba vòng có thể dẫn đến tăng huyết áp do ảnh hưởng đến chức năng tim mạch."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-018",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:9e2ae9cc-61c1-4d28-9f91-efcb3f435dff:qua_lieu:3",
+        "doc_id": "drug:9e2ae9cc-61c1-4d28-9f91-efcb3f435dff:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "9e2ae9cc-61c1-4d28-9f91-efcb3f435dff",
+        "split_key": "9e2ae9cc-61c1-4d28-9f91-efcb3f435dff",
+        "title": "Acetalvic 500 Tab.",
+        "text": "Thuốc: Acetalvic 500 Tab. | Hoạt chất: Paracetamol (Acetaminophen) 500mg | Mục: Quá liều\n• Khi cho uống, hòa loãng dung dịch N-acetylcystein với nước hoặc đồ uống không có rượu để đạt dung dịch 5% và phải uống trong vòng 1 giờ sau khi pha. Cho uống\nN-acetylcystein với liều đầu tiên là 140 mg/kg, sau đó cho tiếp 17 liều nữa, mỗi liều 70 mg/kg cách nhau 4 giờ một lần. Chấm dứt điều trị nếu xét nghiệm paracetamol trong huyết tương cho thấy nguy cơ độc hại gan thấp. Cũng có thể dùng N-acetylcystein theo đường tĩnh mạch: liều ban đầu là 150 mg/kg, pha trong\n200 mil glucose 5%, tiêm tĩnh mạch trong 15 phút; sau đó truyền tĩnh mạch liều 50 mg/kg trong 500 ml glucose 5% trong 4 giờ; tiếp theo là 100 mg/kg trong 1 lít dung dịch trong vòng 16 giờ tiếp theo. Nếu không có dung dịch glucose 5% thì có thể dùng dung dịch natri clorid 0,9%. ADR của N-acetylcystein gồm ban da (gồm cả mày đay, không yêu cầu phải ngừng thuốc), buồn nôn, nôn, ỉa chảy, và phản ứng kiểu phản vệ.\n* Nếu không có N-acetylcystein, có thể dùng methionin (xem chuyên luận\nMethionin)."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-019",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:86550296-5dea-48b7-94a1-d7860734e309:tac_dung_phu:1",
+        "doc_id": "drug:86550296-5dea-48b7-94a1-d7860734e309:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "86550296-5dea-48b7-94a1-d7860734e309",
+        "split_key": "86550296-5dea-48b7-94a1-d7860734e309",
+        "title": "Urbisan 120",
+        "text": "Thuốc: Urbisan 120 | Hoạt chất: Febuxostat 120mg (Febuxostat) 120mg | Mục: Tác dụng không mong muốn\nTrong mỗi nhóm tần suất, các phản ứng bất lợi được trình bày theo sự giảm dần mức độ nghiêm trọng.\nRối loạn hệ tạo máu và bạch huyết\n+Hiếm gặp: giảm toàn thể huyết cầu, giảm tiểu cầu, mất bạch cầu hạt\nRối loạn hệ miễn dịch\n+ Hiếm gặp: phản ứng phản vệ*, mẫn cảm với thuốc*\nRối loạn nội tiết\n+ Ít gặp: tăng hoocmon kích thích tuyến giáp trong máu.\nRối loạn mắt\n+ Hiếm gặp: nhìn mờ.\nRối loạn dinh dưỡng và chuyển hóa\n+Thường gặp: đợt bùng phát bệnh gout.\n+ Ít gặp: đái tháo đường, tăng lipid huyết, giảm sự ngon miệng, tăng cân.\n+ Hiếm gặp: giảm cân, tăng sự ngon miệng, chán ăn.\nRối loạn tâm thần\n+ Ít gặp: giảm ham muốn tình dục, mất ngủ.\n+Hiếm gặp: căng thẳng.\nRối loạn hệ thần kinh\n+Thường gặp: đau đầu.\n+ Ít gặp: chóng mặt, dị cảm, liệt nửa người, mất ngủ, thay đổi vị giác, giảm cảm giác, giảm khướu giác.\nRối loạn tai và hệ thống mê đạo\n+ Hiếm gặp: ù tai.\nRối loạn tim mạch\n+ Ít gặp: rung tâm nhĩ, đánh trống ngực, bất thường ECG, block nhánh trái, nhịp nhanh xoang.\n+Hiếm gặp: đột tử do tim*"
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-020",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6a103492-3cde-47e6-8d19-74136340da49:qua_lieu:2",
+        "doc_id": "drug:6a103492-3cde-47e6-8d19-74136340da49:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "6a103492-3cde-47e6-8d19-74136340da49",
+        "split_key": "6a103492-3cde-47e6-8d19-74136340da49",
+        "title": "Spiramycin 0,75 MIU",
+        "text": "Thuốc: Spiramycin 0,75 MIU | Hoạt chất: Spiramycin 750.000IU | Mục: Quá liều\nThuốc có tác dụng kìm khuẩn trên vi khuẩn đang phân chia tế bào.\nCơ chế tác dụng của thuốc là tác dụng trên các tiểu đơn vị 50S của ribosom vi khuẩn và ngăn cản vi khuẩn tổng hợp protein. Ở các nồng độ trong huyết thanh, thuốc có tác dụng chủ yếu kìm khuẩn, nhưng khi đạt nồng độ cao, thuốc có thể diệt khuẩn chậm đối với vi khuẩn nhạy cảm nhiều.\nỞ những nơi có mức kháng thuốc rất thấp, spiramycin có tác dụng kháng các chủng Gram dương, các chủng Coccus như Staphylococcus, Pneumococcus, Meningococcus, phần lớn các chúng Gonococcus, 75% chủng Streptococcus và Enterococcus. Các chủng\nBordetella pertussis, Corynebacteria, Chlamydia, Actinomyces, một số chung Mycoplasma và Toxoplasma cũng nhạy cảm với spiramycin.\n+ Dự phòng viêm màng não do Meningococcus trong trường hợp chống chỉ định với | Spiramycin không có tác dụng với các vi khuẩn đường ruột Gram âm. Cũng đã có thông rifampicin."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-021",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:22f337fc-8e78-430f-8056-aa1a9339df45:qua_lieu:3",
+        "doc_id": "drug:22f337fc-8e78-430f-8056-aa1a9339df45:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "22f337fc-8e78-430f-8056-aa1a9339df45",
+        "split_key": "22f337fc-8e78-430f-8056-aa1a9339df45",
+        "title": "Telmisartan 40mg",
+        "text": "Thuốc: Telmisartan 40mg | Hoạt chất: Telmisartan 40mg | Mục: Quá liều\n+ Đái tháo đường, suy thận, tuổi (> 70 tuổi)\n+ Kết hợp với một hoặc nhiều sản phẩm thuốc khác có ảnh hưởng đến hệ\nRAA và/ hoặc bổ sung kali. Các sản phẩm thuốc hoặc các nhóm trị liệu của các sản phẩm thuốc có thể gây tăng kali máu là các chất thay thế muối có chứa kali, thuốc lợi tiểu tiết kiệm kali, thuốc ức chế men chuyển, thuốc đối kháng thụ thể angiotensin II, các sản phẩm thuốc chống viêm không steroid\n(NSAID, bao gồm cả thuốc ức chế COX-2), ức chế miễn dịch (cyclosporin hoặc tacrolimus) và trimethoprim.\n+ Các sự kiện xen kẽ, đặc biệt là mất nước, mất bù tim cấp tính, nhiễm toan chuyển hóa, làm suy giảm chức năng thận, làm xấu đi tình trạng thận (ví dụ như các bệnh truyền nhiễm), ly giải tế bào (ví dụ như thiếu máu cục bộ cấp tính, tiêu cơ vân).\n- Sorbitol: Bệnh nhân có vấn đề di truyền hiếm gặp của không dung nạp fructose không nên dùng thuốc."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-022",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:820590fd-5257-4e39-989c-0845a7ba0acd:thai_ky_cho_con_bu:0",
+        "doc_id": "drug:820590fd-5257-4e39-989c-0845a7ba0acd:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "820590fd-5257-4e39-989c-0845a7ba0acd",
+        "split_key": "820590fd-5257-4e39-989c-0845a7ba0acd",
+        "title": "Smec - Meyer",
+        "text": "Thuốc: Smec - Meyer | Hoạt chất: Diosmectit 3g | Mục: Phụ nữ có thai, cho con bú\nKhông có dữ liệu hoặc dữ liệu hạn chế (dưới\n300 trường hợp mang thai) về việc sử dụng\n• Trên thực tế, liều hàng ngày có thể tăng gấp diosmectit ở phụ nữ mang thai.\nđôi khi bắt đầu điều trị.\n-\nTrong các chỉ định khác:\n+ Người lớn: Trung bình 3 gói/ngày.\nCách dùng:\nLượng thuốc trong gói phải được pha thành hỗn dịch ngay trước khi sử dụng. Nên dùng sau bữa ăn trong viêm thực quản. Uống xa bữa ăn trong các chỉ định khác.\nTrẻ em: Thuốc có thể pha với 50 ml nước dùng trong ngày, hoặc trộn đều vào thức ăn lỏng hay sệt như: nước dùng/ súp, mứt quả, thức ăn xay nhuyễn, thức ăn trẻ em ...\nNgười lớn: Lượng thuốc trong gói có thể pha với nửa ly nước."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-golden-023",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:fe5d7b6c-9555-4170-be0d-d0357b92df1e:qua_lieu:0",
+        "doc_id": "drug:fe5d7b6c-9555-4170-be0d-d0357b92df1e:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "fe5d7b6c-9555-4170-be0d-d0357b92df1e",
+        "split_key": "fe5d7b6c-9555-4170-be0d-d0357b92df1e",
+        "title": "Acetylcystein 200 mg",
+        "text": "Thuốc: Acetylcystein 200 mg | Hoạt chất: Acetylcystein (Acetylcysteine) 200mg | Mục: Quá liều\nNghiên cứu ở người khỏe mạnh tình nguyện sử dụng liều 11,2 g acetylcystein mỗi ngày trong ba tháng cho thấy chưa bị các tác dụng phụ nghiêm trọng. Liều dùng acetylcystein đường uống 500 mg/kg cân nặng cho thấy dung nạp mà không có bất kỳ triệu chứng nhiễm độc.\n- Dấu hiệu và triệu chứng: Quá liều acetylcystein cấp tính có thể gây ra các triệu chứng tiêu hóa như buồn nôn, nôn và tiêu chảy.\n- Cách xử trí: Không có thuốc điều trị acetylcystein đặc hiệu. Do đó điều trị triệu chứng.\n12. Đặc tính dược lực học, dược động học"
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-holdout-000",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:5dd9563f-d5ad-47c7-8406-36772c49f360:thai_ky_cho_con_bu:0",
+        "doc_id": "drug:5dd9563f-d5ad-47c7-8406-36772c49f360:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "5dd9563f-d5ad-47c7-8406-36772c49f360",
+        "split_key": "5dd9563f-d5ad-47c7-8406-36772c49f360",
+        "title": "STAR Amko",
+        "text": "Thuốc: STAR Amko | Hoạt chất: Ambroxol hydrochloride 20mg 20mg | Mục: Phụ nữ có thai, cho con bú\nSử dụng thuốc cho phụ nữ có thai:\nAmbroxol hydrochloride qua hàng rào nhau thai. Những nghiên cứu phi lâm sàng không cho thấy tác dụng gây hại trực tiếp hoặc gián tiếp đến thai kỳ, sự phát triển phôi/thai, sự phát triển trước hoặc sau khi sinh.\nV2_1/2\nHARMACEUTICAL\nCOMPANY 36\nKinh nghiệm lâm sàng trên phạm vi rộng sau 28 tuần mang thai không cho thấy bằng chứng về ảnh hưởng bất lợi đến thai.\nTuy nhiên, nên tuân thủ những thận trọng thông thường liên quan đến việc sử dụng thuốc trong thời kỳ mang thai. Đặc biệt không nên dùng viên ngậm Star Amko trong 3 tháng đầu của thai kỳ.\nSử dụng thuốc cho phụ nữ cho con bú:\nAmbroxol hydrochloride được tiết vào sữa mẹ. Không khuyến cáo dùng viên ngậm Star\nAmko cho bà mẹ đang cho con bú mặc dù không thấy những tác dụng bất lợi trên trẻ bú mẹ."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-holdout-001",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:4d693cb7-1cea-4ec5-b5ec-b0e5dc4667be:qua_lieu:0",
+        "doc_id": "drug:4d693cb7-1cea-4ec5-b5ec-b0e5dc4667be:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "4d693cb7-1cea-4ec5-b5ec-b0e5dc4667be",
+        "split_key": "4d693cb7-1cea-4ec5-b5ec-b0e5dc4667be",
+        "title": "Atostine 20/10",
+        "text": "Thuốc: Atostine 20/10 | Hoạt chất: Atorvastatin(dưới dạng Atorvastatin calci) 20mg (Atorvastatin); Ezetimibe 10mg (Ezetimibe) | Mục: Quá liều\nAtostine\nTrong trường hợp quá liều, nên điều trị triệu chứng và hỗ trợ. Xét nghiệm chức năng gan nên được thực hiện và cần theo dõi nồng độ CPK huyết thanh.\nEzetimibe\nTrong các nghiên cứu lâm sàng, ezetimibe liều 50 mg/ngày dùng đến 14 ngày ở 15 đối tượng khỏe mạnh hoặc liều 40 mg/ngày dùng đến 56 ngày ở 18 bệnh nhân tăng cholesterol máu nguyên phát, nói chung, đều được dung nạp tốt. Chỉ có vài báo cáo về trường hợp dùng thuốc quá liều và phần lớn đều không kèm theo tác dụng bất lợi. Các tác dụng bất lợi được báo cáo khi dùng thuốc quá liều đều không nghiêm trọng. Ở động vật, không thấy có độc tính nào sau khi dùng liều duy nhất\n5000mg/kg ezetimibe ở chuột và 3000mg / kg ở chó.\nAtorvastatin\nDo sự kết hợp mạnh của atorvastatin với protein huyết tương nên thẩm phân máu không tăng đáng kể độ thanh thải atorvastatin."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-holdout-002",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:02df8cce-fec1-4eca-8970-c9c1c7f0adc1:tac_dung_phu:0",
+        "doc_id": "drug:02df8cce-fec1-4eca-8970-c9c1c7f0adc1:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "02df8cce-fec1-4eca-8970-c9c1c7f0adc1",
+        "split_key": "02df8cce-fec1-4eca-8970-c9c1c7f0adc1",
+        "title": "Cevit 0,1g",
+        "text": "Thuốc: Cevit 0,1g | Hoạt chất: Acid ascorbic (Ascorbic acid) 100mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC:\nTăng oxalat - niệu, buồn nôn, nôn, ợ nóng, co cứng cơ bụng, mệt mỏi, đỏ bừng, nhức đầu, mất ngủ, và tình trạng buồn ngủ đã xảy ra. Sau khi uống 1 liều 1g hàng ngày hoặc lớn hơn, có thể xảy ra tiêu chảy.\nThường gặp, ADR>1/100:\n* Thận: Tăng oxalat niệu.\nÍt gặp, 1/1000<ADR<1/100:\n• Máu: Thiếu máu tan máu.\n• Tim mạch: Bừng đỏ, suy tim.\n*\nThần kinh trung ương: Xỉu, chóng mặt, nhức đầu, mệt mỏi.\n* Dạ dày - ruột: Buồn nôn, nôn, ợ nóng, đau bụng, co thắt cơ bụng, đầy bụng, tiêu chảy.\n* Thần kinh - cơ và xương: Đau cạnh sườn.\nHướng dẫn cách xử trí ADR\nKhông nên ngừng đột ngột sau khi sử dụng vitamin C liều cao trong thời gian dài để phòng ngừa bệnh scorbut hồi ứng do có sự cảm ứng quá trình chuyển hóa vitamin C; vì đó là một đáp ứng sinh lý và là hậu quả của dùng liều cao vitamin C trước đó."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-holdout-003",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:3e59985a-c15c-48b5-baea-cfcdb152e08b:qua_lieu:0",
+        "doc_id": "drug:3e59985a-c15c-48b5-baea-cfcdb152e08b:qua_lieu",
+        "doc_type": "drug_section",
+        "section": "qua_lieu",
+        "drug_id": "3e59985a-c15c-48b5-baea-cfcdb152e08b",
+        "split_key": "3e59985a-c15c-48b5-baea-cfcdb152e08b",
+        "title": "Amricin",
+        "text": "Thuốc: Amricin | Hoạt chất: L-Ornithin L-Aspartat 6g 6g | Mục: Quá liều\nTính đến nay, không có triệu chứng ngộ độc nào được quan sát thấy trong trường hợp dùng quá liều ornithin aspartat. Trong trường hợp quá liều, nên điều trị theo các triệu chứng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q0-holdout-004",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:5564d2f3-473f-4181-9573-ee09855df26a:thai_ky_cho_con_bu:0",
+        "doc_id": "drug:5564d2f3-473f-4181-9573-ee09855df26a:thai_ky_cho_con_bu",
+        "doc_type": "drug_section",
+        "section": "thai_ky_cho_con_bu",
+        "drug_id": "5564d2f3-473f-4181-9573-ee09855df26a",
+        "split_key": "5564d2f3-473f-4181-9573-ee09855df26a",
+        "title": "Lukair",
+        "text": "Thuốc: Lukair | Hoạt chất: Montelukast (dưới dạng Montelukast Sodium 10,4mg) (Montelukast) 10mg | Mục: Phụ nữ có thai, cho con bú\nPhụ nữ có thai\nAn toàn khi dùng thuốc trong thời kỳ mang thai chưa được xác lập. Do đó, chỉ nên dùng montelukast ở phụ nữ mang thai nếu lợi ích dự tính cao hơn nguy cơ có thể xảy ra đối với thai.\nĐã có các báo cáo hiếm gặp về khuyết tật chi bẩm sinh ở con của những bệnh nhân được điều trị bằng montelukast. Tuy nhiên, hầu hết các người mẹ này đã sử dụng các thuốc điều trị hen khác trong quá trình mang thải. Do chưa có sự nhất quán về các bất thường bẩm sinh, mối liên quan giữa việc sử dụng montelukast và sự phát triển các bất thường bẩm sinh chưa được xác nhận.\nCho con bú\nChưa rõ montelukast được bài tiết vào sữa mẹ hay không. Do đó không nên sử dụng thuốc ở phụ nữ cho con bú, trừ khi lợi ích dự tính của thuốc cao hơn nguy cơ có thể xảy ra và tham khảo ý kiến của bác sĩ.\nẢNH HƯỞNG LÊN KHẢ NĂNG LÁI XE VÀ VẬN HÀNH MÁY MÓC:\nCần thận trọng khi lái xe hoặc vận hành máy móc vì có thể xảy ra chóng mặt hoặc mệt mỏi. X-"
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-golden-000",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:308:0",
+        "doc_id": "ddinter-disease:308",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter900",
+        "title": "Ibuprofen - Bệnh thận",
+        "text": "Hoạt chất: Ibuprofen | Mục: Tương tác với bệnh\nBệnh: Bệnh thận | Mức độ: Nghiêm trọng (Major)\nMô tả: Sử dụng lâu dài các thuốc chống viêm không steroid (NSAID) đã dẫn đến hoại tử nhú thận và các tổn thương thận khác. Độc tính trên thận đã được thấy ở những bệnh nhân có prostaglandin thận có vai trò bù trừ trong việc duy trì tưới máu thận: ở những bệnh nhân như vậy, NSAID có thể làm giảm tổng hợp prostaglandin phụ thuộc vào liều và thứ hai, trong lưu lượng máu thận, có thể gây mất bù thận. Bệnh nhân có nguy cơ cao nhất đối với phản ứng này bao gồm người cao tuổi, những người có chức năng thận suy giảm, mất nước, giảm thể tích tuần hoàn, suy tim hoặc rối loạn chức năng gan và những người dùng thuốc lợi tiểu, thuốc ức chế men chuyển angiotensin hoặc thuốc chẹn thụ thể angiotensin; ngưng điều trị NSAID thường sẽ dẫn đến phục hồi về trạng thái tiền xử lý. Không có thông tin nào liên quan đến việc sử dụng NSAID ở bệnh nhân mắc bệnh thận tiến triển;"
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-golden-001",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:2667:0",
+        "doc_id": "ddinter-disease:2667",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter1271",
+        "title": "Nebivolol - Đái tháo đường",
+        "text": "Hoạt chất: Nebivolol | Mục: Tương tác với bệnh\nBệnh: Đái tháo đường | Mức độ: Nghiêm trọng (Major)\nMô tả: Thuốc chẹn thụ thể beta-adrenergic (còn gọi là thuốc chẹn beta) có thể che giấu các triệu chứng hạ đường huyết như run, nhịp tim nhanh và thay đổi huyết áp. Ngoài ra, các thuốc chẹn beta không chọn lọc (ví dụ propranolol, pindolol, timolol) có thể ức chế quá trình glycogenolysis qua trung gian catecholamine, do đó làm tăng hạ đường huyết do insulin gây ra và trì hoãn sự phục hồi mức đường huyết bình thường. Vì chọn lọc tim không phải là tuyệt đối, liều lớn hơn của các tác nhân chọn lọc beta-1 cũng có thể chứng minh những tác dụng này. Điều trị bằng thuốc chẹn beta nên được sử dụng thận trọng ở bệnh nhân tiểu đường hoặc dễ bị hạ đường huyết tự phát."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-golden-002",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:6087:0",
+        "doc_id": "ddinter-disease:6087",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter1055",
+        "title": "Levofloxacin - Bệnh cần chạy thận nhân tạo",
+        "text": "Hoạt chất: Levofloxacin | Mục: Tương tác với bệnh\nBệnh: Bệnh cần chạy thận nhân tạo | Mức độ: Trung bình (Moderate)\nMô tả: Các quinolone sau đây được biết là được loại bỏ một phần bằng cách chạy thận nhân tạo và nên được dùng sau khi lọc máu: ciprofloxacin, enoxacin, gatifloxacin, levofloxacin, lomefloxacin và ofloxacin."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-golden-003",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:4220:0",
+        "doc_id": "ddinter-disease:4220",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter1915",
+        "title": "Valsartan - Bệnh gan",
+        "text": "Hoạt chất: Valsartan | Mục: Tương tác với bệnh\nBệnh: Bệnh gan | Mức độ: Trung bình (Moderate)\nMô tả: Valsartan chủ yếu được loại bỏ bằng bài tiết đường mật, và một số ít được bài tiết qua nước tiểu. Điều chỉnh liều lượng là không cần thiết ở những bệnh nhân suy thận trừ khi chúng cũng bị cạn kiệt thể tích, trong trường hợp đó nên bắt đầu điều trị dưới sự giám sát y tế. Tương tự như vậy, bệnh nhân bị suy gan nhẹ đến trung bình hoặc tắc mật thường không cần điều chỉnh liều. Các nhà sản xuất khuyến cáo nên dùng liệu pháp valsartan thận trọng ở những bệnh nhân suy thận và / hoặc chức năng gan, đặc biệt nếu những điều kiện này là nghiêm trọng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-golden-004",
+    "group": "tra_cuu_muc",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:920:0",
+        "doc_id": "ddinter-disease:920",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter1913",
+        "title": "Valproic acid - Rối loạn trầm cảm",
+        "text": "Hoạt chất: Valproic acid (Acid valproic, Natri valproat) | Mục: Tương tác với bệnh\nBệnh: Rối loạn trầm cảm | Mức độ: Trung bình (Moderate)\nMô tả: Thuốc chống động kinh (AED) có liên quan đến tăng nguy cơ suy nghĩ hoặc hành vi tự tử ở những bệnh nhân dùng các loại thuốc này cho bất kỳ chỉ định nào. Các phân tích tổng hợp về các nghiên cứu lâm sàng có đối chứng giả dược 199 liên quan đến việc sử dụng các AED khác nhau 11 cho thấy bệnh nhân dùng AED có nguy cơ suy nghĩ hoặc hành vi tự tử gấp đôi so với bệnh nhân dùng giả dược. AED nên được sử dụng thận trọng ở bệnh nhân trầm cảm hoặc các rối loạn tâm thần khác. Nguy cơ suy nghĩ và hành vi tự tử nên được đánh giá cẩn thận so với nguy cơ mắc bệnh không được điều trị, lưu ý rằng động kinh và nhiều tình trạng khác mà AED được kê đơn có liên quan đến tỷ lệ mắc bệnh và tử vong và tăng nguy cơ suy nghĩ và hành vi tự tử."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-holdout-000",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:2748:0",
+        "doc_id": "ddinter-disease:2748",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter271",
+        "title": "Calcium carbonate - Bệnh sarcoidosis",
+        "text": "Hoạt chất: Calcium carbonate (Calci) | Mục: Tương tác với bệnh\nBệnh: Bệnh sarcoidosis | Mức độ: Nghiêm trọng (Major)\nMô tả: Tăng canxi niệu, có hoặc không có tăng canxi máu, đôi khi có thể xảy ra ở bệnh nhân sarcoidosis. Nồng độ canxi tăng cao có thể là kết quả của việc tăng hấp thu canxi trong ruột, có liên quan đến việc sản xuất vitamin D ngoài thận bởi các thực bào đơn nhân có trong u hạt sarcoid. Điều trị bằng muối canxi nên được sử dụng thận trọng và chỉ khi cần thiết ở bệnh nhân sarcoidosis."
+      }
+    ]
+  },
+  {
+    "ctx_id": "tra_cuu_muc-q1-holdout-001",
+    "group": "tra_cuu_muc",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "ddinter-disease:1330:0",
+        "doc_id": "ddinter-disease:1330",
+        "doc_type": "ddinter_disease",
+        "section": "tuong_tac_benh",
+        "drug_id": null,
+        "split_key": "ddinter:DDInter1088",
+        "title": "Loperamide - Bệnh lỵ",
+        "text": "Hoạt chất: Loperamide (Loperamide hydrochloride) | Mục: Tương tác với bệnh\nBệnh: Bệnh lỵ | Mức độ: Nghiêm trọng (Major)\nMô tả: Việc sử dụng các thuốc có hoạt tính chống nhu động (chủ yếu là thuốc chống tiêu chảy và thuốc kháng muscarinic, nhưng cũng có các thuốc chống co thắt như dicyclomine hoặc oxybutynin ở liều cao) chống chỉ định ở bệnh nhân tiêu chảy do viêm ruột giả mạc hoặc vi khuẩn sản xuất độc tố ruột. Những loại thuốc này có thể kéo dài và / hoặc làm trầm trọng thêm tiêu chảy liên quan đến các sinh vật xâm nhập vào niêm mạc ruột, chẳng hạn như độc tố E. coli, Salmonella và Shigella, và viêm đại tràng giả mạc do kháng sinh phổ rộng. Các triệu chứng và biến chứng khác như sốt, rụng sinh vật và bệnh ngoài đường tiêu hóa cũng có thể tăng hoặc kéo dài. Nói chung, vì các thuốc chống nhu động làm giảm nhu động đường tiêu hóa, chúng có thể trì hoãn sự bài tiết các sinh vật hoặc độc tố đường tiêu hóa nhiễm trùng và nên được sử dụng thận trọng ở những bệnh nhân bị tiêu chảy nhiễm trùng, đặc biệt nếu kèm theo sốt cao hoặc có mủ hoặc máu trong phân."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-000",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:1be3817f-48e2-41aa-ae83-2e521b1b30ca:lieu_dung:0",
+        "doc_id": "drug:1be3817f-48e2-41aa-ae83-2e521b1b30ca:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "1be3817f-48e2-41aa-ae83-2e521b1b30ca",
+        "split_key": "1be3817f-48e2-41aa-ae83-2e521b1b30ca",
+        "title": "Sitamibe-M 50/1000",
+        "text": "Thuốc: Sitamibe-M 50/1000 | Hoạt chất: Metformin hydroclorid 1000mg (Metformin); Sitagliptin (dưới dạng sitagliptin phosphat monohydrat 64,25mg) 50mg (Sitagliptin) | Mục: Liều dùng, cách dùng\nLiều lượng\nLiều dùng Sitamibe-M 50/1000 nên được cả thể hóa trên từng bệnh nhân dựa theo phác đồ hiện tại, hiệu quả và khả năng dung nạp thuốc của bệnh nhân nhưng không vượt quá liều khuyến cáo tối đa là 100 mg sitagliptin/ngày.\nNgười lớn với chức năng thận bình thường (độ lọc cầu thận GFR ≥ 90 mL/phút):\nBệnh nhân chưa kiểm soát tốt đường huyết với liều dung nạp tối đa metformin đơn trị liệu: Liều khởi đầu thông thường là 50 mg sitagliptin x 2 lần/ngày (100 mg sitagliptin/ngày) cùng với liều metformin đang sử dụng.\nBệnh nhân chuyển từ phác đồ kết hợp metformin và sitagliptin: Liều khởi đầu\nSitamibe-M 50/1000 bằng với liều sitagliptin và metformin đang dùng.\nBệnh nhân chưa kiểm soát tốt đường huyết với liệu pháp 2 thuốc kết hợp metformin với liều dung nạp tối đa và một sulfonylure: Liều khởi đầu thông thường là 50 mg sitagliptin x 2 lần/ngày (100 mg sitagliptin/ngày) và liều metformin bằng với liều đã sử dụng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-001",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:8fa6decb-8509-476b-8e62-05f582123514:lieu_dung:1",
+        "doc_id": "drug:8fa6decb-8509-476b-8e62-05f582123514:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "8fa6decb-8509-476b-8e62-05f582123514",
+        "split_key": "8fa6decb-8509-476b-8e62-05f582123514",
+        "title": "Rilipam",
+        "text": "Thuốc: Rilipam | Hoạt chất: Moxifloxacin (dưới dạng moxifloxacin hydroclorid) 400mg (Moxifloxacin) 400mg | Mục: Liều dùng, cách dùng\nSuy thận\nKhông cần điều chỉnh liều ở những bệnh nhân suy thận nhẹ đến nặng hoặc những bệnh nhân phải chạy thận nhân tạo mãn tính (lọc máu và thẩm phân phúc mạc liên tục).\nSuy gan\nKhông có đủ dữ liệu ở những bệnh nhân suy gan.\nNgười cao tuổi (65 tuổi)\nNhìn chung, không cần điều chỉnh liều dựa trên tuổi tác. Nên chú ý đến chức năng thận và nguy cơ thiếu hụt thể tích.\nBệnh nhi\nTính an toàn và hiệu quả của moxifloxacin ở trẻ em và thanh thiếu niên chưa được thiết lập. Chống chỉ định moxifloxacin ở trẻ em và thanh thiếu niên (< 18 tuổi).\nCách dùng\nUống nguyên viên với nhiều nước.\nRILIPAM có thể uống cùng hoặc không cùng với thức ăn.\nNếu một lần quên dùng thuốc, hãy uống ngay khi nhớ ra nếu vẫn trong cùng ngày. Trong trường hợp đã qua ngày khác, hãy bỏ qua liều đã quên và dùng liều kế tiếp vào thời điểm như kế hoạch. Không uống liều gấp dõi để bù cho liều đã quên.\nKhông có yêu cầu đặc biệt về xử lý thuốc sau khi dùng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-002",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6622d6bf-8056-40e6-8fbd-89c542812d9d:lieu_dung:1",
+        "doc_id": "drug:6622d6bf-8056-40e6-8fbd-89c542812d9d:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "6622d6bf-8056-40e6-8fbd-89c542812d9d",
+        "split_key": "6622d6bf-8056-40e6-8fbd-89c542812d9d",
+        "title": "Nifin 50 Kids",
+        "text": "Thuốc: Nifin 50 Kids | Hoạt chất: Mỗi gói 0,75g chứa: Cefpodoxim (dưới dạng Cefpodoxim proxetil) 50 mg (Cefpodoxime) | Mục: Liều dùng, cách dùng\n72 x nồng độ creatinin huyết thanh (mg/ 100 ml)\nNữ: (ml/ phút) 0,85 × giá trị trên\nBệnh nhân xơ gan\nDược động học của cefpodoxim ở những bệnh nhân xơ gan (có hoặc không có cổ trưởng) tương tự như ở những người khỏe mạnh. Điều chỉnh liều lượng là không cần thiết với đối tượng này.\nHoặc theo chỉ dẫn của Thầy thuốc."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-003",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:a2962b3a-8fa0-44b7-bf42-b5c0c49db3ba:lieu_dung:0",
+        "doc_id": "drug:a2962b3a-8fa0-44b7-bf42-b5c0c49db3ba:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "a2962b3a-8fa0-44b7-bf42-b5c0c49db3ba",
+        "split_key": "a2962b3a-8fa0-44b7-bf42-b5c0c49db3ba",
+        "title": "DH-Lisidigal 10",
+        "text": "Thuốc: DH-Lisidigal 10 | Hoạt chất: Lisinopril (dưới dạng lisinopril dihydrat) (Lisinopril) 10mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nLiều dùng nên được cá nhân hóa theo đáp ứng huyết áp và tình trạng của bệnh nhân.\nTăng huyết áp:\nDH-LISIDIGAL 10 có thể được sử dụng đơn độc hoặc kết hợp với các nhóm thuốc điều trị tăng huyết áp khác.\n- Liều khởi đầu: Ở bệnh nhân tăng huyết áp, liều khởi đầu thường được khuyến cáo là 10 mg. Bệnh nhân có hệ renin-angiotensin-aldosteron hoạt hóa mạnh (đặc biệt ở bệnh nhân tăng huyết áp do bệnh lý mạch máu thận, thiếu nước và/ hoặc thiếu muối, mất bù tim hoặc tăng huyết áp nghiêm trọng) có thể bị hạ huyết áp quá mức sau khi dùng liều đầu tiên. Khuyến cáo khởi đầu với liễu 2,5 –5 mg ở những bệnh nhân này và cần thực hiện dưới sự theo dõi của bác sĩ. Cần khởi đầu với liều thấp hơn khi có tổn thương thận.\nLiều duy trì: Liều duy trì thông thường có hiệu quả là 20 mg/lần/ngày. Nhìn chung, nếu không đạt được hiệu quả điều trị mong muốn sau 2 – 4 tuần ở một mức liều nhất định thì có thể tăng liều thêm."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-004",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6d66c498-236b-47b1-a387-69332a62ca1f:lieu_dung:0",
+        "doc_id": "drug:6d66c498-236b-47b1-a387-69332a62ca1f:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "6d66c498-236b-47b1-a387-69332a62ca1f",
+        "split_key": "6d66c498-236b-47b1-a387-69332a62ca1f",
+        "title": "SMIXTAL",
+        "text": "Thuốc: SMIXTAL | Hoạt chất: Diosmectit (Dioctahedral smectit) 3 gam | Mục: Liều dùng, cách dùng\n, LIỀU DÙNG:\nCách dùng:\n•\nTrẻ em: Hòa mỗi gói thuốc vào một lượng nước vừa đủ, trước mỗi lần dùng cần lắc hoặc khuấy đều. Có thể thay nước bằng dung dịch thức ăn như cháo, nước canh.\nNgười lớn: Pha mỗi gói vào 1/4 cốc nước, khuấy đều.\nLiều dùng:\nKhởi đầu uống 1 gói (3 g)/ lần, sau đó uống 1 gói sau mỗi lần đi ngoài, không quá 6 gói/ngày.\nLiều lượng tối đa: 6 gói mỗi ngày. Không quá 3 ngày điều trị nếu không có tư vấn y tế"
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-005",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:e78dd524-bc29-4fe2-b306-ab60f4c81edf:lieu_dung:3",
+        "doc_id": "drug:e78dd524-bc29-4fe2-b306-ab60f4c81edf:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "e78dd524-bc29-4fe2-b306-ab60f4c81edf",
+        "split_key": "e78dd524-bc29-4fe2-b306-ab60f4c81edf",
+        "title": "Rizinrid 1,5",
+        "text": "Thuốc: Rizinrid 1,5 | Hoạt chất: Rivastigmin (dưới dạng rivastigmin hydrogen tartrat) (Rivastigmine) 1,5mg | Mục: Liều dùng, cách dùng\nTuy nhiên, do tăng nguy cơ phơi nhiễm thuốc cao hơn các bệnh nhân khác, chính liều dựa vào sự dung nạp của từng bệnh nhân và theo dõi chặt chẽ do bệnh nhân suy gan hoặc thận có thể gặp các tác dụng không mong muốn phụ thuộc liệu có ý nghĩa làm sáng cao hơn. Bệnh nhân suy gan nặng chưa được nghiên cứu, tuy nhiên viên nang rivastigmin có thể được sử dụng ở bệnh nhân này dưới sự theo dõi chặt chẽ.\nTrẻ em\nKhông có dữ liệu sử dụng rivastigmin điều trị bệnh Alzheimer ở trẻ em\nCách dùng\nDùng đường uống, 2 lần/ngày, vào bữa ăn sáng và tối, nuốt nguyên viên.\nNếu một lần quên dùng thuốc, uống liều tiếp theo như thường lễ. Không dùng liều gấp đôi để bù cho liều đã quên.\n- Không có yêu cầu đặc biệt về xử lý thuốc sau khi sử dụng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-006",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:b7b56094-c741-44f7-a0df-bd196a03285b:lieu_dung:3",
+        "doc_id": "drug:b7b56094-c741-44f7-a0df-bd196a03285b:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "b7b56094-c741-44f7-a0df-bd196a03285b",
+        "split_key": "b7b56094-c741-44f7-a0df-bd196a03285b",
+        "title": "Bihasal 3,75",
+        "text": "Thuốc: Bihasal 3,75 | Hoạt chất: Bisoprolol fumarat (Bisoprolol) 3,75mg | Mục: Liều dùng, cách dùng\nXem xét giảm liều từ từ trong trường hợp bệnh nhân không dung nạp liều tối đa khuyến cáo.\nTrường hợp suy tim nặng hơn thoáng qua, hạ huyết áp hay nhịp tim chậm, khuyến cáo xem xét liễu của các thuốc điều trị đồng thời, có thể giảm liều tạm thời hoặc ngừng bisoprolol nếu cần.\nViệc bắt đầu sử dụng lại hay tăng liễu bisoprolol chỉ khi bệnh nhân đã ổn định trở lai.\nNếu ngừng thuốc thì phải giảm liều từ từ vì sự ngừng đột ngột có thể dẫn đến suy tim cap.\nĐiều trị suy tim mạn tính ổn định bằng bisoprolol là quá trình điều trị lâu dài.\nBệnh nhân suy gan hoặc suy thận\nKhông có dữ liệu về dược động học của bisoprolol ở những bệnh nhân suy tim mạn tỉnh có chức năng thận và gan suy giảm. Thận trọng khi tăng liều ở những đối tượng này.\nNgười cao tuổi\nKhông cần hiệu chỉnh liều.\nTrẻ em\nChưa có kinh nghiệm về việc sử dụng bisoprolol ở trẻ em, vì thể không khuyến cáo sử dụng bisoprolol ở trẻ em.\nCách dùng\n- Dùng đường uống.\nUống thuốc vào buổi sáng, có thể dùng chung với thức ăn."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-007",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:ae288f0c-47b3-412b-908d-a87fe57d036b:lieu_dung:0",
+        "doc_id": "drug:ae288f0c-47b3-412b-908d-a87fe57d036b:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "ae288f0c-47b3-412b-908d-a87fe57d036b",
+        "split_key": "ae288f0c-47b3-412b-908d-a87fe57d036b",
+        "title": "Clorpheniramin 4mg",
+        "text": "Thuốc: Clorpheniramin 4mg | Hoạt chất: Clorpheniramin maleat (Chlorpheniramine) 4mg | Mục: Liều dùng, cách dùng\n– LIỀU DÙNG:\nCách dùng: dùng đường uống.\nKhông dùng quá liều đã chỉ định hoặc tăng tần suất dùng thuốc.\nKhoảng cách giữa các liều tối thiểu là 4 giờ.\nKhông dùng liên tục hơn hai tuần khi không có ý kiến của bác\nSĨ.\nLiều dùng:\nNgười lớn và trẻ em trên 12 tuổi: 1 viên (4 mg) mỗi 4 – 6 giờ.\nTối đa 6 viên (24 mg)/ 24 giờ,\nNgười cao tuổi: người cao tuổi có nhiều khả năng gặp các tác động kháng cholinergic thần kinh, do đó cần xem xét dùng liều hàng ngày thấp hơn (tối đa 12 mg/ 24 giờ).\nTrẻ em từ 6 – 12 tuổi: 1/2 viên (2 mg) mỗi 4 – 6 giờ. Tối đa 3 viên (12 mg)/ 24 giờ.\nKhông nên dùng cho trẻ em dưới 6 tuổi.\nCác đối tượng đặc biệt\nBệnh nhân suy thận hoặc gan nên hỏi ý kiến bác sĩ trước khi dùng thuốc."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-008",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:933b2f2c-3e86-4331-80b1-575cf1f8e63b:lieu_dung:2",
+        "doc_id": "drug:933b2f2c-3e86-4331-80b1-575cf1f8e63b:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "933b2f2c-3e86-4331-80b1-575cf1f8e63b",
+        "split_key": "933b2f2c-3e86-4331-80b1-575cf1f8e63b",
+        "title": "Lukair",
+        "text": "Thuốc: Lukair | Hoạt chất: Montelukast (Montelukast sodium 5,2mg) (Montelukast) 5mg | Mục: Liều dùng, cách dùng\nKhông sử dụng viên nhai montelukast 5 mg cho trẻ dưới 6 tuổi. An toàn và hiệu quả của viên nhai montelukast 5 mg ở trẻ em dưới 6 tuổi chưa được thiết lập. Viên nén bao phim montelukast 10mg,\nKhông sử dụng viên nén bao phim montelukast 10 mg cho trẻ dưới 15 tuổi. An toàn và hiệu quả a viên nén bao phim montelukast 10 mg ở trẻ em dưới 15 tuổi chưa được thiết lập.\nMontelukast là một lựa chọn điều trị thay thế cho việc dùng corticosteroid dạng hít liều thấp ở bệnh nhân hẹn dai dẳng nhẹ. .\ncua\nMontelukast không được khuyến cáo là đơn trị liệu ở bệnh nhân hẹn dai dẳng trung bình. Việc sử dụng montelukast như là một lựa chọn điều trị thay thế cho việc dùng corticosteroid dạng hit liều thấp ở bệnh nhân hen kéo dài nhẹ chỉ nên được xem xét cho những người trong tiền sử gần đây không có cơn hen nghiêm trọng đòi hỏi dùng corticosteroid đường uống và những người cho thấy rằng họ không có khả năng sử dụng corticosteroid dạng hít."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-009",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:bf82d2cb-766a-47d8-85fe-ae41d8d43cf2:lieu_dung:0",
+        "doc_id": "drug:bf82d2cb-766a-47d8-85fe-ae41d8d43cf2:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "bf82d2cb-766a-47d8-85fe-ae41d8d43cf2",
+        "split_key": "bf82d2cb-766a-47d8-85fe-ae41d8d43cf2",
+        "title": "Mibeonate – N",
+        "text": "Thuốc: Mibeonate – N | Hoạt chất: Betamethason (dưới dạng Betamethason valerat) 0,1% (Betamethasone); Neomycin sulfat 0,5% (Neomycin) | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nKhông sử dụng thuốc quá 7 ngày nếu không có sự giám sát y tế.\nNgười lớn và trẻ em22 tuổi\n- Bôi một lớp kem mỏng lên vùng da cần điều trị 2 – 3 lần/ngày cho tới khi các triệu chứng cải thiện. Nếu các triệu chứng đã cải thiện, bôi thuốc 1 lần/ngày hoặc ít hơn.\n- và bộ phận sinh dục.\n-\nCác vấn đề về da gây ra bởi virus (herpes, thủy đậu).\nKhông sử dụng điều trị các tổn thương da tiên phát do nhiễm nấm hoặc vi khuẩn, nhiễm khuẩn nguyên phát hoặc thứ phát do nấm men hoặc nhiễm khuẩn thứ phát do Pseudomonas hoặc Proteus.\n- Viêm da ở trẻ em dưới 2 tuổi, bao gồm viêm da và phát ban đa.\nDo khả năng tăng hấp thu ở trẻ nhỏ, không khuyến cáo sử dụng ở trẻ sơ sinh và trẻ nhỏ (đến 2 tuổi). Ở trẻ sơ sinh và trẻ nhỏ, sự hấp thu qua da có thể tăng len và chức năng thận có thể chưa hoàn thiện.\n-\nKhông sử dụng MIBEONATE —N để điều trị viêm tai ngoài khi thủng màng nhĩ do độc tính trên tai."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-010",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:80cf32ea-94f3-45a5-88a5-876899b300db:lieu_dung:4",
+        "doc_id": "drug:80cf32ea-94f3-45a5-88a5-876899b300db:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "80cf32ea-94f3-45a5-88a5-876899b300db",
+        "split_key": "80cf32ea-94f3-45a5-88a5-876899b300db",
+        "title": "Miomazol 20",
+        "text": "Thuốc: Miomazol 20 | Hoạt chất: Omeprazol (dưới dạng omeprazol pellet 8,5%) (Omeprazole) 20mg | Mục: Liều dùng, cách dùng\ncân nặng 10 - 20 kg: Liều 10 mg × 1 lần/ngày. có thể tăng lên 20 mg × 1 lần/ngày nếu cần.\n>2 tuổi, cân nặng >20 kg: Liều 20 mg × 1 lần/ngày, có thể tăng lên 40 mg × 1 lần ngày nếu cần.\nTrào ngược dạ dày – thực quản: Thời gian điều trị 4 – 8 tuần.\nĐiều trị triệu chứng ợ nóng và trào ngược acid trong bệnh lý trào ngược dạ dày – thực quan: Thời gian điều trị 2 – 4 tuần. Nếu triệu chứng không được kiểm soát sau 2 – 4 tuần, cần kiểm tra.\nTrẻ em và thanh thiếu niên > 4 tuổi\nĐiều trị loét tá tràng do H.pylori\nKhi lựa chọn liệu pháp phối hợp thích hợp, cần xem xét hướng dẫn chính thức của quốc gia, khu vực và địa phương về khả năng kháng thuốc của vi khuẩn, thời gian điều trị (thường là 7 ngày nhưng đôi khi lên đến 14 ngày) và sử dụng các tác nhân kháng khuẩn thích hợp.\nĐiều trị nên được giám sát bởi các chuyên viên y tế.\nLiều dùng khuyến cáo theo cần nặng như sau:"
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-011",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:92b099d8-2a82-488a-9913-09c44e1a45d1:lieu_dung:0",
+        "doc_id": "drug:92b099d8-2a82-488a-9913-09c44e1a45d1:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "92b099d8-2a82-488a-9913-09c44e1a45d1",
+        "split_key": "92b099d8-2a82-488a-9913-09c44e1a45d1",
+        "title": "Lodirein",
+        "text": "Thuốc: Lodirein | Hoạt chất: Carbocistein 375mg | Mục: Liều dùng, cách dùng\n* Cách dùng: Pha thuốc cùng với một ít nước, khuấy đều. Dùng theo đường uống.\n* Liều dùng:\nNgười lớn và trẻ em trên 12 tuổi: 2 viên x 3 lần/ngày. Liều này có thể giảm xuống 1 viên x 3 lần/ngày sau khi đã đạt được đáp ứng mong đợi.\nTrẻ em dưới 12 tuổi: Uống dạng hàm lượng khác."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-012",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:03ef8bad-ae75-40e4-b906-cbd478024864:lieu_dung:0",
+        "doc_id": "drug:03ef8bad-ae75-40e4-b906-cbd478024864:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "03ef8bad-ae75-40e4-b906-cbd478024864",
+        "split_key": "03ef8bad-ae75-40e4-b906-cbd478024864",
+        "title": "Hafixim 50 Kids",
+        "text": "Thuốc: Hafixim 50 Kids | Hoạt chất: Gói 0,75g thuốc chứa: Cefixim (dưới dạng Cefixim trihydrat) (Cefixime) 50mg | Mục: Liều dùng, cách dùng\n, LIỀU DÙNG\nCÁCH DÙNG: Dùng đường uống.\nSự hấp thu của cefixim không bị thay đổi đáng kể khi có thức ăn. Uống trước hoặc sau bữa ăn đều được.\nCho bột thuốc vào khoảng 5 - 10 ml nước đun sôi để nguội hoặc nước lọc, khuấy đều và uống ngay.\nLIỀU DÙNG\nThời gian điều trị thông thường là 7 ngày. Thời gian điều trị có thể tiếp tục tối đa 14 ngày nếu được yêu cầu.\nHafixim 50 Kids là thuốc có dạng bào chế dùng thích hợp cho trẻ em trên 6 tháng tuổi với liều khoảng 8 mg/ kg/ ngày. Sử dụng một liều duy nhất hàng ngày hoặc chia làm hai lần,\n4 mg/ kg mỗi 12 giờ. Liều lượng tính theo gói thuốc cụ thể như sau:\nCân nặng của trẻ (kg)\n5-7,5\n10,1-12,5\n12,6 20,5\n20,6-28\n28,1 33\n33,1 40\n40,1 45\nLiều lượng tính theo gói thuốc\n1 gói/ lần, 1 lần/ ngày\n2 gói/ lần, 1 lần/ ngày hoặc 1 gói/ lần, 2 lần/ ngày\n3 gói/ lần, 1 lần/ ngày\n4 gói/ lần, 1 lần/ ngày hoặc 2 gói/ lần, 2 lần/ ngày\n5 gói/ lần, 1 lần/ ngày\n6 gói/ lần, 1 lần/ ngày hoặc 3 gói/ lần, 2 lần/ ngày\n7 gói/ lần, 1 lần/ ngày"
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-013",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:7196bab8-d100-4f03-aa14-82d179dba425:lieu_dung:8",
+        "doc_id": "drug:7196bab8-d100-4f03-aa14-82d179dba425:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "7196bab8-d100-4f03-aa14-82d179dba425",
+        "split_key": "7196bab8-d100-4f03-aa14-82d179dba425",
+        "title": "Xeraban 2,5",
+        "text": "Thuốc: Xeraban 2,5 | Hoạt chất: Apixaban 2,5mg | Mục: Liều dùng, cách dùng\nNguy cơ có thể tăng lên do chấn thương hoặc do sự lặp lại của a tổn thương thần kinh (như tế hoặc\n- Liều khuyến cáo của apixaban trong điều trị DVT cấp tính và PE là 10 mg x 2 lần/ngày (liều tối đa hằng ngày là 20 mg) trong 7 ngày đầu và 5 mg x 2 lần/ngày (liều tối đa hằng ngày là 10 mg) trong những ngày tiếp theo. Theo các hướng dẫn y tế có sẵn, điều trị ngắn hạn (ít nhất 3 tháng) nên dựa trên các yếu tố nguy cơ thoáng qua (như phẫu thuật song. Bệnh nhân nên được theo dõi thường xuyên các dấu hiệu và triệu chứng của tổn . Việc chọc dò màng cứng/tuy gần đây, chẩn thương, bất động).\nLiều khuyến cáo của apixaban trong phòng ngừa tái phát DVT và PE là 2,5 mg x 2 lần/ngày (liều tối đa hằng ngày là 5 mg). Khi chỉ định phòng ngừa tái phát DVT và PE, chỉ nên bắt đầu với liễu 2,5 mg x 2 lẫn/ngày sau khi đã hoàn thành\n6 tháng điều trị với apixaban liều 5 mg x 2 lần/ngày hoặc với các thuốc chống đông máu khác."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-golden-014",
+    "group": "lieu_dung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:46a80518-fe04-41df-b77a-4822e7f1136f:lieu_dung:0",
+        "doc_id": "drug:46a80518-fe04-41df-b77a-4822e7f1136f:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "46a80518-fe04-41df-b77a-4822e7f1136f",
+        "split_key": "46a80518-fe04-41df-b77a-4822e7f1136f",
+        "title": "Combizar",
+        "text": "Thuốc: Combizar | Hoạt chất: Hydrochlorothiazide 25mg (Hydrochlorothiazide); Losartan potassium 100mg (Losartan) | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nTăng huyết áp\nLiêu duy tr\n( trì thông thường là uống một viên Combizar® (hàm lượng 50 mg/12,5 mg) mỗi ngày một lần. Đối với những bệnh nhân không đáp ứng đầy đủ với Combizar® (hàm lượng 50 mg/12,5 mg) có thể tăng liều lên một viên Combizar® (hàm lượng 100 mg/25 mg) mỗi ngày một lần. Liều tối đa là một viên Combizar\" (hàm lượng\n100 mg/25 mg) mỗi ngày một lần. Nhìn chung, tác dụng hạ huyết áp đạt được trong vòng 3-4 tuần sau khi bắt đầu điều trị.\nSú\n1 ở bệnh nhân suy thận và chạy thận nhân tạo\nSử dụng ở\nKhông\n| cần điều chỉnh liều ban đầu ở những bệnh nhân suy thận vừa (độ thanh thải creatinin 30-50 ml/ phút).\nKhông khuyến cáo sử dụng Combizar® cho bệnh nhân chạy thận nhân tạo. Không được sử dụng Combizare cho bệnh nhân suy thận nặng (độ thanh thải creatinin <30 ml/phút).\nSử dụng ở bệnh nhân giảm thể tích tuần hoàn\nGiảm thể tích tuần hoàn và/hoặc mất natri cần được điều trị trước khi sử dụng Combizar *\nSử dụng ở bệnh nhân suy gan"
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-holdout-000",
+    "group": "lieu_dung",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:8b29b7d3-3a1a-4f17-a928-5296a404b97d:lieu_dung:0",
+        "doc_id": "drug:8b29b7d3-3a1a-4f17-a928-5296a404b97d:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "8b29b7d3-3a1a-4f17-a928-5296a404b97d",
+        "split_key": "8b29b7d3-3a1a-4f17-a928-5296a404b97d",
+        "title": "Furosemid 40",
+        "text": "Thuốc: Furosemid 40 | Hoạt chất: Furosemid (Furosemide) 40mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nNgười lớn và trẻ em trên 12 tuổi:\n- Điều trị phù: Liều khởi đầu là 40 mg/ngày, uống vào buổi sáng, thông thường sẽ có tác dụng lợi tiểu ngay. Liều khởi đầu sau đó có thể duy trì hoặc giảm. Tác dụng lợi tiểu kéo dài khoảng bốn giờ sau khi dùng thuốc, số lần dùng thuốc phụ thuộc vào tình trạng bệnh nhân. Liều duy trì là 20 mg/ngày hoặc 40 mg dùng cách ngày. Trong trường hợp tình trạng phù dai dắng, có thể tăng liều lên đến 80 mg/ngày.\nTăng huyết áp: 20 – 40 mg x 2 lần/ngày. Nếu liều 40 mg x 2 lần/ngày không đạt được hiệu quả điều trị, nên cân nhắc phối hợp với thuốc điều trị tăng huyết áp thay vì tiếp tục tăng liều furosemid.\nTrẻ em dưới 12 tuổi:\nNên sử dụng các dạng bào chế khác phù hợp hơn cho nhóm đối tượng này.\nNgười cao tuổi:\nFurosemid thường thải trừ chậm hơn. Liều dùng nên được điều chỉnh để đạt được mục tiêu điều trị.\nCách dùng\nDùng đường uống."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-holdout-001",
+    "group": "lieu_dung",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:db852049-9e85-4af8-b7a5-a598490ade14:lieu_dung:0",
+        "doc_id": "drug:db852049-9e85-4af8-b7a5-a598490ade14:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "db852049-9e85-4af8-b7a5-a598490ade14",
+        "split_key": "db852049-9e85-4af8-b7a5-a598490ade14",
+        "title": "Prexadis 20",
+        "text": "Thuốc: Prexadis 20 | Hoạt chất: Rabeprazol natri (dưới dạng Rabeprazol natri hydrat) (Rabeprazole) 20mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nNgười lớn/ người cao tuổi\n- Loét tá tràng và loét dạ dày lành tính hoạt động 20 mg x I lần/ ngày (sáng)\ntrong vòng 4 – 8 tuần (loét tá tràng) hoặc 6 – 12 tuần (loét dạ dày).\n- Loét hay ăn mòn do GORD: 20 mg x 1 lần/ ngày trong vòng từ 4 đến 8 tuần.\n- Điều trị duy tri GORD: 20 mg hoặc 10 mg x 1 lần/ ngày tùy thuộc vào đáp ứng của bệnh nhân.\n- Điều trị triệu chứng GORD từ trung binh đến rất nặng: 10 mg x 1 lần/ ngày ở bệnh nhân không bị viêm thực quản. Nếu không kiểm soát triệu chứng được trong bốn tuần, bệnh nhân cần được xem xét thêm. Một khi các triệu chứng đã được giải quyết, kiểm soát triệu chứng tiếp theo có thể đạt được bằng cách sử dụng liều 10 mg x 1 lần/ ngày khi cần thiết.\n- Hội chứng Zollinger – Ellison: Liều khởi đầu được khuyến cáo là 60 mg x 1 lần/ ngày. Liều có thể được điều chỉnh lên đến 120 mg/ ngày tùy theo đáp ứng của từng bệnh nhân. Có thể dùng liều đơn hàng ngày lên đến 100 mg/ ngày.\nLiều 120 mg có thể cần chia liều, 60 mg x 2 lần/ ngày."
+      }
+    ]
+  },
+  {
+    "ctx_id": "lieu_dung-q0-holdout-002",
+    "group": "lieu_dung",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:879b897f-0972-43a3-a382-e1d7cfde3e27:lieu_dung:3",
+        "doc_id": "drug:879b897f-0972-43a3-a382-e1d7cfde3e27:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "879b897f-0972-43a3-a382-e1d7cfde3e27",
+        "split_key": "879b897f-0972-43a3-a382-e1d7cfde3e27",
+        "title": "Estoon 25",
+        "text": "Thuốc: Estoon 25 | Hoạt chất: Empagliflozin 25 mg | Mục: Liều dùng, cách dùng\nNồng độ empagliflozin tăng ở những bệnh nhân suy gan nặng. Kinh nghiệm điều trị trên bệnh nhân suy gan nặng còn hạn chế, do đó không khuyến cáo dùng thuốc cho nhóm bệnh nhân này.\nNgười cao tuổi: Không cần chỉnh liều theo tuổi. Ở bệnh nhân từ 75 tuổi trở lên, nên xem xét đến khả năng tăng nguy cơ giảm thể tích.\nTrẻ em: Tỉnh an toàn và hiệu quả của empagliflozin chưa được thiết lập trên trẻ em và thiếu niên.\nKhông có dữ liệu.\nCách dùng\nCó thể uống thuốc cùng hoặc không cùng thức ăn, nuốt cả viên với nước.\nKhi quên uống một liều thuốc, nên uống ngay khi bệnh nhân nhớ ra. Không dùng liều gấp đôi trong cùng một ngày."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-000",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:59542910-c08a-4acf-a588-13da65477c48:chong_chi_dinh:0",
+        "doc_id": "drug:59542910-c08a-4acf-a588-13da65477c48:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "59542910-c08a-4acf-a588-13da65477c48",
+        "split_key": "59542910-c08a-4acf-a588-13da65477c48",
+        "title": "Lincomycin 500mg",
+        "text": "Thuốc: Lincomycin 500mg | Hoạt chất: Lincomycin (dưới dạng lincomycin hydroclorid) (Lincomycin) 500mg | Mục: Chống chỉ định\nQuá mẫn cảm với hoạt chất lincomycin, với clindamycin hoặc với bất kỳ tá dược nào trong chế phẩm.\nTông chỉ định trong nhiễm trùng màng não, ngay cả với vi khuẩn nhạy cảm, do lincomycin ít vào dịch não tủy.\nPhụ nữ đang cho con bú."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-001",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:460a7f9f-0eb5-4c09-b75b-573017e2f898:canh_bao:3",
+        "doc_id": "drug:460a7f9f-0eb5-4c09-b75b-573017e2f898:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "460a7f9f-0eb5-4c09-b75b-573017e2f898",
+        "split_key": "460a7f9f-0eb5-4c09-b75b-573017e2f898",
+        "title": "Sitamibe-M 50/850",
+        "text": "Thuốc: Sitamibe-M 50/850 | Hoạt chất: Metformin hydroclorid 850mg (Metformin); Sitagliptin (dưới dạng sitagliptin phosphat monohydrat) 50mg (Sitagliptin) | Mục: Cảnh báo, thận trọng\nCác yếu tố nguy cơ gây nhiễm acid lactic khác bao gồm uống quá nhiều rượu, suy gan, đái tháo đường không được kiểm soát đầy đủ, nhiễm toan ceton, nhịn ăn kéo dài. suy thận, 2 65 tuổi, có thực hiện chiếu chụp sử dụng thuốc cản quang, phẫu thuật và thực hiện các thủ thuật khác, tình trạng giảm oxy hít vào (suy tim sung huyết cấp) cũng như sử dụng đồng thời các thuốc có thể gây nhiễm acid lactic ( ví dụ các chất ức chế carbonic anhydrase như topiranat).\n- Các biện pháp giảm thiểu nguy cơ và xử trí nhiều toàn acid lactic liên quan đến metformin ở nhóm bệnh nhân có nguy cơ cao được trình bày chi tiết trong tờ hướng dẫn sử dụng thuốc (THỰC\nLIÊU DÙNG, CÁCH DÙNG, CHÔNG CHỈ ĐỊNH, THẬN TRỌNG VÀ CÁNH BẢO KHI\nDÙNG THUỐC, TƯƠNG TÁC, TƯƠNG KỴ CỦA THUỐC)."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-002",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:87856229-69d5-413c-aa80-197f2a8ebad9:chong_chi_dinh:5",
+        "doc_id": "drug:87856229-69d5-413c-aa80-197f2a8ebad9:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "87856229-69d5-413c-aa80-197f2a8ebad9",
+        "split_key": "87856229-69d5-413c-aa80-197f2a8ebad9",
+        "title": "Irbevel 300",
+        "text": "Thuốc: Irbevel 300 | Hoạt chất: Irbesartan 300mg | Mục: Chống chỉ định\nNhư các thuốc chống tăng huyết áp khác, hạ huyết áp quá mức ở bệnh nhân thiếu máu cơ tim hoặc bệnh tim mạch do thiếu máu cơ tim cục bộ có thể gây nhồi máu cơ tim hoặc đột quỵ. Theo ghi nhận đối với thuốc ức chế men chuyển angiotensin, irbesartan và các thuốc đối kháng angiotensin khác dường như kém hiệu quả hơn trong việc hạ huyết áp ở người da đen so với đối tượng không phải người da đen, có thể do tỷ lệ trạng thái renin thấp ở nhóm người da đen tăng huyết áp.\nPhụ nữ mang thai: Không nên dùng thuốc đối kháng thụ thể angiotensin II\n(AlIRAs) trong thời kỳ mang thai. Trừ khi việc tiếp tục sử dụng liệu pháp\nAllRA được coi là cần thiết, bệnh nhân đang có kế hoạch mang thai nên được thay đổi sang liệu pháp điều trị hạ huyết áp thay thể có tính an toàn đã được chứng minh để sử dụng trong thai kỳ. Khi được chẩn đoán có thai, nên ngừng điều trị bằng AlIRAs ngay lập tức, và nếu thích hợp, nên bắt đầu liệu pháp thay thế."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-003",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:a414c442-812a-42fc-b97b-d13ad4ef9977:canh_bao:4",
+        "doc_id": "drug:a414c442-812a-42fc-b97b-d13ad4ef9977:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "a414c442-812a-42fc-b97b-d13ad4ef9977",
+        "split_key": "a414c442-812a-42fc-b97b-d13ad4ef9977",
+        "title": "Hapenxin 250 Kids",
+        "text": "Thuốc: Hapenxin 250 Kids | Hoạt chất: Gói 1,4g thuốc chứa: Cephalexin (dưới dạng cephalexin monohydrat) (Cephalexin) 250mg | Mục: Cảnh báo, thận trọng\nHAPENXIN\nCEPHALEXIN 250 mg sucrase - isomaltase không nên dùng thuốc này."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-004",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:5e55cc73-3158-4188-baec-7e9d945268ad:canh_bao:7",
+        "doc_id": "drug:5e55cc73-3158-4188-baec-7e9d945268ad:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "5e55cc73-3158-4188-baec-7e9d945268ad",
+        "split_key": "5e55cc73-3158-4188-baec-7e9d945268ad",
+        "title": "Enamigal Plus 5/12,5",
+        "text": "Thuốc: Enamigal Plus 5/12,5 | Hoạt chất: Enalapril maleat 5mg (Enalapril); Hydroclorothiazid 12,5mg (Hydrochlorothiazide) | Mục: Cảnh báo, thận trọng\nKhi phát hiện mang thai, nên ngưng thuốc ức chế ACE ngay lập tức và nếu thích hợp nên bắt đầu với liệu pháp thay thế.\nChủng tộc: Cũng như các thuốc ức chế enzym chuyển khác, enalapril dường như kém hiệu quả trong việc giảm huyết áp ở người da đen so với các chủng tộc người khác, có thể do quần thể bệnh nhân người da đen tăng huyết áp có tỷ lệ cao nhóm có nồng độ renin thấp.\nHydroclorothiazid\nĐộc tỉnh đường hô hấp cấp tính: Rất hiếm trường hợp nhiễm độc hô hấp cấp tỉnh nghiêm trọng, bảo gồm cả hội chứng suy hô hấp cấp tỉnh (ARDS) được báo cáo sau khi dùng hydroclorothiazid. Phủ phối thường diễn tiến trong vòng vài phút đến vài giờ sau khi uống hydroclorothiazid. Khi khởi phát, các triệu chứng bao gồm khó thở, sốt, suy giảm hô hấp và hạ huyết áp. Nếu nghi ngờ ARDS, nên ngừng\nEnamigal Plus 5/12,5 và thay thế phương pháp điều trị thích hợp.\nKhông nên dùng hydroclorothiazid cho những bệnh nhân có tiền sử ARDS sau khi uống hydroclorothiazid."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-005",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6f883c84-ac24-4027-976b-4a67f6e19779:canh_bao:12",
+        "doc_id": "drug:6f883c84-ac24-4027-976b-4a67f6e19779:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "6f883c84-ac24-4027-976b-4a67f6e19779",
+        "split_key": "6f883c84-ac24-4027-976b-4a67f6e19779",
+        "title": "Enamigal Plus 10/12,5",
+        "text": "Thuốc: Enamigal Plus 10/12,5 | Hoạt chất: Enalapril maleat 10mg (Enalapril); Hydroclorothiazid 12,5mg (Hydrochlorothiazide) | Mục: Cảnh báo, thận trọng\nSử dụng đồng thời với các thuốc ức chế NEP khác (như racecadotril): Sử dụng đồng thời các thuốc ức chế NEP khác (như racecadotril) với thuốc ức chế ACE cũng có thể làm tăng nguy cơ phù mạch. Do đó, cần đánh giá cẩn thận lợi ích – nguy cơ trước khi bắt đầu điều trị bằng thuốc ức chế NEP (như racecadotril) ở những bệnh nhân đang dùng viên nền enalapril maleat/hydroclorothiazid.\nSử dụng đồng thời thuốc ức chế ACE với racecadotril, thuốc ức chế mTOR (vi dụ sirolimus, everolimus, temsirolimus) và vildagliptin: Có thể làm tăng nguy cơ phủ mạch (ví dụ phù nề lưỡi, đường hô hấp có hoặc không có suy hô hấp). Cần thận trọng khi bắt đầu dùng racecadotril, thuốc ức chế mTOR (ví dụ sirolimus, everolimus, temsirolimus) và vildagliptin ở bệnh nhân đang dùng thuốc ức chế ACE.\nChống chỉ định dùng kết hợp enalapril với sacubitril/valsartan do làm tăng nguy cơ phù mạch.\nTrong vòng 36 giờ sau khi dùng liều điều trị enalapril cuối cùng không được dùng sacubitril/valsartan và ngược lại."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-006",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:8ab2f00f-5997-4c70-b576-f1486a875e8a:canh_bao:6",
+        "doc_id": "drug:8ab2f00f-5997-4c70-b576-f1486a875e8a:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "8ab2f00f-5997-4c70-b576-f1486a875e8a",
+        "split_key": "8ab2f00f-5997-4c70-b576-f1486a875e8a",
+        "title": "Hyvalor Plus H",
+        "text": "Thuốc: Hyvalor Plus H | Hoạt chất: Amlodipine (dưới dạng Amlodipine besylate) 10mg (Amlodipine); Hydrochlorothiazide 12,5mg (Hydrochlorothiazide); Valsartan 160mg (Valsartan) | Mục: Cảnh báo, thận trọng\nGlaucoma góc đóng cấp tính không được điều trị có thể dẫn đến mất thị lực vĩnh viễn. Điều trị ban đầu là ngừng Hydrochlorothiazide càng nhanh càng tốt. Có thể cần phải xem xét các phương pháp điều trị nội khoa hoặc ngoại khoa ngay tức thì nếu vẫn không kiểm soát được áp suất trong mắt. Các yếu tố nguy cơ phát triển glaucoma góc đồng cấp tính có thể bao gồm tiền sử dị ứng với sulfonamide hoặc penicilin."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-007",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:b778a10a-43b1-4143-b6a7-664ec6821631:canh_bao:1",
+        "doc_id": "drug:b778a10a-43b1-4143-b6a7-664ec6821631:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "b778a10a-43b1-4143-b6a7-664ec6821631",
+        "split_key": "b778a10a-43b1-4143-b6a7-664ec6821631",
+        "title": "Calci D-Hasan",
+        "text": "Thuốc: Calci D-Hasan | Hoạt chất: Calci (dưới dạng Calci carbonat) 500mg (Calcium carbonate); Cholecalcifefol (Vitamin D3) 440IU 500mg, 440IU | Mục: Cảnh báo, thận trọng\nĐối với bệnh nhân u hạt (sarcoidosis), cần theo dõi nồng độ calci trong huyết thanh và nước tiểu (để biết thêm các biện pháp xử trí, xem thêm “Quả liều và cách xử trí”).\nViên nén sủi bọt Calci D-Hasan nên được sử dụng thận trọng ở những bệnh nhân loãng xương bị bất động, do tăng nguy cơ tiến triển tăng calci huyết.\nTrường hợp tăng calci huyết (như uống đồng thời với các nguồn vitamin D liều cao và/ hoặc các thuốc hoặc thực phẩm (sữa) khác chứa calci) xảy ra đồng thời với sự nhiễm kiềm (như dùng cùng các chất base như thuốc kháng acid), có nguy cơ xảy ra hội chứng sữa – kiềm (hội chứng Burnett), sau đó là suy giảm chức năng thận và calci hóa mô mềm. Ở những bệnh nhân này, nồng độ calci trong huyết thanh, trong nước tiểu và chức năng thận nên được giám sát (xem\n“Quá liều và cách xử trí” để có biện pháp xử lý phù hợp).\nMỗi viên nén sủi bọt Calci D-Hasan chứa khoảng 59 mg natri. Những bệnh nhân có chế độ ăn hạn chế natri,cần chú ý.\nViên nén sủi bọt Calci D-Hasan có chứa tá dược lactose."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-008",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:59a532f5-b218-45ea-8068-a4f621775de5:canh_bao:2",
+        "doc_id": "drug:59a532f5-b218-45ea-8068-a4f621775de5:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "59a532f5-b218-45ea-8068-a4f621775de5",
+        "split_key": "59a532f5-b218-45ea-8068-a4f621775de5",
+        "title": "Nebihasan 5",
+        "text": "Thuốc: Nebihasan 5 | Hoạt chất: Nebivolol (dưới dạng Nebivolol hydoclorid) (Nebivolol) 5mg | Mục: Cảnh báo, thận trọng\nNebivolol không ảnh hưởng đến nồng độ glucose trong máu ở bệnh nhân đái tháo đường. Tuy nhiên, thận trọng khi dùng thuốc cho bệnh nhân đái tháo đường vì nebivolol có thể che giấu một số dấu hiệu hạ đường huyết (như tim nhanh, đánh trống ngực).\nCác thuốc ức chế B có thể che giấu các triệu chứng tim nhanh ở những bệnh nhân cường giáp. Ngưng thuốc đột ngột có thể làm các triệu chứng trở nên trầm trọng hơn.\nHô hấp\nỞ những bệnh nhân có bệnh phổi tắc nghẽn mạn tính, thận trọng khi sử dụng các thuốc ức chế ß do có thể tăng co thắt đường hô hấp.\nKhác\nBệnh nhân có tiền sử bệnh vẩy nến chỉ được dùng các thuốc ức chế ß khi đã cân nhắc cẩn thận. Các thuốc ức chế p có thể làm tăng nhạy cảm với dị nguyên và làm trầm trọng hơn các phản ứng quá mẫn.\nCần theo dõi thường xuyên khi bắt đầu điều trị suy tim mạn tính với nebivolol.\nKhông ngưng thuốc đột ngột trừ khi có chỉ định rõ ràng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-009",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:9462ea9b-69a0-4657-b8f1-06d24da06e19:chong_chi_dinh:0",
+        "doc_id": "drug:9462ea9b-69a0-4657-b8f1-06d24da06e19:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "9462ea9b-69a0-4657-b8f1-06d24da06e19",
+        "split_key": "9462ea9b-69a0-4657-b8f1-06d24da06e19",
+        "title": "Benfuca",
+        "text": "Thuốc: Benfuca | Hoạt chất: Mebendazole 500mg (Mebendazole) 500mg | Mục: Chống chỉ định\nQuá mẫn với mebendazole hoặc bất cứ thành phần nào của thuốc.\nKhông nên dùng Benfuca cho trẻ em dưới 1 tuổi, phụ nữ có thai 3 tháng đầu và bệnh nhân suy gan"
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-010",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6262cd49-cf85-428e-b4f3-b6cdc7bbd80d:chong_chi_dinh:0",
+        "doc_id": "drug:6262cd49-cf85-428e-b4f3-b6cdc7bbd80d:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "6262cd49-cf85-428e-b4f3-b6cdc7bbd80d",
+        "split_key": "6262cd49-cf85-428e-b4f3-b6cdc7bbd80d",
+        "title": "HSM-Vita 3B",
+        "text": "Thuốc: HSM-Vita 3B | Hoạt chất: Cyanocobalamin 0,25mg (Cyanocobalamin); Pyridoxin hydroclorid 125mg (Pyridoxine); Thiamin hydroclorid 250mg | Mục: Chống chỉ định\nTiền sử dị ứng với cyanocobalamin.\nKhông dùng thuốc cho người quá mẫn với bất cứ thành phần nào của thuốc."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-011",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:f0fb4391-c822-41d3-a73b-5d58d6a1c9cc:canh_bao:0",
+        "doc_id": "drug:f0fb4391-c822-41d3-a73b-5d58d6a1c9cc:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "f0fb4391-c822-41d3-a73b-5d58d6a1c9cc",
+        "split_key": "f0fb4391-c822-41d3-a73b-5d58d6a1c9cc",
+        "title": "Temfavir 25",
+        "text": "Thuốc: Temfavir 25 | Hoạt chất: Tenofovir alafenamid (dưới dạng tenofovir alafenamid fumarat) 25mg | Mục: Cảnh báo, thận trọng\nKHI DÙNG THUỐC\nLây truyền virus viêm gan B (HBV)\nCần thông báo cho bệnh nhân rằng Temfavir 25 không ngăn ngừa nguy cơ lây truyền HBV qua đường tình dục hoặc đường máu cho người khác. Cần sử dụng các biện pháp phòng tránh lây nhiễm virus cần thiết. HIỆU\nBệnh nhân bị bệnh gan mất bù\n730\nMột số dữ liệu hạn chế về tính an toàn và hiệu quả của Temfavir 25 ở bệnh nhân nhiễm HBV bị bệnh gan mất bù và người có điểm Child Pugh Turcotte\n(CPT)>9 (loại C). Những bệnh nhân này có thể có nguy cơ cao gặp các phản ứng không mong muốn nghiêm trọng về gan hoặc thận. Do đó, cần theo dõi chặt chẽ các chỉ số liên quan đến chức năng gan, mật và thận ở nhóm bệnh nhân này.\nĐợt cấp của bệnh viêm gan\n+ Hiện tượng flares khi điều trị:\n.\nCác đợt cấp tự phát trong viêm gan B mạn tính tương đối phổ biến và được đặc trưng bởi sự gia tăng thoáng qua alanin aminotransferase (ALT). Sau khi bắt đầu điều trị kháng virus, ALT có thể tăng ở một số bệnh nhân."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-012",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:d064b338-fc21-4a6c-ab36-e65b1f89dc46:chong_chi_dinh:0",
+        "doc_id": "drug:d064b338-fc21-4a6c-ab36-e65b1f89dc46:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "d064b338-fc21-4a6c-ab36-e65b1f89dc46",
+        "split_key": "d064b338-fc21-4a6c-ab36-e65b1f89dc46",
+        "title": "Hoạt huyết dưỡng não Nam dược",
+        "text": "Thuốc: Hoạt huyết dưỡng não Nam dược | Hoạt chất: Cao đặc rễ đinh lăng (1,4:1) (Extractum Radicis Polysciacis spissum) 150mg; Cao khô lá bạch quả (Extractum Folii Ginkgo bilobae siccum) (không dưới 8,6mg flavonoid toàn phần) 40mg (Ginkgo biloba) | Mục: Chống chỉ định\n-Bệnh nhân có mẫn cảm với bất kỳ thành phần nào của thuốc.\n- Phụ nữ có thai và cho con bú, trẻ em dưới 12 tuổi.\nSOKKD: 06000\nTP NAM D\nCảnh báo và thận trọng khi dùng thuốc: thận trọng khi dùng thuốc cho những bệnh nhân rối loạn đông máu, hoặc đang dùng thuốc chống đông máu."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-013",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:56559fc2-9373-4ceb-a541-3bb32ad1e394:chong_chi_dinh:4",
+        "doc_id": "drug:56559fc2-9373-4ceb-a541-3bb32ad1e394:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "56559fc2-9373-4ceb-a541-3bb32ad1e394",
+        "split_key": "56559fc2-9373-4ceb-a541-3bb32ad1e394",
+        "title": "Lansoprazol 30 mg",
+        "text": "Thuốc: Lansoprazol 30 mg | Hoạt chất: Lansoprazol (dưới dạng Lansoprazol vi hạt 8,5%) (Lansoprazole) 30mg | Mục: Chống chỉ định\nNgoại trừ bệnh nhân được kê Lansoprazol để điều trị H. pylori, nếu tiêu chảy kéo dài, nên ngừng sử dụng thuốc, do có khả năng viêm đại tràng vi thể với sự dày lên của bó collagen hoặc thâm nhiễm các tế bào viêm trong lớp dưới niêm mạc ruột già. Trong hầu hết các trường hợp, các triệu chứng giảm khi ngừng sử dụng lansoprazol.\n8.D.N:030040\nNên hạn chế điều trị dự phòng loét dạ dày bằng NSAID liên tục ở những bệnh nhân có nguy cơ cao (bệnh nhân có tiền sử xuất huyết tiêu hóa, thủng hoặc loét đường tiêu hóa, người cao tuổi,\nCÔNG\nCỔ PH người sử dụng nhiều thuốc đồng thời có khả năng xảy ra các tác dụng phụ trong đường tiêu hóa | DƯỢC P\n(ví dụ corticosteroid hoặc thuốc chống đông máu), bệnh nhân mắc nhiều bệnh nặng cùng lúc hoặc bệnh nhân được yêu cầu sử dụng NSAID liều cao kéo dài).\nTW\n* QUẬN 4-TPH\nCác thuốc ức chế bơm proton, đặc biệt là nếu sử dụng với liều lượng cao và trong thời gian dài (>"
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-golden-014",
+    "group": "chong_chi_dinh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:402cc85d-bccb-4674-a272-0c28a3c670af:canh_bao:1",
+        "doc_id": "drug:402cc85d-bccb-4674-a272-0c28a3c670af:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "402cc85d-bccb-4674-a272-0c28a3c670af",
+        "split_key": "402cc85d-bccb-4674-a272-0c28a3c670af",
+        "title": "Bilegal 5",
+        "text": "Thuốc: Bilegal 5 | Hoạt chất: Bisoprolol fumarat (Bisoprolol) 5mg | Mục: Cảnh báo, thận trọng\nÁp dụng cho tất cả các chỉ định\nThận trọng khi sử dụng bisoprolol ở những trường hợp sau\n+ Co thắt phế quản (hen phế quản, các bệnh lý tắc nghẽn đường hô hấp). Trong hen phế quản và tắc nghẽn phổi mạn tính, những bệnh có thể gây ra triệu chứng, liệu pháp giãn phế quản được khuyến cáo dùng đồng thời. Đôi khi sự gia tăng sức cẩn ở đường thở có thể xảy ra ở bệnh nhân hen suyễn, vì vậy có thể tăng liều thuốc chủ vận thu the beta 2.\n+ Mặc dù các thuốc chẹn thụ thể beta, chọn lọc trên tim và có ít tác động lên chức năng phổi hơn các thuốc chẹn thụ thể beta không chọn lọc, nên tránh sử dụng những thuốc này ở các bệnh nhân bị bệnh tắc nghẽn đường thở trừ khi có các lý do lâm sàng bắt buộc sử dụng. Nếu cần thiết, sử dụng một cách thận trọng. Bắt đầu với liều thấp nhất có thể và bệnh nhân nên được theo dõi các dấu hiệu như khó thở, không chịu được sự gắng sức, họ."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-holdout-000",
+    "group": "chong_chi_dinh",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:ff621085-2e74-49e3-8f6a-295acc651660:canh_bao:1",
+        "doc_id": "drug:ff621085-2e74-49e3-8f6a-295acc651660:canh_bao",
+        "doc_type": "drug_section",
+        "section": "canh_bao",
+        "drug_id": "ff621085-2e74-49e3-8f6a-295acc651660",
+        "split_key": "ff621085-2e74-49e3-8f6a-295acc651660",
+        "title": "Solifenacin Succinat 10",
+        "text": "Thuốc: Solifenacin Succinat 10 | Hoạt chất: Solifenacin succinat (Solifenacin) 10mg | Mục: Cảnh báo, thận trọng\nLiều lượng và Cách dùng, và Tương tác)\n- thoát vị khe thực quản/trào ngược dạ dày-thực quản và/hoặc những người đang dùng đồng thời các thuốc (như bisphosphonate) có thể gây ra hoặc làm tăng nặng viêm thực quản.\n- bệnh thần kinh tự động.\nViệc kéo dài khoảng QT và xoắn đỉnh đã được quan sát thấy ở những bệnh nhân có sẵn các yếu tố nguy cơ, chẳng hạn như khoảng QT dài có từ trước và hạ kali máu\nĐộ an toàn và hiệu quả chưa được xác định ở bệnh nhân có nguyên nhân do thần kinh đối với chứng tăng hoạt động cơ cổ bàng quang.\nNhững bệnh nhân có các vấn đề di truyền hiếm gặp về không dung nạp galactose, thiếu hụt Lapp lactase hoặc kém hấp thu glucose-galactose không nên dùng thuốc này.\nPhù mạch với tắc nghẽn đường thở đã được báo cáo ở một số bệnh nhân sử dụng solifenacin succinat. Nếu phù mạch xảy ra, nên ngưng solifenacin succinat và điều trị thích hợp và/hoặc cần thực hiện các biện pháp.\nPhản ứng phản vệ đã được báo cáo ở một số bệnh nhân được điều trị với solifenacin succinat."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-holdout-001",
+    "group": "chong_chi_dinh",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:2d8bc175-3c6d-4040-a3d9-e768f95d1daa:chong_chi_dinh:0",
+        "doc_id": "drug:2d8bc175-3c6d-4040-a3d9-e768f95d1daa:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "2d8bc175-3c6d-4040-a3d9-e768f95d1daa",
+        "split_key": "2d8bc175-3c6d-4040-a3d9-e768f95d1daa",
+        "title": "Dobutamin 500mg/40ml",
+        "text": "Thuốc: Dobutamin 500mg/40ml | Hoạt chất: Dobutamin (dạng Dobutamin hydroclorid) (Dobutamine) 500mg/40ml | Mục: Chống chỉ định\nQuá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm (thì du natrimetabisulfit)\nNhững người bệnh tim phi đại từ phát do hẹp van động mạch chủ\nCảnh báo và thận trọng khi dùng thuốc:\nPhải bù đủ thể tích tuần hoàn trước khi dùng dobutamin\nNgâm thuốc ra ngoài có thể gây viêm tại chỗ, sự thoát ra ngoài mạch do tiêm chệch có thể gây hoại tử dã.\nCần giám sát điện tâm đồ, huyết áp và cung lượng tim, áp lực phổi (nếu có thể) trong quá trình dùng thuốc.\nDùng hết sức thận trọng sau nhồi máu cơ tim.\nPhải pha loãng dung dịch đậm đặc dobutamin trước khi dùng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "chong_chi_dinh-q0-holdout-002",
+    "group": "chong_chi_dinh",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:feb80e04-1d0b-4825-a139-36cd00d06046:chong_chi_dinh:0",
+        "doc_id": "drug:feb80e04-1d0b-4825-a139-36cd00d06046:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "feb80e04-1d0b-4825-a139-36cd00d06046",
+        "split_key": "feb80e04-1d0b-4825-a139-36cd00d06046",
+        "title": "Mekomulvit-N",
+        "text": "Thuốc: Mekomulvit-N | Hoạt chất: Nicotinamide (vitamin PP) 20mg (Nicotinamide); Pyridoxine hydrochloride (vitamin B6) 2mg (Pyridoxine); Riboflavin (vitamin B2) 2mg; Thiamine nitrate (vitamin B1) 4,85mg | Mục: Chống chỉ định\nQuá mẫn với một trong các thành phần của thuốc.\nCảnh báo và thận trọng khi dùng thuốc:\nM.S.D\nChế phẩm có chứa lactose monohydrate, bệnh nhân không dung nạp galactose do di truyền, thiếu men lactase Lapp, hoặc kém hấp thu glucose – galactose không nên dùng thuốc này."
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-000",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:7a513902-fb5e-4834-bcb7-7486b97d17d4:chi_dinh:0",
+        "doc_id": "drug:7a513902-fb5e-4834-bcb7-7486b97d17d4:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "7a513902-fb5e-4834-bcb7-7486b97d17d4",
+        "split_key": "7a513902-fb5e-4834-bcb7-7486b97d17d4",
+        "title": "Excesimva 10/20",
+        "text": "Thuốc: Excesimva 10/20 | Hoạt chất: Ezetimibe 10mg (Ezetimibe); Simvastatin 20mg (Simvastatin) | Mục: Chỉ định\n- Phòng ngừa tai biến tim mạch: Chỉ định để làm giảm nguy cơ tai biến tim mạch ở những bệnh nhân có bệnh mạch vành, hoặc tiền sử hội chứng mạch vành, hoặc trước đó được điều trị bằng statin hoặc không.\n- Tăng cholesterol máu: Chỉ định như một liệu pháp bổ trợ chế độ ăn uống cho bệnh nhân tăng cholesterol máu nguyên phát (gia đình dị hợp tử và không gia đình), hoặc tăng lipid hỗn hợp khi sử dụng kết hợp với một sản phẩm phù hợp:\n+ Các bệnh nhân không được kiểm soát một cách thích hợp khi sử dụng đơn độc statin.\n+ Các bệnh nhân đã được điều trị bằng statin và ezetimibe.\n- Tăng cholesterol máu gia đình đồng hợp tử (HoFH): Chỉ định như một liệu pháp bổ trợ chế độ ăn uống cho bệnh nhân HoFH. Bệnh nhân cũng có thể nhận được phương pháp điều trị bổ trợ (ví dụ: Lipoprotein tỉ trọng thấp...)."
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-001",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:e376e15e-9a53-4857-a7ee-c5aadb94d8a9:tong_quan:0",
+        "doc_id": "drug:e376e15e-9a53-4857-a7ee-c5aadb94d8a9:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "e376e15e-9a53-4857-a7ee-c5aadb94d8a9",
+        "split_key": "e376e15e-9a53-4857-a7ee-c5aadb94d8a9",
+        "title": "Bidi-alcohol",
+        "text": "Thuốc: Bidi-alcohol | Hoạt chất: Ethanol (dưới dạng ethanol 96%) (Ethanol) 70% (v/v) | Mục: Tổng quan\nTên thuốc: Bidi-alcohol\nSố đăng ký: 893100365425 (hiệu lực 15/08/2025 - 15/08/2030)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Không\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Ethanol (dưới dạng ethanol 96%) 70% (v/v) (tên quốc tế: Ethanol)\nNhà sản xuất: Công ty Cổ phần Dược - Trang thiết bị y tế Bình Định (BIDIPHAR) (Viet Nam)\nDữ liệu tương tác: có (DDInter: Ethanol)\nChưa có dữ liệu trong corpus: Tác dụng, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-002",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:cdc53067-ab7b-42ac-ba35-1fc61298758c:tong_quan:0",
+        "doc_id": "drug:cdc53067-ab7b-42ac-ba35-1fc61298758c:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "cdc53067-ab7b-42ac-ba35-1fc61298758c",
+        "split_key": "cdc53067-ab7b-42ac-ba35-1fc61298758c",
+        "title": "Bilabbi 20",
+        "text": "Thuốc: Bilabbi 20 | Hoạt chất: Bilastin 20mg | Mục: Tổng quan\nTên thuốc: Bilabbi 20\nSố đăng ký: 893110279124 (hiệu lực 06/05/2024 - 06/05/2029)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Bilastin 20mg\nNhà sản xuất: Công ty Cổ phần Dược phẩm Trung ương 2 (Viet Nam)\nDữ liệu tương tác: chưa có cho hoạt chất Bilastin\nChưa có dữ liệu trong corpus: Tác dụng, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-003",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:222ea6be-5233-41d3-b331-3f45d0a394a6:tong_quan:0",
+        "doc_id": "drug:222ea6be-5233-41d3-b331-3f45d0a394a6:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "222ea6be-5233-41d3-b331-3f45d0a394a6",
+        "split_key": "222ea6be-5233-41d3-b331-3f45d0a394a6",
+        "title": "Meamfort",
+        "text": "Thuốc: Meamfort | Hoạt chất: Magnesi hydroxyd 390mg (Magnesium hydroxide); Nhôm hydroxyd gel khô (tương đương nhôm hydroxyd 336,6mg) 440mg (Aluminum hydroxide) | Mục: Tổng quan\nTên thuốc: Meamfort\nSố đăng ký: 893100155400 (hiệu lực 22/11/2024 - 22/11/2029)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Không\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Magnesi hydroxyd 390mg (tên quốc tế: Magnesium hydroxide); Nhôm hydroxyd gel khô (tương đương nhôm hydroxyd 336,6mg) 440mg (tên quốc tế: Aluminum hydroxide)\nNhà sản xuất: Công ty cổ phần tập đoàn Merap (Viet Nam)\nDữ liệu tương tác: có (DDInter: Magnesium hydroxide, Aluminum hydroxide)\nChưa có dữ liệu trong corpus: Tác dụng, Tương tác (theo tờ HDSD), Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-004",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:60129116-983c-4a01-abaf-0c484fae2ed8:tong_quan:0",
+        "doc_id": "drug:60129116-983c-4a01-abaf-0c484fae2ed8:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "60129116-983c-4a01-abaf-0c484fae2ed8",
+        "split_key": "60129116-983c-4a01-abaf-0c484fae2ed8",
+        "title": "Hepalyrin 140",
+        "text": "Thuốc: Hepalyrin 140 | Hoạt chất: Cao khô Milk thistle (Silybi mariani extractum siccum raffinatum et normatum) (tương đương Silymarin 140mg) (Milk thistle) 280mg | Mục: Tổng quan\nTên thuốc: Hepalyrin 140\nSố đăng ký: 893200318425 (hiệu lực 29/08/2025 - 29/08/2030)\nNhóm thuốc: Dược liệu\nThuốc kê đơn: Không\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Cao khô Milk thistle (Silybi mariani extractum siccum raffinatum et normatum) (tương đương Silymarin 140mg) 280mg (tên quốc tế: Milk thistle)\nNhà sản xuất: Công ty cổ phần dược phẩm Trường Thọ (Viet Nam)\nDữ liệu tương tác: có (DDInter: Milk thistle)\nChưa có dữ liệu trong corpus: Tác dụng, Phụ nữ có thai, cho con bú, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-005",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:4fbf49d1-5e15-48c5-9d90-27ab3c9d2964:chi_dinh:1",
+        "doc_id": "drug:4fbf49d1-5e15-48c5-9d90-27ab3c9d2964:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "4fbf49d1-5e15-48c5-9d90-27ab3c9d2964",
+        "split_key": "4fbf49d1-5e15-48c5-9d90-27ab3c9d2964",
+        "title": "Minovir",
+        "text": "Thuốc: Minovir | Hoạt chất: Tenofovir disoproxil fumarat 300mg | Mục: Chỉ định\nbệnh gan mất bù.\n+ MINOVIR 300 mg được chỉ định điều trị viêm gan B mạn tính ở trẻ em từ\n12 đến dưới 18 tuổi có chức năng gan còn bù và có chứng cứ virus tích cực nhân lên, tăng ALT kéo dài, có chứng cứ mô học về viêm gan tiến triển và hoặc xơ gan."
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-006",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:286bfec1-28f9-4af1-aa23-8621c63389c5:tong_quan:0",
+        "doc_id": "drug:286bfec1-28f9-4af1-aa23-8621c63389c5:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "286bfec1-28f9-4af1-aa23-8621c63389c5",
+        "split_key": "286bfec1-28f9-4af1-aa23-8621c63389c5",
+        "title": "Clindamycin 300mg/2ml",
+        "text": "Thuốc: Clindamycin 300mg/2ml | Hoạt chất: Clindamycin (dưới dạng clindamycin phosphat) 300mg/2ml (Clindamycin) 300mg/2ml | Mục: Tổng quan\nTên thuốc: Clindamycin 300mg/2ml\nSố đăng ký: 893110216723 (hiệu lực 24/08/2023 - 24/08/2028)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Clindamycin (dưới dạng clindamycin phosphat) 300mg/2ml 300mg/2ml (tên quốc tế: Clindamycin)\nNhà sản xuất: Công ty cổ phần Dược phẩm Minh Dân (Viet Nam)\nDữ liệu tương tác: có (DDInter: Clindamycin)\nChưa có dữ liệu trong corpus: Cảnh báo, thận trọng, Tác dụng, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-007",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:1f422139-c341-4513-81cf-5224a167165b:chi_dinh:0",
+        "doc_id": "drug:1f422139-c341-4513-81cf-5224a167165b:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "1f422139-c341-4513-81cf-5224a167165b",
+        "split_key": "1f422139-c341-4513-81cf-5224a167165b",
+        "title": "Spiramycin 1.5M",
+        "text": "Thuốc: Spiramycin 1.5M | Hoạt chất: Spiramycin 1.500.000IU | Mục: Chỉ định\nChỉ định điều trị xuất phát từ các hoạt động kháng khuẩn và đặc tính được động học của spiramycin. Chỉ định điều trị tính đến cả các nghiên cứu lâm sàng mà thuốc đã phát triển và vị trí của thuốc trong hàng loạt các sản phẩm kháng khuẩn hiện có.\nSpiramycin chỉ định điều trị trong các nhiễm khuẩn gây ra bởi vi khuẩn nhạy cảm:\n- Viêm họng do liên cầu khuẩn bêta tán huyết nhóm A, như là một thay thế cho liệu pháp điều trị beta-lactam, đặc biệt khi không thể dùng beta-lactam.\n- Viêm xoang cấp tính. Theo dữ liệu vi sinh của các nhiễm khuẩn này, các macrolid được chỉ định khi không thể điều trị bằng beta-lactam.\n- Bội nhiễm của viêm phế quản cấp tính.\n- Các đợt cấp của viêm phế quản mạn tính.\n- Viêm phổi cộng đồng.\n+ Không có yếu tố nguy cơ,\n+ Không có dấu hiệu lâm sàng nặng,\n+ Thiếu những yếu tố lâm sàng gợi đến nguyên nhân do phế cầu.\nTrong trường hợp nghi ngờ viêm phổi không điển hình, các macrolid được chỉ định trong bất cứ trường hợp bệnh nặng nhẹ hoặc cơ địa nào."
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-008",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:731d39b8-80b4-4f8a-b356-710b33fd12e4:tong_quan:0",
+        "doc_id": "drug:731d39b8-80b4-4f8a-b356-710b33fd12e4:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "731d39b8-80b4-4f8a-b356-710b33fd12e4",
+        "split_key": "731d39b8-80b4-4f8a-b356-710b33fd12e4",
+        "title": "Periginin 5",
+        "text": "Thuốc: Periginin 5 | Hoạt chất: Perindopril arginin (Perindopril) 5mg | Mục: Tổng quan\nTên thuốc: Periginin 5\nSố đăng ký: 893110397825 (hiệu lực 15/08/2025 - 15/08/2030)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Perindopril arginin 5mg (tên quốc tế: Perindopril)\nNhà sản xuất: Nhà máy 2 công ty TNHH Liên doanh Hasan - Dermapharm (Viet Nam)\nDữ liệu tương tác: có (DDInter: Perindopril)\nChưa có dữ liệu trong corpus: Tác dụng, Quá liều, Bảo quản, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-golden-009",
+    "group": "hoat_chat_trieu_chung",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:366a9973-4f76-4a71-b70d-d432bbcb3be0:chi_dinh:0",
+        "doc_id": "drug:366a9973-4f76-4a71-b70d-d432bbcb3be0:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "366a9973-4f76-4a71-b70d-d432bbcb3be0",
+        "split_key": "366a9973-4f76-4a71-b70d-d432bbcb3be0",
+        "title": "Jazxylo Baby Drops",
+        "text": "Thuốc: Jazxylo Baby Drops | Hoạt chất: Xylometazolin hydrochlorid (Xylometazoline (nasal)) 0,025% (w/v) | Mục: Chỉ định\n.0,01%\nGiảm tình trạng viêm của niêm mạc ở vòm mũi họng (ví dụ: cảm lạnh; để làm giảm dịch tiết thoát ra trong viêm xoang; trong trường hợp viêm tai giữa).\nSử dụng cho trẻ sơ sinh và trẻ mới biết đi dưới 2 tuổi."
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-holdout-000",
+    "group": "hoat_chat_trieu_chung",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:66b9468d-2e28-4f30-afb5-baf65823ed5c:tong_quan:0",
+        "doc_id": "drug:66b9468d-2e28-4f30-afb5-baf65823ed5c:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "66b9468d-2e28-4f30-afb5-baf65823ed5c",
+        "split_key": "66b9468d-2e28-4f30-afb5-baf65823ed5c",
+        "title": "Uphace No Spain 80",
+        "text": "Thuốc: Uphace No Spain 80 | Hoạt chất: Drotaverin hydroclorid 80mg | Mục: Tổng quan\nTên thuốc: Uphace No Spain 80\nSố đăng ký: 893110473325 (hiệu lực 03/12/2025 - 03/12/2030)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Drotaverin hydroclorid 80mg\nNhà sản xuất: Công ty cổ phần dược phẩm TW 25 (Viet Nam)\nDữ liệu tương tác: chưa có cho hoạt chất Drotaverin hydroclorid\nChưa có dữ liệu trong corpus: Cảnh báo, thận trọng, Tác dụng, Tác dụng không mong muốn, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-holdout-001",
+    "group": "hoat_chat_trieu_chung",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:d6b9e481-edb2-44a5-8812-c65a5bcf54d4:tong_quan:0",
+        "doc_id": "drug:d6b9e481-edb2-44a5-8812-c65a5bcf54d4:tong_quan",
+        "doc_type": "drug_overview",
+        "section": "tong_quan",
+        "drug_id": "d6b9e481-edb2-44a5-8812-c65a5bcf54d4",
+        "split_key": "d6b9e481-edb2-44a5-8812-c65a5bcf54d4",
+        "title": "Ondansetron 8mg/50ml",
+        "text": "Thuốc: Ondansetron 8mg/50ml | Hoạt chất: Ondansetron 8mg/50ml (Ondansetron) 8mg/50ml | Mục: Tổng quan\nTên thuốc: Ondansetron 8mg/50ml\nSố đăng ký: 893110234423 (hiệu lực 24/08/2023 - 24/08/2028)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Ondansetron 8mg/50ml 8mg/50ml (tên quốc tế: Ondansetron)\nNhà sản xuất: Công ty cổ phần dược phẩm Minh Dân (Viet Nam)\nDữ liệu tương tác: có (DDInter: Ondansetron)\nChưa có dữ liệu trong corpus: Cảnh báo, thận trọng, Tác dụng, Hạn dùng"
+      }
+    ]
+  },
+  {
+    "ctx_id": "hoat_chat_trieu_chung-q0-holdout-002",
+    "group": "hoat_chat_trieu_chung",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:ce41c7d2-130b-4a7c-add0-b4a0afbee653:chi_dinh:0",
+        "doc_id": "drug:ce41c7d2-130b-4a7c-add0-b4a0afbee653:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "ce41c7d2-130b-4a7c-add0-b4a0afbee653",
+        "split_key": "ce41c7d2-130b-4a7c-add0-b4a0afbee653",
+        "title": "Dypharin",
+        "text": "Thuốc: Dypharin | Hoạt chất: Desloratadine 0,5mg/ml | Mục: Chỉ định\nDypharin được chỉ định để giảm các triệu chứng liên quan đến viêm mũi dị ứng (như giảm hắt hơi, sổ mũi, ngứa mũi, sung huyết/nghẹt mũi, ngứa, chảy nước mắt và đỏ mắt, ngứa họng và ho) và mày đay (như giảm ngứa, kích cỡ và số lượng ban)"
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-000",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:67452dbd-b3db-4b32-9099-b927c6e5d0e8:chong_chi_dinh:0",
+        "doc_id": "drug:67452dbd-b3db-4b32-9099-b927c6e5d0e8:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "67452dbd-b3db-4b32-9099-b927c6e5d0e8",
+        "split_key": "67452dbd-b3db-4b32-9099-b927c6e5d0e8",
+        "title": "Hacutrol 10",
+        "text": "Thuốc: Hacutrol 10 | Hoạt chất: Glipizid (Glipizide) 10mg | Mục: Chống chỉ định\n- Quá mẫn với glipizid, các sulfonylure khác hoặc sulfonamid hoặc bất kỳ thành phần nào của thuốc.\nĐại tháo đường type I, nhiễm toan ceton do dải thảo dường, hôn mê do dải thảo đường.\nDƯƠNG\n- THUẬN AN - T.BÌNH Y\nGlipizid gây độc mức độ nhẹ đối với thai nhi trong các nghiên cứu sinh sản trên chuột ở mọi mức liều (5 – 50 mg/kg). Độc tỉnh này diễn biển trong khoảng thời gian sinh và được cho là có liên quan trực tiếp đến tác dụng chương của gipied LÁM ĐỐC\n(hạ đường huyết). Các nghiên cứu trên chuột hoặc thỏ không cho thấy tác dụng gây quái thai nào. Chỉ nên sử dụng glipizid trong thời kỳ mang thai nếu lợi ích).\nmang lại lớn hơn nguy cơ tiềm ẩn đối với thai nhi.\n\"DS. Tian Dinh Huting\nDo các thông tin gần đây cho thấy rằng lượng đường huyết bất thường trong thai nhi có liên quan đến tỷ lệ mắc các dị tật bẩm sinh cao hơn, nhiều chuyên gia khuyển cáo nên sử dụng insulin trong thai kỳ để duy trì mức đường huyết gần\nmức binh thưởng nhất có thể.\n150 x 250 mm"
+      },
+      {
+        "chunk_id": "drug:afdb9207-67d6-445d-8455-5a7ea50e56b9:chong_chi_dinh:0",
+        "doc_id": "drug:afdb9207-67d6-445d-8455-5a7ea50e56b9:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "afdb9207-67d6-445d-8455-5a7ea50e56b9",
+        "split_key": "afdb9207-67d6-445d-8455-5a7ea50e56b9",
+        "title": "Hacutrol 5",
+        "text": "Thuốc: Hacutrol 5 | Hoạt chất: Glipizid (Glipizide) 5mg | Mục: Chống chỉ định\n- Quá mẫn với glipizid, các sulfonylure khác hoặc sulfonamid hoặc bất kỳ thành phần nào của thuốc.\n- Đái tháo đường phụ thuộc insulin, nhiễm toan ceton do đái tháo đường, hôn mê do đái tháo đường.\nSuy gan hoặc suy thận nặng.\nBệnh nhân đang điều trị bằng miconazol.\nPhụ nữ mang thai và cho con bú."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-001",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:369e2ef9-604d-4335-be8b-9c8aba50cd88:chong_chi_dinh:0",
+        "doc_id": "drug:369e2ef9-604d-4335-be8b-9c8aba50cd88:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "369e2ef9-604d-4335-be8b-9c8aba50cd88",
+        "split_key": "369e2ef9-604d-4335-be8b-9c8aba50cd88",
+        "title": "Glipizid 5 mg",
+        "text": "Thuốc: Glipizid 5 mg | Hoạt chất: Glipizid (Glipizide) 5mg | Mục: Chống chỉ định\nGlipizid chống chỉ định ở các bệnh nhân:\n- Quá mẫn với glipizid, các sulfonylurea hoặc các sulfonamid khác hoặc bất kỳ thành phần nào của thuốc.\n- Đái tháo đường phụ thuộc insulin, nhiễm toan ceton do đái tháo đường, hôn mê do đái tháo đường.\n- Suy gan hoặc suy thận nặng.\n- Bệnh nhân được điều trị với miconazol (xem mục 11. Tương tác, tương kỵ của thuốc)."
+      },
+      {
+        "chunk_id": "drug:61ef9b74-3532-4e9a-bf0d-f497d4b30b57:chong_chi_dinh:0",
+        "doc_id": "drug:61ef9b74-3532-4e9a-bf0d-f497d4b30b57:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "61ef9b74-3532-4e9a-bf0d-f497d4b30b57",
+        "split_key": "61ef9b74-3532-4e9a-bf0d-f497d4b30b57",
+        "title": "Hasifos 5",
+        "text": "Thuốc: Hasifos 5 | Hoạt chất: Glipizid (Glipizide) 5mg | Mục: Chống chỉ định\nQuá mẫn với glipizid, các sulfonylure khác hoặc sulfonamid hoặc bất kỳ thành phần nào của thuốc.\nĐái tháo đường phụ thuộc insulin, nhiễm toan ceton do đái tháo đường, hôn mê do đái tháo đường.\nSuy gan hoặc suy thận nặng.\nBệnh nhân đang điều trị bằng miconazol."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-002",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:d9442994-7ffe-4452-b227-cbeb8e057e66:tac_dung_phu:0",
+        "doc_id": "drug:d9442994-7ffe-4452-b227-cbeb8e057e66:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "d9442994-7ffe-4452-b227-cbeb8e057e66",
+        "split_key": "d9442994-7ffe-4452-b227-cbeb8e057e66",
+        "title": "Hapizide 5",
+        "text": "Thuốc: Hapizide 5 | Hoạt chất: Glipizid (Glipizide) 5mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nCác tác dụng không mong muốn được phân nhóm theo tần suất: rất thường gặp (ADR ≥ 1/10), thường gặp (1/100 < ADR < 1/10), ít gặp\n(1/1.000 ADR < 1/100), hiém gap (1/10.000 ADR < 1/1.000), rát hiếm gặp (ADR < 1/10.000) và không rõ tần suất (tần suất không ước tính được từ dữ liệu sẵn có).\nPhần lớn các tác dụng không mong muốn liên quan đến liều lượng, thoáng qua và đáp ứng với việc giảm liều hoặc ngừng thuốc. Tuy nhiên, kinh nghiệm lâm sàng cho thấy, cũng như các sulfonylure khác, một số tác dụng không mong muốn liên quan đến phản ứng quá mẫn nghiêm trọng và tử vong đã được báo cáo trong một số trường hợp.\nMáu và hệ bạch huyết: Giảm bạch cầu trung tính, mất bạch cầu hạt, giảm tiểu cầu, thiếu máu tan huyết, giảm toàn thể huyết cầu (không rõ tần suất).\nChuyển hóa và dinh dưỡng: Hạ đường huyết (thường gặp). Hạ natri huyết (không rõ tần suất).\nTâm thần: Trạng thái lú lẫn# (không rõ tần suất).\nHệ thần kinh: Chóng mặt#, buồn ngủ#, run# (ít gặp). Nhức đầu# (không rõ\nĐỘC MÀ E tần suất)."
+      },
+      {
+        "chunk_id": "drug:e732ef4e-b747-4705-84d8-47e28a691ae9:tac_dung_phu:0",
+        "doc_id": "drug:e732ef4e-b747-4705-84d8-47e28a691ae9:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "e732ef4e-b747-4705-84d8-47e28a691ae9",
+        "split_key": "e732ef4e-b747-4705-84d8-47e28a691ae9",
+        "title": "Hapizide 10",
+        "text": "Thuốc: Hapizide 10 | Hoạt chất: Glipizid (Glipizide) 10mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nCác tác dụng không mong muốn được phân nhóm theo tần suất: rất thường gặp\n(ADR ≥ 1/10), thường gặp (1/100 <ADR < 1/10), ít gặp (1/1.000 SADR\n1/100), hiểm gặp (1/10.000_ADR<1/1.000), rất hiếm gặp (ADR<1/10.000)\nvà không rõ tần suất (tần suất không ước tính được tử dữ liệu sẵn có).\nTheo các nghiên cứu có kiểm soát ở Mỹ và nước ngoài, tần suất các tác dụng không mong muốn nghiêm trọng được báo cáo là rất thấp. Trong số 702 bệnh nhân, có 11,8% bệnh nhân báo cáo phản ứng bất lợi và chỉ có 1,5% bệnh nhân phải ngừng dùng glipizid.\n- Hạ đường huyết: Xem mục “Cảnh báo và thận trọng khi dùng thuốc\" và \"Quá liều và cách xử trí\".\nTiêu hóa: Rối loạn tiêu hóa là phản ứng thưởng gặp nhất. Các vấn đề về đường tiêu hóa đã được báo cáo với tỷ lệ gần đúng như sau: Buồn nôn, tiêu chảy\n(1/70), táo bón, đau dạ dày (1/100) (thường gặp). Những phản ứng này dường như liên quan đến liều lượng và có thể biến mất khi chia nhỏ liều hoặc giảm liều."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-003",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:6b2300d7-040a-4052-8860-e1bcfd26f8c9:chong_chi_dinh:0",
+        "doc_id": "drug:6b2300d7-040a-4052-8860-e1bcfd26f8c9:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "6b2300d7-040a-4052-8860-e1bcfd26f8c9",
+        "split_key": "6b2300d7-040a-4052-8860-e1bcfd26f8c9",
+        "title": "DH-Spinolac 50",
+        "text": "Thuốc: DH-Spinolac 50 | Hoạt chất: Spironolacton (Spironolactone) 50mg | Mục: Chống chỉ định\nQuá mẫn với spironolacton hoặc bất kỳ thành phần nào của thuốc.\n- Suy thận cấp, suy thận tiến triển, vô niệu.\nBệnh Addison.\nTăng kali huyết (nồng độ kali trong huyết thanh 5 mmol/l).\nSử dụng đồng thời với eplerenon, các thuốc lợi tiểu giữ kali khác hoặc các chế phẩm bổ sung kali.\n- Trẻ em suy thận mức độ trung bình đến nặng."
+      },
+      {
+        "chunk_id": "drug:cc31e7dd-0d5c-484b-aca6-012cbe7fbc33:chong_chi_dinh:0",
+        "doc_id": "drug:cc31e7dd-0d5c-484b-aca6-012cbe7fbc33:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "cc31e7dd-0d5c-484b-aca6-012cbe7fbc33",
+        "split_key": "cc31e7dd-0d5c-484b-aca6-012cbe7fbc33",
+        "title": "Spironolacton 100mg",
+        "text": "Thuốc: Spironolacton 100mg | Hoạt chất: Spironolacton (Spironolactone) 100mg | Mục: Chống chỉ định\nQuá mẫn với spironolacton hoặc bất cứ thành phần nào của thuốc.\n.\nHeparin và heparin trọng lượng phân tử thấp:\nSử dụng đồng thời có thể gây tăng kali máu nặng, tăng tiểu tiện.\n+\nThuốc chống viêm không steroid:\nAcid acetyl salicylic và indomethacin có thể làm giảm tác dụng lợi niệu của spironolacton do ức chế nội tiết tố prostaglandin. Tăng kali máu có thể xảy ra khi kết hợp sử dụng indomethacin với thuốc lợi tiểu giữ kali.\nTương tác ảnh hưởng tới các sản phẩm thuốc khác:\nThuốc chống đông máu: Spironolacton làm giảm tác dụng của thuốc chống đông máu.\nNoradrenalin: Spironolacton làm giảm tác dụng gây co mạch của noradrenalin.\nThuốc hạ huyết áp: Spironolacton có thể làm tăng tác dụng cử thuốc hạ huyết áp. Có thể giảm liều đi 1 nửa khi thêm spironolacton vào liệu pháp.\nLihi: Thuốc lợi tiểu làm giản sự thải trừ lithi ở thận và làm tăng nguy cơ nhiễm độc lithi.\nDigoxin: Spironolacton làm tăng thời gian bán thải của digoxin."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-004",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:2a852e3f-4889-44ef-90e8-4b7af9374948:tac_dung_phu:0",
+        "doc_id": "drug:2a852e3f-4889-44ef-90e8-4b7af9374948:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "2a852e3f-4889-44ef-90e8-4b7af9374948",
+        "split_key": "2a852e3f-4889-44ef-90e8-4b7af9374948",
+        "title": "DH-Parahasan Max",
+        "text": "Thuốc: DH-Parahasan Max | Hoạt chất: Paracetamol (Acetaminophen) 650mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nTác dụng không mong muốn được báo cáo phổ biến nhất trong thời gian sử dụng paracetamol là: nhiễm độc gan, nhiễm độc thận, thay đổi công thức máu, hạ đường huyết và viêm da dị ứng\nCác tác dụng không mong muốn được phân nhóm theo tần suất: rất thường gặp (ADR > 1/10), thường gặp (1/100<ADR < 1/10), ít gặp (1/1.000 <\nADR<1/100), hiểm gặp (1/10.000SADR<1/1.000), rất hiếm gặp (ADR\n<1/10.000) và không rõ tần suất (tần suất không ước tính được từ dữ liệu sẵn có).\nHiếm gặp\n+ Rối loạn mạch máu: Hạ huyết áp.\n+ Rối loạn gan – mật: Tăng transaminase gan.\n+ Rối loạn chung: Khó chịu.\nRất hiếm gặp\n+ Rối loạn máu và hệ bạch huyết: Mất bạch cầu hạt, giảm tiểu cầu, giảm bạch cầu, giảm bạch cầu trung tính, thiếu máu tán huyết.\n+ Rối loạn chuyển hóa và dinh dưỡng: Hạ đường huyết.\n+ Rối loạn gan-mật: Nhiễm độc gan (vàng da).\n+ Rối loạn da và mô dưới da: Phản ứng da nghiêm trọng đã được báo cáo."
+      },
+      {
+        "chunk_id": "drug:373b3d2d-f694-4dfc-aafd-a1ee2d70b283:tac_dung_phu:0",
+        "doc_id": "drug:373b3d2d-f694-4dfc-aafd-a1ee2d70b283:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "373b3d2d-f694-4dfc-aafd-a1ee2d70b283",
+        "split_key": "373b3d2d-f694-4dfc-aafd-a1ee2d70b283",
+        "title": "Hasandol Infant",
+        "text": "Thuốc: Hasandol Infant | Hoạt chất: Paracetamol (Acetaminophen) 120mg | Mục: Tác dụng không mong muốn\nTóm tắt các phản ứng có hại: được phân nhóm theo tần suất: rất thường gặp (ADR\n> 1/10), thường gặp(1/100<ADR<1/10), ít gặp (1/1.000<ADR < 1/100), hiếm gặp(1/10.000<ADR<1/1.000), rất hiếm gặp(ADR<1/10.000) và không rõ tần suất (tần suất không ước tính được từ dữ liệu sẵn có).\nMẫu và hệ bạch huyết: Rối loạn máu (bao gồm giảm tiểu cầu và mất bạch cầu hạt)\n(không rõ tần suất).\nHệ miễn dịch: Phản ứng phản vệ, quá mẫn (rất hiếm gặp).\nGan - mật: Tổn thương gan (không rõ tần suất).\nDa và mô dưới da: Phát ban (rất hiếm gặp). Hồng ban nhiễm sắc cố định, phát ban, ngứa, mày đay (không rõ tần suất).\nThận và tiết niệu: Bệnh thận nhiễm độc (ít gặp). Hoại tử nhủ thận … (không rõ tần suất).\nXét nghiệm: Tăng transaminase''' (không rõ tần suất).\nĐược báo cáo sau khi sử dụng paracetamol, nhưng không chắc nguyên nhân liên quan đến thuốc\n“ Hoại tử gan mạn tính đã được báo cáo ở một bệnh nhân dùng paracetamol hàng ngày ở liều điều trị khoảng một năm\nĐược báo cáo sau khi dùng thuốc kéo dài"
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-005",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:50a08224-7b5d-4064-b9c0-cfe7d7f89f45:tac_dung_phu:0",
+        "doc_id": "drug:50a08224-7b5d-4064-b9c0-cfe7d7f89f45:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "50a08224-7b5d-4064-b9c0-cfe7d7f89f45",
+        "split_key": "50a08224-7b5d-4064-b9c0-cfe7d7f89f45",
+        "title": "Hasanlovas 10",
+        "text": "Thuốc: Hasanlovas 10 | Hoạt chất: Lovastatin 10mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nCác phản ứng có hại được phân nhóm theo tần suất rất thường gặp (ADR ≥ 1/10), thường gặp\n(1/100<ADR<1/10), ít gặp (1/1000 SADR < 1/100), hiếm gặp (1/1000<ADR < 1/10000) và rất hiếm gặp(ADR<1/10000) và không rõ tần suất.\nHệ miễn dịch\nRất hiếm gặp: Hội chứng quá mẫn, bao gồm một hoặc nhiều triệu chứng sau: sốc phản vệ, phù mạch, hội chứng giống lupus ban đỏ, viêm khớp dạng thấp, viêm da cơ, viêm mạch, giảm tiểu cầu, giảm bạch cầu, tăng bạch cầu ái toan, thiếu máu tán huyết, dương tính với kháng thể kháng nhân (ANA), tăng độ lắng hồng cầu, viêm khớp, đau khớp, nổi mề đay, suy nhược, nhạy cảm với ánh sáng, sốt, đỏ bừng, ớn lạnh, khó thở và khó chịu.\nRối loạn chuyển hóa và dinh dưỡng\nHiếm gặp: Chán ăn.\nRối loạn tâm thần\nÍt gặp: Mất ngủ, rối loạn giấc ngủ.\nHiếm gặp: Rối loạn tâm thần, bao gồm lo âu\nKhông rõ tần suất: Mất trí nhớ, trầm cảm, ác mộng.\nRối loạn thần kinh\nThường gặp: Chóng mặt, đau đầu, dị cảm, bệnh thần kinh ngoại biên.\nKhông rõ tần suất: Bệnh nhược cơ.\nRối loạn mắt"
+      },
+      {
+        "chunk_id": "drug:ddc8944b-7abf-48a4-a763-f7f83f6e4368:tac_dung_phu:0",
+        "doc_id": "drug:ddc8944b-7abf-48a4-a763-f7f83f6e4368:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "ddc8944b-7abf-48a4-a763-f7f83f6e4368",
+        "split_key": "ddc8944b-7abf-48a4-a763-f7f83f6e4368",
+        "title": "Hasanlovas 20",
+        "text": "Thuốc: Hasanlovas 20 | Hoạt chất: Lovastatin 20mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nCác phản ứng có hại được phân nhóm theo tần suất rất thường gặp (ADR ≥ 1/10), thường gặp\n(1/100<ADR<1/10), ít gặp (1/1000 <ADR<1/100), hiếm gặp (1/1000 <ADR < 1/10000) và rất hiếm gặp(ADR<1/10000) và không rõ tần suất.\nHệ miễn dịch\nRất hiếm gặp: Hội chứng quá mẫn, bao gồm một hoặc nhiều triệu chứng sau: sốc phản vệ, phù mạch, hội chứng giống lupus ban đỏ, viêm khớp dạng thấp, viêm da cơ, viêm mạch, giảm tiểu cầu, giảm bạch cầu, tăng bạch cầu ái toan, thiếu máu tán huyết, dương tính với kháng thể kháng nhân (ANA), tăng độ lắng hồng cầu, viêm khớp, đau khớp, nổi mề đay, suy nhược, nhạy cảm với ánh sáng, sốt, đỏ bừng, ớn lạnh, khó thở và khó chịu.\nRối loạn chuyển hóa và dinh dưỡng\nHiếm gặp: Chán ăn\nRối loạn tâm thần\nÍt gặp: Mất ngủ, rối loạn giấc ngủ.\nHiếm gặp: Rối loạn tâm thần, bao gồm lo âu.\nKhông rõ tần suất: Mất trí nhớ, trầm cảm, ác mộng.\nThường gặp: Chóng mặt, đau đầu, dị cảm, bệnh thần kinh ngoại biên.\nKhông rõ tần suất: Bệnh nhược cơ.\nRối loạn thần kinh\nRối loạn mắt"
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-006",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:8ec6bb25-e171-4948-8f93-6472d6a3c37c:tac_dung_phu:0",
+        "doc_id": "drug:8ec6bb25-e171-4948-8f93-6472d6a3c37c:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "8ec6bb25-e171-4948-8f93-6472d6a3c37c",
+        "split_key": "8ec6bb25-e171-4948-8f93-6472d6a3c37c",
+        "title": "Bihasal 10",
+        "text": "Thuốc: Bihasal 10 | Hoạt chất: Bisoprolol fumarat (Bisoprolol) 10mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nCác tác dụng không mong muốn được phân nhóm theo tần suất: rất thường gặp\n(ADR > 1/10), thưởng gặp (1/100 SADR < 1/10), it gặp (1/1000<ADR < 1/100)\nhiểm gặp (1/10000< ADR < 1/1000), rất hiếm gặp (ADR < 1/10000), không rõ tần suất (không ước tính được từ dữ liệu sẵn có).\nCác rối loạn về tâm thần\nÍt gặp: Rối loạn giấc ngủ, trầm cảm.\nHiếm gặp: Ác mộng, ảo giác\nCác rối loạn về hệ thần kinh\nThường gặp Chóng mặt\", nhức đầu*.\nHiếm gặp: Ngất.\nCác rối loạn về mắt\nHiếm gặp: Giảm nước mắt (cần lưu ý nếu bệnh nhân sử dụng kinh sát trong).\nRất hiếm gặp: Viêm kết mạc.\nCác rối loạn về tui và nữ đạo\nHiếm gặp. Rối loạn thính giác.\nCác rối loạn về tim\nRất thường gặp: Nhịp tim chậm (ở những bệnh nhân suy tim mạn tính).\nThường gặp Làm nặng hơn tình trạng suy tim (ở những bệnh nhân suy tim man tính).\nÍt gặp: Rối loạn dẫn truyền nhĩ thất, làm nặng hơn tình trạng suy tin (ở những bệnh nhân tăng huyết áp/đau thắt ngực). Nhịp tim chậm (ở những bệnh nhân tăng huyết áp/đau thắt ngực)."
+      },
+      {
+        "chunk_id": "drug:b7b56094-c741-44f7-a0df-bd196a03285b:tac_dung_phu:0",
+        "doc_id": "drug:b7b56094-c741-44f7-a0df-bd196a03285b:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "b7b56094-c741-44f7-a0df-bd196a03285b",
+        "split_key": "b7b56094-c741-44f7-a0df-bd196a03285b",
+        "title": "Bihasal 3,75",
+        "text": "Thuốc: Bihasal 3,75 | Hoạt chất: Bisoprolol fumarat (Bisoprolol) 3,75mg | Mục: Tác dụng không mong muốn\nCỦA THUỘC\nCác tác dụng không mong muốn được phân nhóm theo tần suất. rất thường gặp\n(ADR > 1/10), thường gặp (1/100 SADR < 1/10), ít gặp (1/1000<ADR < 1/100), hiểm gặp (1/10000<ADR < 1/1000), rất hiếm gặp (ADR < 1/10000), không rõ tần suất (không ước tính được từ dữ liệu sẵn có).\nCác rối loạn về tâm thần\nÍt gặp: Rối loạn giấc ngủ, trầm cảm.\nHiếm gặp: Ác mộng, ảo giác.\nCác rối loạn về hệ thần kinh\nThường gặp Chóng mặt*, nhức đầu*\nHiếm gặp: Ngất.\nCác rối loạn về mắt\nHiếm gặp: Giảm nước mắt (cần lưu ý nếu bệnh nhân sử dụng kính sát trong).\nRất hiếm gặp: Viêm kết mạc.\nCác rối loạn về tui và mê đạo\nHiếm gặp: Rối loạn thính giác.\nCác rối loạn về tim\nRất thường gặp. Nhịp tim chậm (ở những bệnh nhân suy tim mạn tính).\nThường gặp: Làm nặng hơn tình trạng suy tim (ở những bệnh nhân suy tim man tinh).\n- Ít gặp: Rối loạn dẫn truyền nhĩ thất, làm nặng hơn tình trạng suy tim (ở những bệnh nhân tăng huyết áp/đau thắt ngực). Nhịp tim chậm (ở những bệnh nhân tăng huyết áp/đau thắt ngực)."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-007",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:15f242bb-bd7c-4fc0-bb33-e0d02b4102f7:chong_chi_dinh:0",
+        "doc_id": "drug:15f242bb-bd7c-4fc0-bb33-e0d02b4102f7:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "15f242bb-bd7c-4fc0-bb33-e0d02b4102f7",
+        "split_key": "15f242bb-bd7c-4fc0-bb33-e0d02b4102f7",
+        "title": "Vitamin C",
+        "text": "Thuốc: Vitamin C | Hoạt chất: Acid ascorbic (Ascorbic acid) 1000mg | Mục: Chống chỉ định\n- Quá mẫn cảm với acid ascorbic hay với bất kỳ thành phần nào của thuốc.\n- Chống chỉ định dùng liều cao vitamin C cho người bị thiếu hụt glucose - 6 - phosphat dehydrogenase (G6PD).\n- Dùng liều trên 1 g cho người có tiền sử sỏi thận, tăng oxalat niệu và rối loạn chuyển hóa oxalat."
+      },
+      {
+        "chunk_id": "drug:8f463554-5bf2-4f92-b778-f9f984d81d71:chong_chi_dinh:0",
+        "doc_id": "drug:8f463554-5bf2-4f92-b778-f9f984d81d71:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "8f463554-5bf2-4f92-b778-f9f984d81d71",
+        "split_key": "8f463554-5bf2-4f92-b778-f9f984d81d71",
+        "title": "Cevita 200",
+        "text": "Thuốc: Cevita 200 | Hoạt chất: Acid ascorbic (Ascorbic acid) 200mg/2ml | Mục: Chống chỉ định\nLưu ý: dùng tay bẻ cổ ống theo chiều vết khửa.\nALL\nCó bằng chứng cho thấy acid ascorbic có thể gây tác dụng tương tự.\n- Thuốc ngừa thai đường uống làm giảm lượng acid ascorbic trong huyết thanh.\nTương kỵ:\n- Tương kỵ với các muối chứa sắt, tác nhân oxy hóa hoặc các muối chứa kim loại nặng, đặc biệt là đồng.\n- Acid ascorbic dạng tiêm đã được báo cáo có tương kỵ với aminophyllin, bleomycin sulfat, erythromycin lactobionat, nafcillin natri, nitrofurantoin natri, estrogen kết hợp, natri bicarbonat và sulphafurazoe diethanolamin. Thỉnh thoảng xảy ra tương kỵ phụ thuộc vào pH hoặc nồng độ với chloramphenicol natri succinat."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-008",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:14356ab4-07a6-42c4-ab57-84b0304fbd6f:lieu_dung:0",
+        "doc_id": "drug:14356ab4-07a6-42c4-ab57-84b0304fbd6f:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "14356ab4-07a6-42c4-ab57-84b0304fbd6f",
+        "split_key": "14356ab4-07a6-42c4-ab57-84b0304fbd6f",
+        "title": "Gabapentin 300mg",
+        "text": "Thuốc: Gabapentin 300mg | Hoạt chất: Gabapentin 300mg | Mục: Liều dùng, cách dùng\nCách dùng\nGabapentin được dùng đường uống, thời điểm uống thuốc không phụ thuộc vào bữa ăn.\nGabapentin thường được coi là không hiệu quả trong động kinh vắng ý thức.\nLiều dùng\nChống động kinh\nNgười lớn và trẻ em trên 12 tuổi: Điều trị hỗ trợ hoặc đơn trị liệu động kinh cục bộ có hoặc không có cơn co giật toàn thể.\n+ Ngày đầu: 300 mg x 1 lần/ngày.\n+ Ngày thứ 2: 300 mg/lần x 2 lần/ngày.\n+ Ngày thứ 3: 300 mg/lần x 3 lần/ngày.\n+ Sau đó liều có thể tăng thêm từng bước 300 mg mỗi ngày\n(chia 3 lần) cách 2 – 3 ngày tăng 1 lần, dựa trên đáp ứng của bệnh nhân, cho đến khi đạt liều điều trị hiệu quả, thông thường là 900 – 3.600 mg/ngày, chia 3 lần; liều tối đã\n4.800 mg/ngày.\nNên chia đều tổng liều hàng ngày cho 3 lần dùng thuốc và khoảng cách tối đa dùng thuốc không nên quá 12 giờ.\n+ Đối với bệnh nhân suy giảm chức năng thận và đang thẩm phân máu phải giảm liều; liều thích hợp cần hiệu chỉnh theo độ thanh thải creatinin, được khuyến cáo như sau:\n(*)\nĐộ thanh thải creatinin (ml/phút)\n50-70\n30-49"
+      },
+      {
+        "chunk_id": "drug:f2b870c0-cd0c-446c-a4e5-b5bdacc7ca68:lieu_dung:0",
+        "doc_id": "drug:f2b870c0-cd0c-446c-a4e5-b5bdacc7ca68:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "f2b870c0-cd0c-446c-a4e5-b5bdacc7ca68",
+        "split_key": "f2b870c0-cd0c-446c-a4e5-b5bdacc7ca68",
+        "title": "Galeptic 300",
+        "text": "Thuốc: Galeptic 300 | Hoạt chất: Gabapentin 300mg | Mục: Liều dùng, cách dùng\nLiều lượng\nNgười lớn và trẻ em từ 12 tuổi trở lên: Với tất cả các chỉ định, chế độ điều chỉnh liều khi bắt đầu điều trị như sau:\nBảng 1: Bảng liễu – Điều chỉnh liều ban đầu\nNgày 1\nNgày 2\nNgày 3\n300 mg/ngày | 300 mg x 2 lần/ngày 300 mg x 3 lần/ngày\nĐộng kinh: Bệnh động kinh cần điều trị dài hạn, liều dùng được xác định dựa vào hiệu quả và khả năng dung nạp thuốc của từng bệnh nhân.\n+ Người lớn và thanh thiếu niên: Trong các thử nghiệm lâm sàng, khoảng liều có hiệu quả là 900 – 3600 mg/ngày. Có thể bắt đầu điều trị theo chế độ được mô tả ở bảng 1 hoặc khởi đầu với liều 300 mg x 3 lần/ngày trong ngày thứ nhất. Sau đó, dựa vào đáp ứng và khả năng dung nạp thuốc của từng bệnh nhân, liều dùng có thể tăng từng bước thêm 300 mg/ngày, mỗi 2 – 3 ngày cho đến liều tối đa 3600 mg/ngày.\nỞ một số bệnh nhân có thể cần điều chỉnh liều chậm hơn. Thời gian tối thiểu để đạt đến liều 1800 mg/ngày là 1 tuần, đạt đến liều 2400 mg/ngày là 2 tuần và đạt đến liều 3600 mg/ngày là 3 tuần."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-golden-009",
+    "group": "so_sanh",
+    "split": "golden",
+    "chunks": [
+      {
+        "chunk_id": "drug:146eb2cf-8815-4781-999b-711bd20e38f4:chi_dinh:0",
+        "doc_id": "drug:146eb2cf-8815-4781-999b-711bd20e38f4:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "146eb2cf-8815-4781-999b-711bd20e38f4",
+        "split_key": "146eb2cf-8815-4781-999b-711bd20e38f4",
+        "title": "Nagostein 750",
+        "text": "Thuốc: Nagostein 750 | Hoạt chất: Carbocistein 750mg | Mục: Chỉ định\nCarbocistein là một chất làm tan chất nhầy dùng điều trị bổ trợ trong các trường hợp rối loạn đường hô hấp đặc trưng bởi sự gia tăng tiết chất nhầy quá mức hoặc tăng độ nhầy nhớt, kể cả bệnh tắc nghẽn phế quản mãn tính."
+      },
+      {
+        "chunk_id": "drug:92b099d8-2a82-488a-9913-09c44e1a45d1:chi_dinh:0",
+        "doc_id": "drug:92b099d8-2a82-488a-9913-09c44e1a45d1:chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chi_dinh",
+        "drug_id": "92b099d8-2a82-488a-9913-09c44e1a45d1",
+        "split_key": "92b099d8-2a82-488a-9913-09c44e1a45d1",
+        "title": "Lodirein",
+        "text": "Thuốc: Lodirein | Hoạt chất: Carbocistein 375mg | Mục: Chỉ định\nCarbocistein được chỉ định trong các rối loạn hô hấp được đặc trưng bởi sự tăng tiết chất nhầy quá mức hoặc tăng độ nhầy nhớt như viêm phế quản cấp và mạn tính, giãn phế quản, viêm phế quản dạng hen và khí phế thủng.\nĐối với bệnh tai mũi họng, carbocistein được chỉ định như một thuốc điều trị hỗ trợ trong viêm tai, viêm xoang, viêm mũi họng, chảy dịch ống tai và giảm sự tăng tiết trước khi phẫu thuật."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-holdout-000",
+    "group": "so_sanh",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:217898a9-3d19-46f2-a9f6-8d406d109f94:lieu_dung:0",
+        "doc_id": "drug:217898a9-3d19-46f2-a9f6-8d406d109f94:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "217898a9-3d19-46f2-a9f6-8d406d109f94",
+        "split_key": "217898a9-3d19-46f2-a9f6-8d406d109f94",
+        "title": "Diosmin 600 mg",
+        "text": "Thuốc: Diosmin 600 mg | Hoạt chất: Diosmin 600mg | Mục: Liều dùng, cách dùng\n* Liều dùng: Theo chỉ dẫn của thầy thuốc.\n- Suy tĩnh mạch: uống 1 viên mỗi ngày vào buổi sáng trước khi ăn sáng.\n- Trĩ cấp: 2-3 viên/ ngày, uống vào bữa ăn.\n* Cách dùng:\nUống thuốc cùng nước."
+      },
+      {
+        "chunk_id": "drug:c8240b10-c726-474c-a611-628861b2fcf8:lieu_dung:0",
+        "doc_id": "drug:c8240b10-c726-474c-a611-628861b2fcf8:lieu_dung",
+        "doc_type": "drug_section",
+        "section": "lieu_dung",
+        "drug_id": "c8240b10-c726-474c-a611-628861b2fcf8",
+        "split_key": "c8240b10-c726-474c-a611-628861b2fcf8",
+        "title": "Diosmibe DT",
+        "text": "Thuốc: Diosmibe DT | Hoạt chất: Diosmin 600mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nSuy tĩnh mạch: 1 viên/ngày, uống trước khi ăn sáng.\n- Các cơn trĩ: 2-3 viên/ngày, uống cùng bữa ăn.\nCách dùng\n- Dùng đường uống.\nCó thể nuốt trực tiếp viên thuốc với một cốc nước, hoặc phân tán viên thuốc trong nửa cốc nước trước khi uống.\nNếu bệnh nhân quên uống một liều thuốc, không được uống liều gấp đôi để bù cho liều đã quên. Uống liều tiếp theo như thường lệ.\nKhông có yêu cầu đặc biệt về xử lý thuốc sau khi sử dụng."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-holdout-001",
+    "group": "so_sanh",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:8dd10a93-bf1d-4c60-bbb4-0e0ac70d545c:chong_chi_dinh:0",
+        "doc_id": "drug:8dd10a93-bf1d-4c60-bbb4-0e0ac70d545c:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "8dd10a93-bf1d-4c60-bbb4-0e0ac70d545c",
+        "split_key": "8dd10a93-bf1d-4c60-bbb4-0e0ac70d545c",
+        "title": "Carbocistein 375",
+        "text": "Thuốc: Carbocistein 375 | Hoạt chất: Carbocistein 375mg | Mục: Chống chỉ định\n- Quá mẫn cảm với hoạt chất hoặc bất kỳ thành phần tá dược nào của thuốc.\n- Sử dụng ở những bệnh nhân bị loét dạ dày hoạt động."
+      },
+      {
+        "chunk_id": "drug:f65dfe49-6e42-42b7-984f-12dc2fa3ad87:chong_chi_dinh:0",
+        "doc_id": "drug:f65dfe49-6e42-42b7-984f-12dc2fa3ad87:chong_chi_dinh",
+        "doc_type": "drug_section",
+        "section": "chong_chi_dinh",
+        "drug_id": "f65dfe49-6e42-42b7-984f-12dc2fa3ad87",
+        "split_key": "f65dfe49-6e42-42b7-984f-12dc2fa3ad87",
+        "title": "Carbocistein DWP 75mg/ml",
+        "text": "Thuốc: Carbocistein DWP 75mg/ml | Hoạt chất: Carbocistein 75mg/ml | Mục: Chống chỉ định\nQuá mẫn với carbocistein hoặc với bất kỳ thành phần nào của thuốc.\nLoét dạ dày hoạt động\n6. Cảnh báo và thận trọng khi dùng thuốc\nCảnh báo\nHo có đờm đại diện cho cơ chế phòng vệ cơ bản của phế quản-phổi, cần được tôn trọng.\nKết hợp của thuốc thay đổi chất nhày phế quản với thuốc chống họ và / hoặc các chất làm khô dịch tiết (atropinic) là không hợp lý.\nThuốc này có chứa nipagin và nipasol, có thể gây ra phản ứng dị ứng (đôi khi khởi phát muộn).\nThuốc này có chứa natri. 10ml dung dịch chứa 115 mg (5 mmol) natri. Cần chú ý đến điều này ở những bệnh nhân theo chế độ ăn kiêng giảm natri."
+      }
+    ]
+  },
+  {
+    "ctx_id": "so_sanh-q0-holdout-002",
+    "group": "so_sanh",
+    "split": "holdout",
+    "chunks": [
+      {
+        "chunk_id": "drug:08c57b40-f36f-4094-842f-be80caca2661:tac_dung_phu:0",
+        "doc_id": "drug:08c57b40-f36f-4094-842f-be80caca2661:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "08c57b40-f36f-4094-842f-be80caca2661",
+        "split_key": "08c57b40-f36f-4094-842f-be80caca2661",
+        "title": "Mibelet 2,5",
+        "text": "Thuốc: Mibelet 2,5 | Hoạt chất: Nebivolol (dưới dạng nebivolol hydroclorid) (Nebivolol) 2,5mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC\nCác biến cố bất lợi được liệt kê riêng cho bệnh nhân tăng huyết áp và suy tin mạn tính do có sự khác biệt về bệnh lý nền.\nTăng huyết áp\nTác dụng không mong muốn được phân nhóm theo tần suất: thường gặp (1/1005\nADR < 1/10), ít gặp(1/1000<ADR < 1/100), rất hiếm gặp(ADR< 1/10000) và tần suất không xác định.\n- Rối loạn hệ miễn dịch: Phù thần kinh mạch, phản ứng quá mẫn (tần suất không xác định)\nRối loạn tâm thần: Ác mộng, mất ngủ (ít gặp)\nRối loạn hệ thần kinh: Đau đầu, hoa mắt, di cảm (thường gặp)\nRối loạn mắt: Giảm thị lực (ít gặp)\nRối loạn nhịp tim: Nhịp tim chậm, suy tim, block nhĩ-thất, chậm dẫn truyền nhĩ-thất\n(it gap)\nRối loạn mạch máu: Hạ huyết áp, tăng đau cách hồi (IC) (ít gặp)\nRối loạn hô hấp. lồng ngực, trung thất: Khó thở (thường gặp), co thắt phế quản (ít gap)\nRối loạn hệ tiêu hóa: Táo bón, buồn nôn, tiêu chảy (thường gặp), khó tiêu, đầy hơi, nôn(ít gặp)\nRối loạn da và mô dưới da: Ngửa, phát ban, ban đỏ (ít gặp), bệnh vẩy nến nặng thêm\n(rất hiểm gặp)"
+      },
+      {
+        "chunk_id": "drug:8fc1e338-6b42-408b-ac2a-058eeab989a1:tac_dung_phu:0",
+        "doc_id": "drug:8fc1e338-6b42-408b-ac2a-058eeab989a1:tac_dung_phu",
+        "doc_type": "drug_section",
+        "section": "tac_dung_phu",
+        "drug_id": "8fc1e338-6b42-408b-ac2a-058eeab989a1",
+        "split_key": "8fc1e338-6b42-408b-ac2a-058eeab989a1",
+        "title": "Nebihasan 2,5",
+        "text": "Thuốc: Nebihasan 2,5 | Hoạt chất: Nebivolol (dưới dạng Nebivolol hydroclorid) (Nebivolol) 2,5mg | Mục: Tác dụng không mong muốn\nCỦA THUỘC\nCác biến cố bất lợi được liệt kê riêng cho bệnh nhân tăng huyết áp và suy tim mạn tính do có sự khác biệt về bệnh lý nền.\nTăng huyết áp\nCác tác dụng không mong muốn đã được báo cáo, hầu hết là nhẹ đến trung bình, được liệt kê dưới đây, được phân nhóm theo tần suất: thường gặp (1/100<ADR <\n1/10), ít gặp (1/1000 <ADR< 1/100), rất hiếm gặp (ADR < 1/10000) và không rõ tần suất (không xác định được tử dữ liệu sẵn có).\nRối loạn hệ miễn dịch: Phù thần kinh mạch, phản ứng quá mẫn (không rõ tần suất)\nRối loạn tâm thần: Ác mộng, trầm cảm (ít gặp)\nRối loạn hệ thần kinh: Đau đầu, hoa mắt, dị cảm (thường gặp), ngất (hiếm gặp)\nRối loạn mắt: Giảm thị lực (ít gặp)\nRối loạn nhịp tim: Nhịp tim chậm, suy tim, block nhĩ-thất, chậm dẫn truyền nhĩ-thất\n(it gap)\nRối loạn mạch máu: Hạ huyết áp, tăng đau cách hồi (IC) (ít gặp)\nRối loạn hô hấp, lồng ngực, trung thất: Khó thở (thường gặp), co thắt phế quản (ít gặp)"
+      }
+    ]
+  }
+]

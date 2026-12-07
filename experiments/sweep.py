@@ -66,15 +66,42 @@ def run_sweep(grid_path: Path, dataset_path: Path | None = None) -> list[dict]:
     overrides = expand_grid(grid)
     results = []
     # Trọng số xếp hạng đọc một lần từ cấu hình mặc định; lưới không được dùng để đổi chúng.
-    weights = load_settings({}).evaluation.metrics
-    for override in overrides:
-        settings = load_settings(override)
-        result = run_eval(settings, dataset_path or Path(settings.evaluation.dataset))
-        if result.get("empty"):
-            return []  # dataset rỗng: dừng sớm, không chạy các cấu hình còn lại
-        results.append({"overrides": override, "scores": result["scores"],
-                        "refusal_rate": result["refusal_rate"], "passed": result["passed"]})
+    base = load_settings({})
+    weights = base.evaluation.metrics
+    parent = None  # run cha MLflow của cả lưới (None nếu không có MLFLOW_TRACKING_URI)
+    try:
+        from evaluation.mlflow_session import MlflowSession
+        parent = MlflowSession.open(f"sweep-{Path(grid_path).stem}", base)
+    except Exception:  # noqa: BLE001 - MLflow không bao giờ được làm hỏng sweep
+        parent = None
+    try:
+        for index, override in enumerate(overrides):
+            settings = load_settings(override)
+            # Sweep xếp hạng bằng `scores` (đường cũ): bỏ bộ metric theo loại câu và Consistency để khỏi nhân chi phí theo lưới.
+            result = run_eval(settings, dataset_path or Path(settings.evaluation.dataset), deep=False,
+                              run_name=f"cfg-{index:02d}", parent_key=parent.run_key if parent else None,
+                              use_mlflow=parent is not None)
+            if result.get("empty"):
+                if parent:
+                    parent.discard()
+                return []  # dataset rỗng: dừng sớm, không chạy các cấu hình còn lại
+            results.append({"overrides": override, "scores": result["scores"],
+                            "refusal_rate": result["refusal_rate"], "passed": result["passed"]})
+    except BaseException:  # lỗi/Ctrl+C giữa lưới: chốt run cha là aborted với các cấu hình đã xong, không để RUNNING mãi
+        if parent and not results:
+            parent.discard()  # chưa cấu hình nào xong (vd sai dataset): không để lại run cha rỗng trên server
+        elif parent:
+            parent.finish({"passed": None}, [], dataset_path or Path(base.evaluation.dataset), status="aborted",
+                          items=[{"overrides": r["overrides"], "scores": r["scores"]} for r in results])
+        raise
     ranked = rank(results, weights)
+    if parent:
+        best = ranked[0]["weighted_score"] if ranked else None
+        parent.finish({"passed": None}, [], dataset_path or Path(base.evaluation.dataset),
+                      extra_metrics={"sweep/best_weighted_score": best} if best is not None else None,
+                      items=[{"rank": n + 1, "weighted_score": r["weighted_score"], "overrides": r["overrides"],
+                              "scores": r["scores"], "refusal_rate": r["refusal_rate"], "passed": r["passed"]}
+                             for n, r in enumerate(ranked)])
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS_DIR / f"sweep-{Path(grid_path).stem}.json"
     out_path.write_text(json.dumps(ranked, ensure_ascii=False, indent=2), encoding="utf-8")

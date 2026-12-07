@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "version": "fixture_v1",
+  "reasons": [
+    "manual"
+  ],
+  "full": true,
+  "createdAt": "2026-12-07T00:06:10.662Z",
+  "durationMs": 4147,
+  "expectedCounts": {
+    "drug_overview": 583,
+    "drug_section": 4734,
+    "ddinter_pair": 1922,
+    "ddinter_unknown": 105,
+    "ddinter_disease": 839,
+    "ddinter_food": 96
+  },
+  "writtenCounts": {
+    "drug_overview": 583,
+    "drug_section": 4734,
+    "ddinter_pair": 1922,
+    "ddinter_unknown": 105,
+    "ddinter_disease": 839,
+    "ddinter_food": 96
+  },
+  "documentCount": 8279,
+  "sha256": "1136006053245afcb3f2e6846a3900a178d58be71284d4378570e322e65d81dc"
+}

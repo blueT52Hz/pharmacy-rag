@@ -65,6 +65,8 @@ class EvaluationSettings:
     holdout_dataset: str
     metrics: dict[str, float]  # tên metric -> trọng số xếp hạng
     cache_dir: str
+    consistency_runs: int  # số lần chạy mỗi câu để đo Consistency; <= 1 là tắt
+    consistency_subset_size: int  # số câu trong tập con đo Consistency
 
 
 @dataclass(frozen=True)

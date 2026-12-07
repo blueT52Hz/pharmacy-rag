@@ -1,0 +1,33 @@
+{
+  "goldenVersion": "golden-v1",
+  "fixtureVersion": "fixture-v1",
+  "fixtureFingerprint": "ffe5c4998b45620669d1a5b1176cf0fb8a841c677c8f2c2fa1adebd26c389e4b",
+  "corpusSha256": "1136006053245afcb3f2e6846a3900a178d58be71284d4378570e322e65d81dc",
+  "countsByType": {
+    "golden": {
+      "tra_cuu_muc": 24,
+      "lieu_dung": 12,
+      "chong_chi_dinh": 12,
+      "hoat_chat_trieu_chung": 8,
+      "so_sanh": 8,
+      "khong_dau": 6,
+      "ngoai_du_lieu": 12,
+      "tool_backend": 18
+    },
+    "holdout": {
+      "tra_cuu_muc": 5,
+      "lieu_dung": 2,
+      "chong_chi_dinh": 2,
+      "hoat_chat_trieu_chung": 2,
+      "so_sanh": 2,
+      "khong_dau": 1,
+      "ngoai_du_lieu": 2,
+      "tool_backend": 4
+    }
+  },
+  "files": {
+    "golden-v1.json": "884558501d0cd21c0e0346de0d99021d63b2c52f0ae98eac32ce42c951002ebc",
+    "holdout-v1.json": "345e61c1df095828fb2fa1bc9ca2e0e1d3e8925070bedf3c078ee9e32a825bde"
+  },
+  "frozenAt": "2026-12-07T07:26:58+00:00"
+}
