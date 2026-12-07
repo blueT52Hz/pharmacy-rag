@@ -21,6 +21,15 @@ EXIT_NO_DATA = 2
 EMPTY_MESSAGE = "Chua co du lieu de danh gia (dataset rong hoac khong co cau answerable=true)."
 
 
+def _meta(golden) -> dict:
+    return golden.additional_metadata or {}
+
+
+def _needs_backend_tools(golden) -> bool:
+    meta = _meta(golden)
+    return meta.get("type") == "tool_backend" or bool(meta.get("command")) or bool(meta.get("cart"))
+
+
 def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) -> list[str]:
     failures = []
     for name, minimum in (thresholds.get("metrics") or {}).items():
@@ -33,8 +42,14 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
 
 
 def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas") -> dict:
-    items = load_dataset(dataset_path)
-    answerable = [i for i in items if i.answerable]
+    goldens = load_dataset(dataset_path)
+    # Collector hiện chỉ bật tim_kien_thuoc, không truyền cart/command: chấm câu cần tool backend lúc này
+    # sẽ kéo điểm sai. Bỏ qua cho tới khi runner đủ 4 tool (PHA-82).
+    items = [g for g in goldens if not _needs_backend_tools(g)]
+    if len(items) < len(goldens):
+        # Không dấu như EMPTY_MESSAGE: stdout bị chuyển hướng trên Windows (cp1252) không in được tiếng Việt có dấu.
+        print(f"Bo qua {len(goldens) - len(items)} cau can tool backend (cho PHA-82).")
+    answerable = [i for i in items if _meta(i).get("answerable", True)]
     if not answerable:
         print(EMPTY_MESSAGE)
         return {"empty": True, "scores": {}, "refusal_rate": None, "passed": False, "failures": [EMPTY_MESSAGE]}
@@ -46,14 +61,16 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     pipeline = RagPipeline(create_client(), TextEmbedder(), settings)
 
     def collect(item):
-        return collect_answer(pipeline, settings, item.question, item.history, item.mentions)
+        meta = _meta(item)
+        return collect_answer(pipeline, settings, item.input, meta.get("history") or [], meta.get("mentions") or [])
 
     samples = []
     for item in answerable:
         got = collect(item)
-        samples.append({"question": item.question, "answer": got.answer, "contexts": got.contexts,
-                        "ground_truth": item.ground_truth})
-    refusals = [collect(i).answer for i in items if not i.answerable]  # chỉ phục vụ refusal_rate
+        # Khóa sample giữ tên cũ (question/ground_truth) để các scorer không phải đổi.
+        samples.append({"question": item.input, "answer": got.answer, "contexts": got.contexts,
+                        "ground_truth": item.expected_output or ""})
+    refusals = [collect(i).answer for i in items if not _meta(i).get("answerable", True)]  # chỉ phục vụ refusal_rate
     refusal = refusal_rate(refusals) if refusals else None
 
     effective = repr(settings)

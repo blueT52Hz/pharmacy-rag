@@ -60,6 +60,18 @@ Cặp tương tác (nguồn: DDInter, theo số đăng ký thuốc):
 
 Không có ca "sắp hết hạn" vì kết quả phụ thuộc ngày chạy. Danh sách chọn thuốc và lý do: `plans/reports/analyst-261207-0700-fixture-drug-picks.md` (workspace gốc).
 
+## Golden dataset đã đóng băng (PHA-81)
+
+Bộ `golden-v1` ghim `fixture-v1`, nằm trong `evaluation/datasets/`:
+
+| File | Nội dung |
+|---|---|
+| `golden-v1.json` | 100 câu (g001-g100), schema `Golden` của DeepEval |
+| `holdout-v1.json` | 20 câu (h001-h020), không chung thuốc/ca với golden |
+| `golden-v1.manifest.json` | sha256 hai file, fixture fingerprint, số câu theo nhóm |
+
+Nạp qua `evaluation.golden_dataset.load_dataset` (kiểm sha256 và fixture). Cách sinh, duyệt, đóng băng: `evaluation/golden/README.md`.
+
 ## Quy tắc phiên bản
 
 Đổi bất kỳ phần nào (dữ liệu, lớp viết tay, corpus) thì tạo `fixture-v2/` và nâng golden theo (cặp `golden-vN` với `fixture-vN`).

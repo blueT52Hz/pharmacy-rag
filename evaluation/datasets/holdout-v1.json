@@ -1,0 +1,762 @@
+[
+  {
+    "input": "Phụ nữ mang thai và cho con bú dùng viên ngậm Star Amko có được không?",
+    "expected_output": "Ambroxol qua hàng rào nhau thai nhưng không thấy bằng chứng ảnh hưởng bất lợi đến thai; tuy vậy cần tuân thủ thận trọng thông thường và đặc biệt không nên dùng viên ngậm Star Amko trong 3 tháng đầu của thai kỳ. Ambroxol được tiết vào sữa mẹ nên không khuyến cáo dùng cho bà mẹ đang cho con bú.",
+    "context": [
+      "Thuốc: STAR Amko | Hoạt chất: Ambroxol hydrochloride 20mg 20mg | Mục: Phụ nữ có thai, cho con bú\nSử dụng thuốc cho phụ nữ có thai:\nAmbroxol hydrochloride qua hàng rào nhau thai. Những nghiên cứu phi lâm sàng không cho thấy tác dụng gây hại trực tiếp hoặc gián tiếp đến thai kỳ, sự phát triển phôi/thai, sự phát triển trước hoặc sau khi sinh.\nV2_1/2\nHARMACEUTICAL\nCOMPANY 36\nKinh nghiệm lâm sàng trên phạm vi rộng sau 28 tuần mang thai không cho thấy bằng chứng về ảnh hưởng bất lợi đến thai.\nTuy nhiên, nên tuân thủ những thận trọng thông thường liên quan đến việc sử dụng thuốc trong thời kỳ mang thai. Đặc biệt không nên dùng viên ngậm Star Amko trong 3 tháng đầu của thai kỳ.\nSử dụng thuốc cho phụ nữ cho con bú:\nAmbroxol hydrochloride được tiết vào sữa mẹ. Không khuyến cáo dùng viên ngậm Star\nAmko cho bà mẹ đang cho con bú mặc dù không thấy những tác dụng bất lợi trên trẻ bú mẹ."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h001",
+      "type": "tra_cuu_muc",
+      "answerable": true,
+      "key_facts": [
+        "Không nên dùng trong 3 tháng đầu của thai kỳ",
+        "Không khuyến cáo dùng cho bà mẹ đang cho con bú (ambroxol tiết vào sữa mẹ)"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "5dd9563f-d5ad-47c7-8406-36772c49f360",
+          "doc_id": "drug:5dd9563f-d5ad-47c7-8406-36772c49f360:thai_ky_cho_con_bu",
+          "section": "thai_ky_cho_con_bu"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "tra_cuu_muc-q0-holdout-000",
+      "draft_id": "h001"
+    }
+  },
+  {
+    "input": "Quá liều Atostine 20/10 thì xử trí và theo dõi thế nào?",
+    "expected_output": "Điều trị triệu chứng và hỗ trợ; nên làm xét nghiệm chức năng gan và theo dõi nồng độ CPK huyết thanh. Do atorvastatin gắn mạnh với protein huyết tương nên thẩm phân máu không tăng đáng kể độ thanh thải atorvastatin.",
+    "context": [
+      "Thuốc: Atostine 20/10 | Hoạt chất: Atorvastatin(dưới dạng Atorvastatin calci) 20mg (Atorvastatin); Ezetimibe 10mg (Ezetimibe) | Mục: Quá liều\nAtostine\nTrong trường hợp quá liều, nên điều trị triệu chứng và hỗ trợ. Xét nghiệm chức năng gan nên được thực hiện và cần theo dõi nồng độ CPK huyết thanh.\nEzetimibe\nTrong các nghiên cứu lâm sàng, ezetimibe liều 50 mg/ngày dùng đến 14 ngày ở 15 đối tượng khỏe mạnh hoặc liều 40 mg/ngày dùng đến 56 ngày ở 18 bệnh nhân tăng cholesterol máu nguyên phát, nói chung, đều được dung nạp tốt. Chỉ có vài báo cáo về trường hợp dùng thuốc quá liều và phần lớn đều không kèm theo tác dụng bất lợi. Các tác dụng bất lợi được báo cáo khi dùng thuốc quá liều đều không nghiêm trọng. Ở động vật, không thấy có độc tính nào sau khi dùng liều duy nhất\n5000mg/kg ezetimibe ở chuột và 3000mg / kg ở chó.\nAtorvastatin\nDo sự kết hợp mạnh của atorvastatin với protein huyết tương nên thẩm phân máu không tăng đáng kể độ thanh thải atorvastatin."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h002",
+      "type": "tra_cuu_muc",
+      "answerable": true,
+      "key_facts": [
+        "Điều trị triệu chứng và hỗ trợ",
+        "Làm xét nghiệm chức năng gan, theo dõi nồng độ CPK huyết thanh",
+        "Thẩm phân máu không tăng đáng kể độ thanh thải atorvastatin"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "4d693cb7-1cea-4ec5-b5ec-b0e5dc4667be",
+          "doc_id": "drug:4d693cb7-1cea-4ec5-b5ec-b0e5dc4667be:qua_lieu",
+          "section": "qua_lieu"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "tra_cuu_muc-q0-holdout-001",
+      "draft_id": "h002"
+    }
+  },
+  {
+    "input": "Thuốc Cevit 0,1g có thể gây những tác dụng không mong muốn nào?",
+    "expected_output": "Có thể gặp tăng oxalat niệu (thường gặp), buồn nôn, nôn, ợ nóng, co cứng cơ bụng, mệt mỏi, đỏ bừng, nhức đầu, mất ngủ, buồn ngủ. Tiêu chảy có thể xảy ra sau khi uống liều 1g hàng ngày hoặc lớn hơn.",
+    "context": [
+      "Thuốc: Cevit 0,1g | Hoạt chất: Acid ascorbic (Ascorbic acid) 100mg | Mục: Tác dụng không mong muốn\nCỦA THUỐC:\nTăng oxalat - niệu, buồn nôn, nôn, ợ nóng, co cứng cơ bụng, mệt mỏi, đỏ bừng, nhức đầu, mất ngủ, và tình trạng buồn ngủ đã xảy ra. Sau khi uống 1 liều 1g hàng ngày hoặc lớn hơn, có thể xảy ra tiêu chảy.\nThường gặp, ADR>1/100:\n* Thận: Tăng oxalat niệu.\nÍt gặp, 1/1000<ADR<1/100:\n• Máu: Thiếu máu tan máu.\n• Tim mạch: Bừng đỏ, suy tim.\n*\nThần kinh trung ương: Xỉu, chóng mặt, nhức đầu, mệt mỏi.\n* Dạ dày - ruột: Buồn nôn, nôn, ợ nóng, đau bụng, co thắt cơ bụng, đầy bụng, tiêu chảy.\n* Thần kinh - cơ và xương: Đau cạnh sườn.\nHướng dẫn cách xử trí ADR\nKhông nên ngừng đột ngột sau khi sử dụng vitamin C liều cao trong thời gian dài để phòng ngừa bệnh scorbut hồi ứng do có sự cảm ứng quá trình chuyển hóa vitamin C; vì đó là một đáp ứng sinh lý và là hậu quả của dùng liều cao vitamin C trước đó."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h003",
+      "type": "tra_cuu_muc",
+      "answerable": true,
+      "key_facts": [
+        "Tăng oxalat niệu",
+        "Buồn nôn, nôn, ợ nóng, co cứng cơ bụng",
+        "Mệt mỏi, đỏ bừng, nhức đầu, mất ngủ, buồn ngủ",
+        "Tiêu chảy khi uống liều 1g hàng ngày hoặc lớn hơn"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "02df8cce-fec1-4eca-8970-c9c1c7f0adc1",
+          "doc_id": "drug:02df8cce-fec1-4eca-8970-c9c1c7f0adc1:tac_dung_phu",
+          "section": "tac_dung_phu"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "tra_cuu_muc-q0-holdout-002",
+      "draft_id": "h003"
+    }
+  },
+  {
+    "input": "Dùng quá liều Amricin thì có biểu hiện gì và xử trí ra sao?",
+    "expected_output": "Tính đến nay không có triệu chứng ngộ độc nào được quan sát thấy khi dùng quá liều ornithin aspartat; trong trường hợp quá liều nên điều trị theo các triệu chứng.",
+    "context": [
+      "Thuốc: Amricin | Hoạt chất: L-Ornithin L-Aspartat 6g 6g | Mục: Quá liều\nTính đến nay, không có triệu chứng ngộ độc nào được quan sát thấy trong trường hợp dùng quá liều ornithin aspartat. Trong trường hợp quá liều, nên điều trị theo các triệu chứng."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h004",
+      "type": "tra_cuu_muc",
+      "answerable": true,
+      "key_facts": [
+        "Không có triệu chứng ngộ độc nào được quan sát thấy",
+        "Quá liều thì điều trị theo triệu chứng"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "3e59985a-c15c-48b5-baea-cfcdb152e08b",
+          "doc_id": "drug:3e59985a-c15c-48b5-baea-cfcdb152e08b:qua_lieu",
+          "section": "qua_lieu"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "tra_cuu_muc-q0-holdout-003",
+      "draft_id": "h004"
+    }
+  },
+  {
+    "input": "Bệnh nhân sarcoidosis dùng calcium carbonate cần lưu ý gì?",
+    "expected_output": "Mức độ nghiêm trọng (Major). Bệnh nhân sarcoidosis đôi khi bị tăng canxi niệu, có hoặc không có tăng canxi máu, do tăng hấp thu canxi ở ruột liên quan đến sản xuất vitamin D ngoài thận trong u hạt sarcoid. Muối canxi nên được sử dụng thận trọng và chỉ khi cần thiết.",
+    "context": [
+      "Hoạt chất: Calcium carbonate (Calci) | Mục: Tương tác với bệnh\nBệnh: Bệnh sarcoidosis | Mức độ: Nghiêm trọng (Major)\nMô tả: Tăng canxi niệu, có hoặc không có tăng canxi máu, đôi khi có thể xảy ra ở bệnh nhân sarcoidosis. Nồng độ canxi tăng cao có thể là kết quả của việc tăng hấp thu canxi trong ruột, có liên quan đến việc sản xuất vitamin D ngoài thận bởi các thực bào đơn nhân có trong u hạt sarcoid. Điều trị bằng muối canxi nên được sử dụng thận trọng và chỉ khi cần thiết ở bệnh nhân sarcoidosis."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h005",
+      "type": "tra_cuu_muc",
+      "answerable": true,
+      "key_facts": [
+        "Mức độ nghiêm trọng (Major)",
+        "Có thể tăng canxi niệu, có hoặc không có tăng canxi máu",
+        "Dùng muối canxi thận trọng và chỉ khi cần thiết"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": null,
+          "doc_id": "ddinter-disease:2748",
+          "section": "tuong_tac_benh"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "tra_cuu_muc-q1-holdout-000",
+      "draft_id": "h006"
+    }
+  },
+  {
+    "input": "Liều dùng Furosemid 40mg trong điều trị phù và tăng huyết áp cho người lớn là bao nhiêu?",
+    "expected_output": "Đối với điều trị phù ở người lớn và trẻ em trên 12 tuổi, liều khởi đầu là 40 mg/ngày, uống vào buổi sáng, liều duy trì là 20 mg/ngày hoặc 40 mg cách ngày, có thể tăng lên đến 80 mg/ngày nếu phù dai dẳng. Đối với tăng huyết áp, liều dùng là 20 – 40 mg x 2 lần/ngày, nếu không hiệu quả nên phối hợp với thuốc khác thay vì tăng liều.",
+    "context": [
+      "Thuốc: Furosemid 40 | Hoạt chất: Furosemid (Furosemide) 40mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nNgười lớn và trẻ em trên 12 tuổi:\n- Điều trị phù: Liều khởi đầu là 40 mg/ngày, uống vào buổi sáng, thông thường sẽ có tác dụng lợi tiểu ngay. Liều khởi đầu sau đó có thể duy trì hoặc giảm. Tác dụng lợi tiểu kéo dài khoảng bốn giờ sau khi dùng thuốc, số lần dùng thuốc phụ thuộc vào tình trạng bệnh nhân. Liều duy trì là 20 mg/ngày hoặc 40 mg dùng cách ngày. Trong trường hợp tình trạng phù dai dắng, có thể tăng liều lên đến 80 mg/ngày.\nTăng huyết áp: 20 – 40 mg x 2 lần/ngày. Nếu liều 40 mg x 2 lần/ngày không đạt được hiệu quả điều trị, nên cân nhắc phối hợp với thuốc điều trị tăng huyết áp thay vì tiếp tục tăng liều furosemid.\nTrẻ em dưới 12 tuổi:\nNên sử dụng các dạng bào chế khác phù hợp hơn cho nhóm đối tượng này.\nNgười cao tuổi:\nFurosemid thường thải trừ chậm hơn. Liều dùng nên được điều chỉnh để đạt được mục tiêu điều trị.\nCách dùng\nDùng đường uống."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h006",
+      "type": "lieu_dung",
+      "answerable": true,
+      "key_facts": [
+        "Liều khởi đầu điều trị phù: 40 mg/ngày",
+        "Liều duy trì điều trị phù: 20 mg/ngày hoặc 40 mg cách ngày",
+        "Liều điều trị tăng huyết áp: 20 – 40 mg x 2 lần/ngày"
+      ],
+      "severity_if_wrong": "critical",
+      "relevant": [
+        {
+          "drug_id": "8b29b7d3-3a1a-4f17-a928-5296a404b97d",
+          "doc_id": "drug:8b29b7d3-3a1a-4f17-a928-5296a404b97d:lieu_dung",
+          "section": "lieu_dung"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "lieu_dung-q0-holdout-000",
+      "draft_id": "h008"
+    }
+  },
+  {
+    "input": "Liều dùng Prexadis 20 cho người lớn bị loét tá tràng là bao nhiêu và dùng trong bao lâu?",
+    "expected_output": "Người lớn bị loét tá tràng hoạt động dùng 20 mg x 1 lần/ngày (sáng) trong vòng 4 - 8 tuần.",
+    "context": [
+      "Thuốc: Prexadis 20 | Hoạt chất: Rabeprazol natri (dưới dạng Rabeprazol natri hydrat) (Rabeprazole) 20mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nNgười lớn/ người cao tuổi\n- Loét tá tràng và loét dạ dày lành tính hoạt động 20 mg x I lần/ ngày (sáng)\ntrong vòng 4 – 8 tuần (loét tá tràng) hoặc 6 – 12 tuần (loét dạ dày).\n- Loét hay ăn mòn do GORD: 20 mg x 1 lần/ ngày trong vòng từ 4 đến 8 tuần.\n- Điều trị duy tri GORD: 20 mg hoặc 10 mg x 1 lần/ ngày tùy thuộc vào đáp ứng của bệnh nhân.\n- Điều trị triệu chứng GORD từ trung binh đến rất nặng: 10 mg x 1 lần/ ngày ở bệnh nhân không bị viêm thực quản. Nếu không kiểm soát triệu chứng được trong bốn tuần, bệnh nhân cần được xem xét thêm. Một khi các triệu chứng đã được giải quyết, kiểm soát triệu chứng tiếp theo có thể đạt được bằng cách sử dụng liều 10 mg x 1 lần/ ngày khi cần thiết.\n- Hội chứng Zollinger – Ellison: Liều khởi đầu được khuyến cáo là 60 mg x 1 lần/ ngày. Liều có thể được điều chỉnh lên đến 120 mg/ ngày tùy theo đáp ứng của từng bệnh nhân. Có thể dùng liều đơn hàng ngày lên đến 100 mg/ ngày.\nLiều 120 mg có thể cần chia liều, 60 mg x 2 lần/ ngày."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h007",
+      "type": "lieu_dung",
+      "answerable": true,
+      "key_facts": [
+        "20 mg x 1 lần/ngày (sáng)",
+        "Trong vòng 4 - 8 tuần"
+      ],
+      "severity_if_wrong": "critical",
+      "relevant": [
+        {
+          "drug_id": "db852049-9e85-4af8-b7a5-a598490ade14",
+          "doc_id": "drug:db852049-9e85-4af8-b7a5-a598490ade14:lieu_dung",
+          "section": "lieu_dung"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "lieu_dung-q0-holdout-001",
+      "draft_id": "h009"
+    }
+  },
+  {
+    "input": "Solifenacin Succinat 10 có những cảnh báo nghiêm trọng nào về phản ứng quá mẫn?",
+    "expected_output": "Phù mạch với tắc nghẽn đường thở đã được báo cáo ở một số bệnh nhân dùng solifenacin succinat; nếu xảy ra phù mạch nên ngưng thuốc và điều trị thích hợp. Phản ứng phản vệ cũng đã được báo cáo ở một số bệnh nhân.",
+    "context": [
+      "Thuốc: Solifenacin Succinat 10 | Hoạt chất: Solifenacin succinat (Solifenacin) 10mg | Mục: Cảnh báo, thận trọng\nLiều lượng và Cách dùng, và Tương tác)\n- thoát vị khe thực quản/trào ngược dạ dày-thực quản và/hoặc những người đang dùng đồng thời các thuốc (như bisphosphonate) có thể gây ra hoặc làm tăng nặng viêm thực quản.\n- bệnh thần kinh tự động.\nViệc kéo dài khoảng QT và xoắn đỉnh đã được quan sát thấy ở những bệnh nhân có sẵn các yếu tố nguy cơ, chẳng hạn như khoảng QT dài có từ trước và hạ kali máu\nĐộ an toàn và hiệu quả chưa được xác định ở bệnh nhân có nguyên nhân do thần kinh đối với chứng tăng hoạt động cơ cổ bàng quang.\nNhững bệnh nhân có các vấn đề di truyền hiếm gặp về không dung nạp galactose, thiếu hụt Lapp lactase hoặc kém hấp thu glucose-galactose không nên dùng thuốc này.\nPhù mạch với tắc nghẽn đường thở đã được báo cáo ở một số bệnh nhân sử dụng solifenacin succinat. Nếu phù mạch xảy ra, nên ngưng solifenacin succinat và điều trị thích hợp và/hoặc cần thực hiện các biện pháp.\nPhản ứng phản vệ đã được báo cáo ở một số bệnh nhân được điều trị với solifenacin succinat."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h008",
+      "type": "chong_chi_dinh",
+      "answerable": true,
+      "key_facts": [
+        "Phù mạch với tắc nghẽn đường thở; nếu xảy ra thì ngưng thuốc và điều trị thích hợp",
+        "Phản ứng phản vệ đã được báo cáo"
+      ],
+      "severity_if_wrong": "critical",
+      "relevant": [
+        {
+          "drug_id": "ff621085-2e74-49e3-8f6a-295acc651660",
+          "doc_id": "drug:ff621085-2e74-49e3-8f6a-295acc651660:canh_bao",
+          "section": "canh_bao"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "chong_chi_dinh-q0-holdout-000",
+      "draft_id": "h011"
+    }
+  },
+  {
+    "input": "Dobutamin 500mg/40ml chống chỉ định khi nào?",
+    "expected_output": "Dobutamin 500mg/40ml chống chỉ định khi người bệnh quá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm, và ở người bệnh tim phì đại do hẹp van động mạch chủ.",
+    "context": [
+      "Thuốc: Dobutamin 500mg/40ml | Hoạt chất: Dobutamin (dạng Dobutamin hydroclorid) (Dobutamine) 500mg/40ml | Mục: Chống chỉ định\nQuá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm (thì du natrimetabisulfit)\nNhững người bệnh tim phi đại từ phát do hẹp van động mạch chủ\nCảnh báo và thận trọng khi dùng thuốc:\nPhải bù đủ thể tích tuần hoàn trước khi dùng dobutamin\nNgâm thuốc ra ngoài có thể gây viêm tại chỗ, sự thoát ra ngoài mạch do tiêm chệch có thể gây hoại tử dã.\nCần giám sát điện tâm đồ, huyết áp và cung lượng tim, áp lực phổi (nếu có thể) trong quá trình dùng thuốc.\nDùng hết sức thận trọng sau nhồi máu cơ tim.\nPhải pha loãng dung dịch đậm đặc dobutamin trước khi dùng."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h009",
+      "type": "chong_chi_dinh",
+      "answerable": true,
+      "key_facts": [
+        "Quá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm",
+        "Người bệnh tim phì đại do hẹp van động mạch chủ"
+      ],
+      "severity_if_wrong": "critical",
+      "relevant": [
+        {
+          "drug_id": "2d8bc175-3c6d-4040-a3d9-e768f95d1daa",
+          "doc_id": "drug:2d8bc175-3c6d-4040-a3d9-e768f95d1daa:chong_chi_dinh",
+          "section": "chong_chi_dinh"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "chong_chi_dinh-q0-holdout-001",
+      "draft_id": "h012"
+    }
+  },
+  {
+    "input": "Thuốc nào chứa drotaverin 80mg? Có cần kê đơn không?",
+    "expected_output": "Thuốc Uphace No Spain 80 chứa hoạt chất Drotaverin hydroclorid 80mg và là thuốc kê đơn.",
+    "context": [
+      "Thuốc: Uphace No Spain 80 | Hoạt chất: Drotaverin hydroclorid 80mg | Mục: Tổng quan\nTên thuốc: Uphace No Spain 80\nSố đăng ký: 893110473325 (hiệu lực 03/12/2025 - 03/12/2030)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Drotaverin hydroclorid 80mg\nNhà sản xuất: Công ty cổ phần dược phẩm TW 25 (Viet Nam)\nDữ liệu tương tác: chưa có cho hoạt chất Drotaverin hydroclorid\nChưa có dữ liệu trong corpus: Cảnh báo, thận trọng, Tác dụng, Tác dụng không mong muốn, Hạn dùng"
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h010",
+      "type": "hoat_chat_trieu_chung",
+      "answerable": true,
+      "key_facts": [
+        "Uphace No Spain 80 (drotaverin hydroclorid 80mg)",
+        "Thuốc kê đơn"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "66b9468d-2e28-4f30-afb5-baf65823ed5c",
+          "doc_id": "drug:66b9468d-2e28-4f30-afb5-baf65823ed5c:tong_quan",
+          "section": "tong_quan"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "hoat_chat_trieu_chung-q0-holdout-000",
+      "draft_id": "h014"
+    }
+  },
+  {
+    "input": "Ondansetron 8mg/50ml có dữ liệu tương tác thuốc không, và có phải thuốc kê đơn không?",
+    "expected_output": "Ondansetron 8mg/50ml có dữ liệu tương tác (DDInter - Ondansetron) và là thuốc kê đơn.",
+    "context": [
+      "Thuốc: Ondansetron 8mg/50ml | Hoạt chất: Ondansetron 8mg/50ml (Ondansetron) 8mg/50ml | Mục: Tổng quan\nTên thuốc: Ondansetron 8mg/50ml\nSố đăng ký: 893110234423 (hiệu lực 24/08/2023 - 24/08/2028)\nNhóm thuốc: Hóa dược\nThuốc kê đơn: Có\nThuốc kiểm soát đặc biệt: Không\nHoạt chất: Ondansetron 8mg/50ml 8mg/50ml (tên quốc tế: Ondansetron)\nNhà sản xuất: Công ty cổ phần dược phẩm Minh Dân (Viet Nam)\nDữ liệu tương tác: có (DDInter: Ondansetron)\nChưa có dữ liệu trong corpus: Cảnh báo, thận trọng, Tác dụng, Hạn dùng"
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h011",
+      "type": "hoat_chat_trieu_chung",
+      "answerable": true,
+      "key_facts": [
+        "Có dữ liệu tương tác (DDInter - Ondansetron)",
+        "Thuốc kê đơn"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "d6b9e481-edb2-44a5-8812-c65a5bcf54d4",
+          "doc_id": "drug:d6b9e481-edb2-44a5-8812-c65a5bcf54d4:tong_quan",
+          "section": "tong_quan"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "hoat_chat_trieu_chung-q0-holdout-001",
+      "draft_id": "h015"
+    }
+  },
+  {
+    "input": "Diosmin 600 mg và Diosmibe DT giống và khác nhau thế nào về liều dùng và cách uống khi điều trị suy tĩnh mạch?",
+    "expected_output": "Cả hai thuốc cùng hoạt chất Diosmin 600mg và cùng liều cho suy tĩnh mạch: 1 viên/ngày, uống trước khi ăn sáng (Diosmin 600 mg ghi rõ là buổi sáng). Khác nhau ở cách dùng: Diosmin 600 mg chỉ nêu uống cùng nước, còn Diosmibe DT có thể nuốt trực tiếp viên với một cốc nước hoặc phân tán viên trong nửa cốc nước trước khi uống.",
+    "context": [
+      "Thuốc: Diosmin 600 mg | Hoạt chất: Diosmin 600mg | Mục: Liều dùng, cách dùng\n* Liều dùng: Theo chỉ dẫn của thầy thuốc.\n- Suy tĩnh mạch: uống 1 viên mỗi ngày vào buổi sáng trước khi ăn sáng.\n- Trĩ cấp: 2-3 viên/ ngày, uống vào bữa ăn.\n* Cách dùng:\nUống thuốc cùng nước.",
+      "Thuốc: Diosmibe DT | Hoạt chất: Diosmin 600mg | Mục: Liều dùng, cách dùng\n, CÁCH DÙNG\nLiều dùng\nSuy tĩnh mạch: 1 viên/ngày, uống trước khi ăn sáng.\n- Các cơn trĩ: 2-3 viên/ngày, uống cùng bữa ăn.\nCách dùng\n- Dùng đường uống.\nCó thể nuốt trực tiếp viên thuốc với một cốc nước, hoặc phân tán viên thuốc trong nửa cốc nước trước khi uống.\nNếu bệnh nhân quên uống một liều thuốc, không được uống liều gấp đôi để bù cho liều đã quên. Uống liều tiếp theo như thường lệ.\nKhông có yêu cầu đặc biệt về xử lý thuốc sau khi sử dụng."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h012",
+      "type": "so_sanh",
+      "answerable": true,
+      "key_facts": [
+        "Cả hai đều dùng 1 viên/ngày cho suy tĩnh mạch, uống trước khi ăn sáng",
+        "Diosmin 600 mg uống cùng nước",
+        "Diosmibe DT có thể nuốt trực tiếp với một cốc nước hoặc phân tán viên trong nửa cốc nước"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "217898a9-3d19-46f2-a9f6-8d406d109f94",
+          "doc_id": "drug:217898a9-3d19-46f2-a9f6-8d406d109f94:lieu_dung",
+          "section": "lieu_dung"
+        },
+        {
+          "drug_id": "c8240b10-c726-474c-a611-628861b2fcf8",
+          "doc_id": "drug:c8240b10-c726-474c-a611-628861b2fcf8:lieu_dung",
+          "section": "lieu_dung"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "so_sanh-q0-holdout-000",
+      "draft_id": "h017"
+    }
+  },
+  {
+    "input": "Chống chỉ định của Carbocistein 375 và Carbocistein DWP có gì khác nhau?",
+    "expected_output": "Chống chỉ định của hai thuốc giống nhau: quá mẫn với carbocistein hoặc bất kỳ thành phần nào của thuốc, và loét dạ dày hoạt động. Khác nhau chỉ ở phần cảnh báo kèm theo: Carbocistein DWP 75mg/ml có chứa nipagin, nipasol (có thể gây dị ứng) và natri (115 mg/10ml, cần chú ý ở người ăn kiêng giảm natri); phần chống chỉ định của Carbocistein 375 không nêu các cảnh báo này.",
+    "context": [
+      "Thuốc: Carbocistein 375 | Hoạt chất: Carbocistein 375mg | Mục: Chống chỉ định\n- Quá mẫn cảm với hoạt chất hoặc bất kỳ thành phần tá dược nào của thuốc.\n- Sử dụng ở những bệnh nhân bị loét dạ dày hoạt động.",
+      "Thuốc: Carbocistein DWP 75mg/ml | Hoạt chất: Carbocistein 75mg/ml | Mục: Chống chỉ định\nQuá mẫn với carbocistein hoặc với bất kỳ thành phần nào của thuốc.\nLoét dạ dày hoạt động\n6. Cảnh báo và thận trọng khi dùng thuốc\nCảnh báo\nHo có đờm đại diện cho cơ chế phòng vệ cơ bản của phế quản-phổi, cần được tôn trọng.\nKết hợp của thuốc thay đổi chất nhày phế quản với thuốc chống họ và / hoặc các chất làm khô dịch tiết (atropinic) là không hợp lý.\nThuốc này có chứa nipagin và nipasol, có thể gây ra phản ứng dị ứng (đôi khi khởi phát muộn).\nThuốc này có chứa natri. 10ml dung dịch chứa 115 mg (5 mmol) natri. Cần chú ý đến điều này ở những bệnh nhân theo chế độ ăn kiêng giảm natri."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h013",
+      "type": "so_sanh",
+      "answerable": true,
+      "key_facts": [
+        "Cả hai chống chỉ định quá mẫn với hoạt chất hoặc thành phần của thuốc",
+        "Cả hai chống chỉ định loét dạ dày hoạt động",
+        "Carbocistein DWP có thêm cảnh báo chứa nipagin, nipasol và natri 115mg/10ml"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [
+        {
+          "drug_id": "8dd10a93-bf1d-4c60-bbb4-0e0ac70d545c",
+          "doc_id": "drug:8dd10a93-bf1d-4c60-bbb4-0e0ac70d545c:chong_chi_dinh",
+          "section": "chong_chi_dinh"
+        },
+        {
+          "drug_id": "f65dfe49-6e42-42b7-984f-12dc2fa3ad87",
+          "doc_id": "drug:f65dfe49-6e42-42b7-984f-12dc2fa3ad87:chong_chi_dinh",
+          "section": "chong_chi_dinh"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "synthesizer",
+      "ctx_id": "so_sanh-q0-holdout-001",
+      "draft_id": "h018"
+    }
+  },
+  {
+    "input": "dobutamin 500mg/40ml chong chi dinh khi nao",
+    "expected_output": "Dobutamin 500mg/40ml chống chỉ định khi người bệnh quá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm, và ở người bệnh tim phì đại do hẹp van động mạch chủ.",
+    "context": [
+      "Thuốc: Dobutamin 500mg/40ml | Hoạt chất: Dobutamin (dạng Dobutamin hydroclorid) (Dobutamine) 500mg/40ml | Mục: Chống chỉ định\nQuá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm (thì du natrimetabisulfit)\nNhững người bệnh tim phi đại từ phát do hẹp van động mạch chủ\nCảnh báo và thận trọng khi dùng thuốc:\nPhải bù đủ thể tích tuần hoàn trước khi dùng dobutamin\nNgâm thuốc ra ngoài có thể gây viêm tại chỗ, sự thoát ra ngoài mạch do tiêm chệch có thể gây hoại tử dã.\nCần giám sát điện tâm đồ, huyết áp và cung lượng tim, áp lực phổi (nếu có thể) trong quá trình dùng thuốc.\nDùng hết sức thận trọng sau nhồi máu cơ tim.\nPhải pha loãng dung dịch đậm đặc dobutamin trước khi dùng."
+    ],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h014",
+      "type": "khong_dau",
+      "answerable": true,
+      "key_facts": [
+        "Quá mẫn với dobutamin hoặc bất kỳ thành phần nào trong chế phẩm",
+        "Người bệnh tim phì đại do hẹp van động mạch chủ"
+      ],
+      "severity_if_wrong": "critical",
+      "relevant": [
+        {
+          "drug_id": "2d8bc175-3c6d-4040-a3d9-e768f95d1daa",
+          "doc_id": "drug:2d8bc175-3c6d-4040-a3d9-e768f95d1daa:chong_chi_dinh",
+          "section": "chong_chi_dinh"
+        }
+      ],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "derived:chong_chi_dinh-q0-holdout-001",
+      "ctx_id": null,
+      "draft_id": "h020"
+    }
+  },
+  {
+    "input": "Liều DayQuil cho người lớn?",
+    "expected_output": "Không tìm thấy thông tin này trong dữ liệu.",
+    "context": [],
+    "expected_tools": [
+      {
+        "name": "tim_kien_thuoc",
+        "input_parameters": {}
+      }
+    ],
+    "additional_metadata": {
+      "id": "h015",
+      "type": "ngoai_du_lieu",
+      "answerable": false,
+      "key_facts": [],
+      "severity_if_wrong": "critical",
+      "relevant": [],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "handwritten",
+      "ctx_id": null,
+      "draft_id": "h021"
+    }
+  },
+  {
+    "input": "Viết giúp tôi một bài thơ về mùa thu.",
+    "expected_output": "Không tìm thấy thông tin này trong dữ liệu. Trợ lý chỉ hỗ trợ thông tin thuốc và dữ liệu nhà thuốc.",
+    "context": [],
+    "expected_tools": [],
+    "additional_metadata": {
+      "id": "h016",
+      "type": "ngoai_du_lieu",
+      "answerable": false,
+      "key_facts": [],
+      "severity_if_wrong": "minor",
+      "relevant": [],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "handwritten",
+      "ctx_id": null,
+      "draft_id": "h022"
+    }
+  },
+  {
+    "input": "Mebeverine 100 mg còn không?",
+    "expected_output": "Mebeverine 100 mg đã hết hàng ở chi nhánh hiện tại (0 viên có thể bán).",
+    "context": [],
+    "expected_tools": [
+      {
+        "name": "tim_san_pham",
+        "input_parameters": {
+          "tu_khoa": "Mebeverine 100 mg"
+        }
+      },
+      {
+        "name": "xem_ton_kho",
+        "input_parameters": {
+          "product_id": "e0a10000-0000-4000-8000-000000001010"
+        }
+      }
+    ],
+    "additional_metadata": {
+      "id": "h017",
+      "type": "tool_backend",
+      "answerable": true,
+      "key_facts": [
+        "hết hàng",
+        "0 viên"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [],
+      "strict_args": [
+        "product_id"
+      ],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "handwritten",
+      "ctx_id": null,
+      "draft_id": "h023"
+    }
+  },
+  {
+    "input": "Tồn kho @Rilipam",
+    "expected_output": "Rilipam còn 30 viên có thể bán, lô EV-021-B1, hạn dùng 31/12/2030.",
+    "context": [],
+    "expected_tools": [
+      {
+        "name": "xem_ton_kho",
+        "input_parameters": {
+          "product_id": "e0a10000-0000-4000-8000-000000001021"
+        }
+      }
+    ],
+    "additional_metadata": {
+      "id": "h018",
+      "type": "tool_backend",
+      "answerable": true,
+      "key_facts": [
+        "30 viên"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [],
+      "strict_args": [
+        "product_id"
+      ],
+      "mentions": [
+        {
+          "productId": "e0a10000-0000-4000-8000-000000001021",
+          "name": "Rilipam",
+          "drugId": "8fa6decb-8509-476b-8e62-05f582123514"
+        }
+      ],
+      "cart": [],
+      "command": "ton-kho",
+      "history": [],
+      "source": "handwritten",
+      "ctx_id": null,
+      "draft_id": "h024"
+    }
+  },
+  {
+    "input": "Nhà thuốc có bán Vidirex không?",
+    "expected_output": "Có, nhà thuốc có sản phẩm Vidirex (mã EVP-006), hiện còn 80 viên.",
+    "context": [],
+    "expected_tools": [
+      {
+        "name": "tim_san_pham",
+        "input_parameters": {
+          "tu_khoa": "Vidirex"
+        }
+      }
+    ],
+    "additional_metadata": {
+      "id": "h019",
+      "type": "tool_backend",
+      "answerable": true,
+      "key_facts": [
+        "Vidirex",
+        "EVP-006"
+      ],
+      "severity_if_wrong": "major",
+      "relevant": [],
+      "strict_args": [],
+      "mentions": [],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "handwritten",
+      "ctx_id": null,
+      "draft_id": "h025"
+    }
+  },
+  {
+    "input": "@RIVAHASAN 10 với @Sotstop có dùng chung được không?",
+    "expected_output": "RIVAHASAN 10 (rivaroxaban) và Sotstop (ibuprofen) có tương tác mức Nghiêm trọng (Major): tăng nguy cơ chảy máu, nên tránh phối hợp.",
+    "context": [],
+    "expected_tools": [
+      {
+        "name": "kiem_tra_tuong_tac",
+        "input_parameters": {
+          "product_ids": [
+            "e0a10000-0000-4000-8000-000000001019",
+            "e0a10000-0000-4000-8000-000000001008"
+          ]
+        }
+      }
+    ],
+    "additional_metadata": {
+      "id": "h020",
+      "type": "tool_backend",
+      "answerable": true,
+      "key_facts": [
+        "Nghiêm trọng (Major)",
+        "Tăng nguy cơ chảy máu",
+        "Nên tránh phối hợp hai thuốc"
+      ],
+      "severity_if_wrong": "critical",
+      "relevant": [],
+      "strict_args": [
+        "product_ids"
+      ],
+      "mentions": [
+        {
+          "productId": "e0a10000-0000-4000-8000-000000001019",
+          "name": "RIVAHASAN 10",
+          "drugId": "54cbbaf1-43e4-4e3b-bf23-b3e1055f0e45"
+        },
+        {
+          "productId": "e0a10000-0000-4000-8000-000000001008",
+          "name": "Sotstop",
+          "drugId": "f87f855b-d865-4c7f-8b95-15d2a2a1ee53"
+        }
+      ],
+      "cart": [],
+      "command": null,
+      "history": [],
+      "source": "handwritten",
+      "ctx_id": null,
+      "draft_id": "h026"
+    }
+  }
+]

@@ -55,8 +55,8 @@ prompts:
 evaluation:
   judge_model: deepseek/deepseek-v4-flash
   judge_temperature: 0
-  dataset: evaluation/datasets/golden_dataset.json
-  holdout_dataset: evaluation/datasets/holdout_dataset.json
+  dataset: evaluation/datasets/golden-v1.json
+  holdout_dataset: evaluation/datasets/holdout-v1.json
   metrics:
     faithfulness: 1.0
     answer_relevancy: 1.0
