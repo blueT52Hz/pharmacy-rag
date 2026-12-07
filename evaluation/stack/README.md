@@ -72,6 +72,16 @@ Bộ `golden-v1` ghim `fixture-v1`, nằm trong `evaluation/datasets/`:
 
 Nạp qua `evaluation.golden_dataset.load_dataset` (kiểm sha256 và fixture). Cách sinh, duyệt, đóng băng: `evaluation/golden/README.md`.
 
+## Runner eval (PHA-82)
+
+Runner (`evaluation/eval_runner.py`) chạy từng golden qua vòng agent đủ 4 tool, in-process, trên backend + Qdrant của stack này. Nó đọc `evaluation/stack/.env`: `EVAL_BACKEND_PORT`, `EVAL_USERNAME`, `EVAL_PASSWORD`, `JWT_ACCESS_SECRET`, `RAG_INTERNAL_KEY`. Đăng nhập một lần, rồi tự ký vé tool cho từng câu (`evaluation/tool_ticket.py`). Mỗi câu thu: `actual_output`, `retrieval_context`, `tools_called` (tên + tham số + ok/lỗi), `usage`, latency, `error`.
+
+Chạy thử vài câu (cần stack đã `reset`; tốn một ít tiền LLM; dùng Python của `.venv`; không chấm judge):
+
+`.venv\Scripts\python.exe -m evaluation.smoke_run --ids g083,g084,g096,g097,g001`
+
+Kết quả ghi ở `evaluation/.cache/smoke-run.json` (gitignore). Id là id trong `golden-v1.json` (g083 = tồn kho qua `tim_san_pham`, g084 = `/ton-kho` có mention, g096 = tương tác qua tên thuốc, g097 = `/tuong-tac` có giỏ hàng, g001 = tra cứu kiến thức).
+
 ## Quy tắc phiên bản
 
 Đổi bất kỳ phần nào (dữ liệu, lớp viết tay, corpus) thì tạo `fixture-v2/` và nâng golden theo (cặp `golden-vN` với `fixture-vN`).
