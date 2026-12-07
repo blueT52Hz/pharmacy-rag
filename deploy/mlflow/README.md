@@ -1,0 +1,92 @@
+# MLflow server trên VPS (PHA-85)
+
+Chỗ lưu và xem kết quả eval chung của `pharmacy-rag`, truy cập từ bất kỳ đâu qua `https://mlflow.nhathuocso.site` (HTTPS + xác thực). Chỉ nhận eval offline.
+
+| Thành phần | Chỗ nằm |
+|---|---|
+| MLflow server | compose project riêng `pharmacy-mlflow` (file `docker-compose.yml` ở thư mục này), nghe `127.0.0.1:5000` |
+| Backend store | database `mlflow` (role `mlflow`) trong Postgres có sẵn của stack `pharmacy` |
+| Artifact | bucket `mlflow-artifacts` trong MinIO có sẵn, server làm proxy (`--serve-artifacts`) |
+| Cổng vào | nginx trên host, `auth_basic` + cert certbot |
+
+Không đụng database `pharmacy`, các bucket hiện có, và compose chính `~/pharmacy/docker`. Mọi file chép từ repo, không sửa tay trên VPS ngoài `.env` và htpasswd.
+
+## Điều kiện trước
+
+- A record `mlflow.nhathuocso.site` -> `34.142.236.85` đã có (certbot cần).
+- Stack `pharmacy` đang chạy (service `postgres`, `minio`, network `pharmacy_default`).
+- Quyền `sudo` cho nginx/certbot (user `team_dev` dùng được `sudo -n`).
+
+## Triển khai
+
+1. Chép thư mục `deploy/mlflow/` lên `~/pharmacy/mlflow/`. Tạo `.env`:
+   ```
+   cd ~/pharmacy/mlflow && cp .env.example .env && chmod 600 .env
+   ```
+   Điền các biến (xem chú thích trong file). `POSTGRES_SUPER_*` lấy từ `.env` của backend, `MINIO_ROOT_*` từ `~/pharmacy/docker/.env`. Mật khẩu DB chỉ chữ và số (>= 16 ký tự). `MLFLOW_S3_ACCESS_KEY` phải khác mọi access key khác của stack.
+2. Init database và bucket (chạy lại nhiều lần được):
+   ```
+   docker compose --profile init run --rm mlflow-db-init
+   docker compose --profile init run --rm mlflow-minio-init
+   ```
+3. Build và chạy server (chỉ service `mlflow`, không `up` cả stack):
+   ```
+   docker compose up -d --build mlflow
+   ```
+4. Tạo tài khoản đăng nhập (htpasswd, không cần cài thêm gói):
+   ```
+   printf '<tên-user>:%s\n' "$(openssl passwd -apr1)" | sudo tee /etc/nginx/mlflow.htpasswd >/dev/null
+   sudo chgrp www-data /etc/nginx/mlflow.htpasswd && sudo chmod 640 /etc/nginx/mlflow.htpasswd
+   ```
+   Thêm user thứ hai: `... | sudo tee -a`.
+5. Nginx, 2 pha (cert phải có trước khi dùng file cấu hình đầy đủ):
+   ```
+   # Pha 1: block 80 tạm để certbot xác thực
+   echo 'server { listen 80; server_name mlflow.nhathuocso.site; return 404; }' | sudo tee /etc/nginx/sites-available/mlflow.nhathuocso.site.conf
+   sudo ln -sf /etc/nginx/sites-available/mlflow.nhathuocso.site.conf /etc/nginx/sites-enabled/
+   sudo nginx -t && sudo systemctl reload nginx
+   sudo certbot certonly --nginx -d mlflow.nhathuocso.site
+   # Pha 2: file cấu hình đầy đủ (có auth_basic)
+   sudo cp nginx-mlflow.nhathuocso.site.conf /etc/nginx/sites-available/mlflow.nhathuocso.site.conf
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+6. Kiểm tra:
+   - `docker compose ps` thấy `mlflow` healthy.
+   - `curl -s -o /dev/null -w '%{http_code}\n' https://mlflow.nhathuocso.site/` trả `401` (chưa đăng nhập).
+   - `curl -u <user> https://mlflow.nhathuocso.site/health` trả `OK`.
+   - Từ máy khác, thử chạy một run nhỏ với `MLFLOW_TRACKING_URI` (xem README gốc) rồi mở UI xem run và artifact.
+   - Database và bucket có thật: `docker exec pharmacy-postgres-1 psql -U <superuser> -c '\l'` thấy `mlflow`; `docker run --rm --network pharmacy_default --entrypoint /bin/sh "$MINIO_IMAGE" -c 'mc alias set l http://minio:9000 <root-user> <root-pass> >/dev/null && mc ls l'` thấy `mlflow-artifacts`.
+   - **Mở UI bằng trình duyệt**, vào một experiment và xem danh sách run hiện ra. Runner Python không gửi header `Origin` nên kiểm tra bằng runner không bắt được lỗi CORS của UI.
+   - Nếu 403 "Invalid Host header": `MLFLOW_DOMAIN` trong `.env` không khớp domain đang truy cập. Nếu 403 "Cross-origin request blocked": kiểm tra `MLFLOW_SERVER_CORS_ALLOWED_ORIGINS` (phải đúng `https://<domain>`, không có `/` cuối).
+   - Đối chiếu một lần lúc deploy: `docker compose run --rm --entrypoint mlflow mlflow server --help` phải có `--serve-artifacts`, `--artifacts-destination`, `--workers`, và `[env var: MLFLOW_BACKEND_STORE_URI]`.
+
+## Backup
+
+Chạy cùng lúc với `pg_dump` trước mỗi release (chưa có cron):
+
+```
+cd ~/pharmacy/mlflow && ./backup-mlflow.sh
+```
+
+Ra `~/pharmacy/backups/mlflow-db-<UTC>.dump` (snapshot, `pg_restore`) và `~/pharmacy/backups/mlflow-artifacts-mirror/` (bản mirror duy nhất, cập nhật tại chỗ).
+
+Khôi phục DB: `docker exec -i pharmacy-postgres-1 pg_restore -U <superuser> -d mlflow --clean --if-exists < <file>.dump`.
+
+## Rollback
+
+App không bị ảnh hưởng. Gỡ theo thứ tự:
+
+1. `cd ~/pharmacy/mlflow && docker compose down`
+2. Nginx: `sudo rm /etc/nginx/sites-enabled/mlflow.nhathuocso.site.conf && sudo nginx -t && sudo systemctl reload nginx`
+3. (Tùy chọn, mất dữ liệu eval) xóa database và bucket: `DROP DATABASE mlflow; DROP ROLE mlflow;` qua psql bằng superuser; `mc rb --force local/mlflow-artifacts` và gỡ user/policy `mlflow-artifacts-app` trong MinIO.
+
+## Bảo mật
+
+- Không đưa `.env` và htpasswd vào git. `.env` quyền 600.
+- Không mở cổng 5000 ra ngoài: compose chỉ publish `127.0.0.1`.
+- Access key S3 của MLflow phải khác mọi key khác: `mc admin user add` trên tên đã có sẽ đổi mật khẩu user đó.
+- Mất file htpasswd thì nginx trả lỗi 500 (đóng), không cho qua không xác thực.
+
+## Phiên bản
+
+Ghim `mlflow==3.18.0` (Dockerfile). Khi nâng bản, đối chiếu `docker compose run --rm --entrypoint mlflow mlflow server --help` với các cờ đang dùng: `--serve-artifacts`, `--artifacts-destination`, biến `MLFLOW_SERVER_ALLOWED_HOSTS`. Middleware chặn Host cần server FastAPI/uvicorn (mặc định từ MLflow 3.5).
