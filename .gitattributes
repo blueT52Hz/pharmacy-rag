@@ -3,3 +3,6 @@ evaluation/stack/fixture-v1/** -text
 # golden đóng băng cũng được loader kiểm bằng sha256 (golden-vN.manifest.json).
 evaluation/datasets/*.json -text
 *.gz binary
+
+# File triển khai chạy trên Linux (VPS): luôn LF, kể cả khi checkout trên Windows (autocrlf làm hỏng script .sh).
+deploy/** text eol=lf
