@@ -84,6 +84,16 @@ Chạy thử vài câu (cần stack đã `reset`; tốn một ít tiền LLM; d�
 
 Kết quả ghi ở `evaluation/.cache/smoke-run.json` (gitignore). Id là id trong `golden-v1.json` (g083 = tồn kho qua `tim_san_pham`, g084 = `/ton-kho` có mention, g096 = tương tác qua tên thuốc, g097 = `/tuong-tac` có giỏ hàng, g001 = tra cứu kiến thức).
 
+## Chấm điểm bằng bộ metric DeepEval (PHA-83)
+
+Judge khai báo ở `evaluation.judge_model` trong YAML (đang `google/gemini-3.1-flash-lite`); `run_eval`/`smoke_run --score` từ chối chạy nếu trùng `generation.model`. Mỗi câu chỉ chấm bằng metric hợp loại câu: kiến thức (Answer Relevancy, Faithfulness, Contextual Precision/Recall/Relevancy, Hallucination), liều (thêm `dose_unit`), ngoài dữ liệu (`refusal_correct`), tool (Tool/Argument Correctness, Task Completion, `tool_result_handling`) cộng `tool_sequence`, `unnecessary_tool_calls`, `strict_args_match` tính bằng code và `key_facts_coverage`. Lỗi judge được cô lập theo (câu, metric) và đếm ở `judge_errors`; điểm judge lỗi không vào cache.
+
+Kết quả `run_eval` có thêm: `metrics_by_item`, `metrics_summary` (`by_metric`, `by_type`, mỗi ô có `mean`, `n`, `judge_errors`), `nonfunctional` (latency p50/p95, token, cost, error rate) và `consistency` (cấu hình `evaluation.consistency_runs`/`consistency_subset_size`; `consistency_runs: 1` là tắt).
+
+Chấm thử vài câu (cần stack đã `reset`, tốn tiền judge):
+
+`.venv\Scripts\python.exe -m evaluation.smoke_run --ids g083,g084,g096,g097,g001,g025,g071 --score [--consistency-runs 2]`
+
 ## Quy tắc phiên bản
 
 Đổi bất kỳ phần nào (dữ liệu, lớp viết tay, corpus) thì tạo `fixture-v2/` và nâng golden theo (cặp `golden-vN` với `fixture-vN`).

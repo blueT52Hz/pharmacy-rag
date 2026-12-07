@@ -11,7 +11,9 @@ import yaml
 
 from evaluation.golden_dataset import load_dataset
 from evaluation.golden_metrics import compute_golden_metrics
+from evaluation.judge_guard import assert_judge_differs
 from evaluation.key_facts_scorer import score_key_facts
+from evaluation.nonfunctional_metrics import nonfunctional_summary
 from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
 from evaluation.result_cache import cached
 from evaluation.stack.stack_env import apply_rag_env
@@ -48,6 +50,7 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
 
 
 def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas") -> dict:
+    assert_judge_differs(settings)  # chặn judge trùng model sinh trước khi tốn tiền
     # Gọi ở đây (không chỉ ở main) để sweep/run_experiment cũng trỏ RAG vào stack eval; phải chạy trước khi
     # `rag.config` được nạp (load_dataset -> kiểm fixture đã có thể nạp nó).
     apply_rag_env()
@@ -81,16 +84,31 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     # Khóa cache gồm cả đáp án chuẩn, câu trả lời và ngữ cảnh: đổi tham chiếu hoặc corpus thì không dùng điểm cũ.
     questions = hashlib.sha256(json.dumps(samples, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
     scorers = {"ragas": score_ragas, "deepeval": score_deepeval}
-    chosen = list(scorers) if framework == "both" else [framework]
+    chosen = [] if framework == "none" else list(scorers) if framework == "both" else [framework]
     scores: dict[str, dict[str, float]] = {}
-    no_samples = [] if samples else ["không có câu nào để chấm bằng metric RAG (mọi câu lỗi hoặc dataset toàn tool_backend)"]
+    no_samples = ["không có câu nào để chấm bằng metric RAG (mọi câu lỗi hoặc dataset toàn tool_backend)"] \
+        if chosen and not samples else []
     for name in chosen if samples else []:  # scorer ném lỗi khi mẫu rỗng: bỏ qua, không làm mất cả lượt chạy
         scores[name] = cached(settings.evaluation.cache_dir, [questions, effective, name],
                               lambda scorer=scorers[name]: scorer(samples, settings))
-    golden = compute_golden_metrics(answered, refused, _key_facts_scorer(settings, effective))
+    key_facts_fn = _key_facts_scorer(settings, effective)
+    golden = compute_golden_metrics(answered, refused, key_facts_fn)
     golden["counts"].update(total=len(items), errors=len(errors), scored_by_content_metrics=len(samples))
+    # Bộ metric DeepEval theo loại câu (PHA-83); import trễ vì kéo theo `rag.*` (phải sau apply_rag_env).
+    from evaluation.consistency_check import run_consistency
+    from evaluation.deepeval_metric_runner import score_items
+    metrics = score_items(results, settings, key_facts_fn)
+    summary = metrics["metrics_summary"]["by_metric"]
+    judge_errors = sum(cell["judge_errors"] for cell in summary.values())
+    consistency = run_consistency(runner, items, {_meta(i).get("id"): r for i, r in results},
+                                  settings.evaluation.consistency_runs, settings.evaluation.consistency_subset_size,
+                                  key_facts_fn)
     thresholds = yaml.safe_load(THRESHOLDS_PATH.read_text(encoding="utf-8")) or {}
     failures = [*no_samples, *(f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds))]
+    failures += [f"metrics: {f}" for f in
+                 _check({m: c["mean"] for m, c in summary.items() if c["mean"] is not None}, None, thresholds)]
+    if judge_errors:
+        failures.append(f"judge lỗi ở {judge_errors} lượt chấm (xem metrics_summary.judge_errors); điểm chỉ tính trên mẫu chấm được")
     failures += _check({}, refusal, thresholds)
     failures += _check({k: v for k, v in golden.items() if isinstance(v, float)}, None,
                        {"metrics": thresholds.get("golden_metrics")})
@@ -102,6 +120,8 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
                  "error": r.error, "doc_ids": r.doc_ids} for i, r in results]
     result = {"scores": scores, "golden_metrics": golden, "refusal_rate": refusal, "passed": not failures,
               "gating_enabled": gated, "failures": failures, "items": per_item,
+              "metrics_by_item": metrics["metrics_by_item"], "metrics_summary": metrics["metrics_summary"],
+              "nonfunctional": nonfunctional_summary([r for _, r in results]), "consistency": consistency,
               "settings": dataclasses.asdict(settings)}
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -115,13 +135,15 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=None, help="file experiment YAML")
     parser.add_argument("--dataset", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None)
-    parser.add_argument("--framework", choices=["ragas", "deepeval", "both"], default="ragas")
+    parser.add_argument("--framework", choices=["ragas", "deepeval", "both", "none"], default="ragas",
+                        help="đường chấm cũ; `none` bỏ qua (bộ metric DeepEval theo loại câu luôn chạy)")
     args = parser.parse_args()
     settings = load_settings(args.config)
     result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework)
     if result.get("empty"):
         sys.exit(EXIT_NO_DATA)
-    print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "refusal_rate", "passed", "gating_enabled", "failures")},
+    print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "metrics_summary", "nonfunctional", "consistency",
+                                             "refusal_rate", "passed", "gating_enabled", "failures")},
                      ensure_ascii=False, indent=2))
     sys.exit(0 if result["passed"] else 1)
 
