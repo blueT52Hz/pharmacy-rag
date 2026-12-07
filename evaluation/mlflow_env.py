@@ -34,15 +34,22 @@ def load_mlflow_env() -> None:
     """Nạp các khóa MLFLOW_* từ evaluation/stack/.env rồi .env gốc; biến môi trường có sẵn được ưu tiên."""
     for path in ENV_FILES:
         try:
-            lines = path.read_text(encoding="utf-8").splitlines()
+            lines = path.read_text(encoding="utf-8-sig").splitlines()  # utf-8-sig: bỏ BOM nếu có
         except OSError:
             continue
         for line in lines:
             line = line.strip()
+            if line.startswith("export "):
+                line = line[len("export "):].lstrip()
             if not line.startswith("MLFLOW_") or "=" not in line:
                 continue
             key, _, value = line.partition("=")
-            os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+            value = value.strip()
+            if value[:1] in "'\"" and value.count(value[0]) >= 2:  # có ngoặc: lấy phần trong ngoặc, bỏ comment sau đó
+                value = value[1:value.index(value[0], 1)]
+            else:
+                value = value.split(" #", 1)[0].strip()  # không ngoặc: bỏ comment cuối dòng
+            os.environ.setdefault(key.strip(), value)
 
 
 def tracking_uri() -> str | None:

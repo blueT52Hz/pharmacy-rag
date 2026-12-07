@@ -34,12 +34,29 @@ def _save_state(spool_dir: Path, state: dict) -> None:
     tmp.replace(path)
 
 
-def pending_spools() -> list[Path]:
-    """Spool chưa đẩy xong (không có state hoặc status != uploaded), sắp tăng theo tên."""
+def _spools(finished: bool) -> list[Path]:
     root = spool_root()
     if not root.exists():
         return []
-    return sorted(d for d in root.iterdir() if (d / "run.json").exists() and load_state(d).get("status") != "uploaded")
+    found = []
+    for d in sorted(root.iterdir()):
+        try:
+            run = read_run(d)
+        except (OSError, ValueError):
+            continue
+        if bool(run.get("end_time_ms")) == finished and (not finished or load_state(d).get("status") != "uploaded"):
+            found.append(d)
+    return found
+
+
+def pending_spools() -> list[Path]:
+    """Spool đã chốt nhưng chưa đẩy xong, sắp tăng theo tên."""
+    return _spools(finished=True)
+
+
+def unfinished_spools() -> list[Path]:
+    """Spool chưa chốt (tiến trình bị kill giữa chừng): không tự replay để khỏi tạo run RUNNING mãi mãi."""
+    return _spools(finished=False)
 
 
 def _step(state: dict, spool_dir: Path, breaker: CircuitBreaker, name: str, fn) -> bool:
@@ -60,6 +77,12 @@ def _ensure_run(client, spool_dir: Path, state: dict, run: dict, experiment: str
     def create() -> None:
         found = client.get_experiment_by_name(experiment)
         state["experiment_id"] = found.experiment_id if found else client.create_experiment(experiment)
+        # Tiến trình chết giữa create_run và lưu state (hoặc mất phản hồi) thì lần replay sau dùng lại run đã tạo.
+        existing = client.search_runs([state["experiment_id"]], max_results=1,
+                                      filter_string=f"tags.`eval.run_key` = '{spool_dir.name}'")
+        if existing:
+            state["run_id"] = existing[0].info.run_id
+            return
         tags = {**(run.get("tags") or {}), "eval.run_key": spool_dir.name}
         if run.get("parent_run_key"):
             parent_state = load_state(spool_root() / run["parent_run_key"])
@@ -145,8 +168,9 @@ def upload_spool(spool_dir: Path, breaker: CircuitBreaker, experiment: str = DEF
         _step(state, spool_dir, breaker, "artifacts", artifacts)
         traces_done = _upload_traces(client, spool_dir, state, breaker)
         if state.get("params") and state.get("metrics") and state.get("artifacts") and traces_done and run.get("end_time_ms"):
+            status = "KILLED" if (run.get("tags") or {}).get("eval.status") == "aborted" else "FINISHED"
             _step(state, spool_dir, breaker, "terminated", lambda: client.set_terminated(
-                rid, "FINISHED", end_time=run["end_time_ms"]))
+                rid, status, end_time=run["end_time_ms"]))
         done = all(state.get(k) for k in ("params", "metrics", "tags", "artifacts", "terminated")) and traces_done
         if done:
             state["status"] = "uploaded"

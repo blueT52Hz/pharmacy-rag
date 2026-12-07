@@ -79,7 +79,17 @@ def tracing_on() -> None:
 
 
 def tracing_off() -> None:
-    """Tắt tracing để lời gọi judge (giai đoạn chấm) không vào trace."""
+    """Xuất nốt trace của câu rồi tắt tracing, để lời gọi judge (giai đoạn chấm) không vào trace.
+
+    Mỗi lần `enable()` MLflow tạo exporter + hàng đợi async + thread mới; không flush/đóng trước khi `disable()` thì
+    chúng rò cho tới lúc thoát (và flush ở cuối lượt không còn tác dụng vì provider hiện tại đã là NoOp).
+    """
+    try:
+        import mlflow
+
+        mlflow.flush_trace_async_logging(terminate=True)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Không flush được hàng đợi trace: %s", type(exc).__name__)
     try:
         import mlflow
 
@@ -101,13 +111,18 @@ def item_trace(golden_id: str, question: str, kind: str = "item"):
         # start_span (3.18.0) không nhận `inputs`: đặt sau khi mở span.
         span_cm = mlflow.start_span(name="eval_item", attributes={"eval.item_id": golden_id, "eval.kind": kind})
         span = span_cm.__enter__()
-        span.set_inputs({"question": question})
+        try:  # lỗi ở đây không được làm span gốc treo mở (các câu sau sẽ lồng vào nó)
+            span.set_inputs({"question": question})
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Không đặt được inputs cho span gốc: %s", type(exc).__name__)
     except Exception as exc:  # noqa: BLE001
         logger.warning("Không mở được span gốc: %s", type(exc).__name__)
         with nullcontext():
             yield holder
         return
-    holder.trace_id = getattr(span, "trace_id", None)
+    trace_id = getattr(span, "trace_id", None)
+    # Tracing không hoạt động thì MLflow trả NoOpSpan với id giả: không ghi vào bảng kết quả.
+    holder.trace_id = trace_id if isinstance(trace_id, str) and trace_id.startswith("tr-") else None
     try:
         yield holder
     except BaseException as exc:

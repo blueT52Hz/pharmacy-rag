@@ -103,12 +103,7 @@ class MlflowSession:
             rows = items if items is not None else build_items(results, result.get("metrics_by_item") or [], self.trace_ids)
             write_spool(self.run_key, run, rows, build_report(result, self.capture_ok))
             if self.online and not self.breaker.open:
-                try:  # đẩy nốt trace đang chờ trong hàng đợi async để kiểm `get_trace` bên dưới chính xác
-                    import mlflow
-                    mlflow.flush_trace_async_logging()
-                except Exception as exc:  # noqa: BLE001
-                    logger.warning("Không flush được hàng đợi trace: %s", type(exc).__name__)
-                from evaluation.mlflow_uploader import upload_spool
+                from evaluation.mlflow_uploader import upload_spool  # trace đã được xuất nốt ở tracing_off()
 
                 uploaded = upload_spool(self.spool_dir, self.breaker)
                 outcome.update(status="uploaded" if uploaded["status"] == "uploaded" else "partial",

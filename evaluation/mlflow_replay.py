@@ -28,9 +28,13 @@ def main() -> None:
         print("Không tới được MLflow server (sai địa chỉ, sai tài khoản hoặc server đang tắt). Thử lại sau.")
         sys.exit(2)
 
-    from evaluation.mlflow_uploader import pending_spools, upload_spool
+    from evaluation.mlflow_uploader import pending_spools, unfinished_spools, upload_spool
 
     breaker = CircuitBreaker()
+    stale = unfinished_spools()
+    if stale and not args.dir:
+        print(f"Có {len(stale)} spool chưa chốt (tiến trình bị ngắt giữa chừng), không tự đẩy; xem "
+              f"evaluation/.cache/mlflow-spool/. Muốn đẩy thủ công: --dir <spool>.")
     targets = [args.dir] if args.dir else pending_spools()
     if not targets:
         print("Không có spool nào cần đẩy.")

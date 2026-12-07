@@ -70,9 +70,12 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
     return failures
 
 
-def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep: bool, session, holder: dict) -> dict:
+def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep: bool, session, holder: dict,
+                   ids: list[str] | None = None) -> dict:
     """Thân của run_eval. `holder["results"]` được điền dần để khi bị ngắt, phiên MLflow vẫn ghi được phần đã có."""
     items = load_dataset(dataset_path)
+    if ids:  # chạy thử một vài câu theo id (vd g083,g001)
+        items = [i for i in items if _meta(i).get("id") in ids]
     answerable = [i for i in items if _meta(i).get("answerable", True)]
     if not answerable:
         print(EMPTY_MESSAGE)
@@ -162,7 +165,7 @@ def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep:
 
 def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas",
              deep: bool = True, run_name: str | None = None, parent_key: str | None = None,
-             use_mlflow: bool = True) -> dict:
+             use_mlflow: bool = True, ids: list[str] | None = None) -> dict:
     """`deep=False` bỏ bộ metric DeepEval theo loại câu và Consistency (sweep chỉ cần đường chấm cũ để xếp hạng).
 
     Có MLFLOW_TRACKING_URI thì mỗi lượt là một MLflow run (xem mlflow_session); `use_mlflow=False` tắt hẳn.
@@ -177,19 +180,31 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
         session = MlflowSession.open(run_name or "eval", settings, parent_key=parent_key)
     holder: dict = {}
     try:
-        result = _run_eval_core(settings, dataset_path, framework, deep, session, holder)
+        result = _run_eval_core(settings, dataset_path, framework, deep, session, holder, ids)
     except BaseException:  # kể cả Ctrl+C: giữ lại trace và phần kết quả đã có
         if session:
-            session.finish({}, holder.get("results", []), dataset_path, status="aborted")
+            if holder.get("results"):
+                session.finish({"settings": dataclasses.asdict(settings)}, holder["results"], dataset_path, status="aborted")
+            else:
+                session.discard()  # chưa có câu nào chạy: không có gì để ghi
         raise
     if session and result.get("empty"):
         session.discard()  # không có gì để ghi: đừng để lại spool "đang chạy" cho replay
-    result["mlflow"] = (session.finish(result, holder.get("results", []), dataset_path)
-                        if session and not result.get("empty") else {"status": "disabled"})
-    if out_path is not None and not result.get("empty"):
+    if session and not result.get("empty"):
+        result["mlflow"] = {"status": "pending"}
+        _write_out(result, out_path)  # ghi trước: upload lên server có thể lâu hoặc bị Ctrl+C, kết quả đắt tiền không được mất
+        result["mlflow"] = session.finish(result, holder.get("results", []), dataset_path)
+    else:
+        result["mlflow"] = {"status": "disabled"}
+    if not result.get("empty"):
+        _write_out(result, out_path)
+    return result
+
+
+def _write_out(result: dict, out_path: Path | None) -> None:
+    if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    return result
 
 
 def main() -> None:
@@ -205,13 +220,15 @@ def main() -> None:
                         help="ghi đè evaluation.consistency_runs (1 = tắt Consistency)")
     parser.add_argument("--no-mlflow", action="store_true", help="không ghi kết quả vào MLflow")
     parser.add_argument("--run-name", default=None, help="tên MLflow run (mặc định: eval)")
+    parser.add_argument("--ids", default=None, help="chỉ chạy các id golden này, cách nhau bằng dấu phẩy (vd g083,g001)")
     args = parser.parse_args()
     settings = load_settings(args.config)
     if args.consistency_runs is not None:
         settings = dataclasses.replace(settings, evaluation=dataclasses.replace(
             settings.evaluation, consistency_runs=args.consistency_runs))
     result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework,
-                      deep=not args.no_deep, run_name=args.run_name, use_mlflow=not args.no_mlflow)
+                      deep=not args.no_deep, run_name=args.run_name, use_mlflow=not args.no_mlflow,
+                      ids=[i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None)
     if result.get("empty"):
         sys.exit(EXIT_NO_DATA)
     print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "metrics_summary", "nonfunctional", "consistency",

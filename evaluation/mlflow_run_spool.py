@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 import time
+import uuid
 from pathlib import Path
 
 import yaml
@@ -28,7 +29,8 @@ def spool_root() -> Path:
 
 def make_run_key(slug: str, now: float | None = None) -> str:
     stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime(now))
-    return f"{stamp}-{re.sub(r'[^a-z0-9-]+', '-', slug.lower()).strip('-') or 'run'}"
+    # Hậu tố ngẫu nhiên: hai tiến trình cùng tên bắt đầu cùng giây không được dùng chung thư mục spool.
+    return f"{stamp}-{re.sub(r'[^a-z0-9-]+', '-', slug.lower()).strip('-') or 'run'}-{uuid.uuid4().hex[:6]}"
 
 
 def sanitize_key(key: str) -> str:
