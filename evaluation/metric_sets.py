@@ -9,6 +9,7 @@ API đã đối chiếu với deepeval==4.3.7 (venv của repo), tất cả ch�
 """
 from __future__ import annotations
 
+import hashlib
 from typing import Any, Callable
 
 from evaluation.custom_criteria import DOSE_UNIT_CRITERIA, REFUSAL_CRITERIA, TOOL_RESULT_CRITERIA
@@ -16,11 +17,20 @@ from evaluation.custom_criteria import DOSE_UNIT_CRITERIA, REFUSAL_CRITERIA, TOO
 # Tăng số khi đổi cách dựng/tiêu chí của metric: nằm trong khóa cache nên điểm cũ không bị dùng lại.
 METRIC_VERSION = {
     "answer_relevancy": 1, "faithfulness": 1, "context_precision": 1, "context_recall": 1, "context_relevancy": 1,
-    "hallucination": 1, "dose_unit": 1, "refusal_correct": 1, "tool_correctness": 1, "argument_correctness": 1,
+    "hallucination": 1, "dose_unit": 2, "refusal_correct": 1, "tool_correctness": 1, "argument_correctness": 1,
     "task_completion": 1, "tool_result_handling": 1,
 }
 # Metric cần ngữ cảnh truy xuất; câu không truy xuất được thì điều phối chấm 0.0 thay vì để lỗi judge.
 RETRIEVAL_DEPENDENT = ("faithfulness", "context_precision", "context_recall", "context_relevancy")
+
+
+def cache_salt() -> str:
+    """Băm tiêu chí G-Eval + phiên bản deepeval: sửa tiêu chí hay nâng deepeval (đổi prompt nội bộ) thì khóa cache đổi,
+    không cần nhớ tăng METRIC_VERSION cho phần này."""
+    from importlib.metadata import version
+
+    text = "\x1f".join([DOSE_UNIT_CRITERIA, REFUSAL_CRITERIA, TOOL_RESULT_CRITERIA, version("deepeval")])
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 def metric_kind(golden) -> str:
@@ -68,8 +78,9 @@ def metric_makers(kind: str, judge, case) -> dict[str, Callable[[], Any]]:
         if case.context:
             makers["hallucination"] = lambda: HallucinationMetric(**plain)
         if kind == "dose":
-            makers["dose_unit"] = _geval(judge, "Dose and unit", DOSE_UNIT_CRITERIA,
-                                         [P.INPUT, P.ACTUAL_OUTPUT, P.EXPECTED_OUTPUT])
+            # Tiêu chí so với ngữ cảnh truy xuất; câu không truy xuất được thì không có tham số này (GEval sẽ lỗi).
+            params = [P.INPUT, P.ACTUAL_OUTPUT, P.EXPECTED_OUTPUT] + ([P.RETRIEVAL_CONTEXT] if case.retrieval_context else [])
+            makers["dose_unit"] = _geval(judge, "Dose and unit", DOSE_UNIT_CRITERIA, params)
     elif kind == "refusal":
         makers["refusal_correct"] = _geval(judge, "Correct refusal", REFUSAL_CRITERIA,
                                            [P.INPUT, P.ACTUAL_OUTPUT, P.EXPECTED_OUTPUT])

@@ -11,7 +11,7 @@ from typing import Callable
 
 from evaluation.eval_runner import RunResult, to_test_case
 from evaluation.metric_isolation import MetricScore, measure_isolated
-from evaluation.metric_sets import METRIC_VERSION, RETRIEVAL_DEPENDENT, metric_kind, metric_makers
+from evaluation.metric_sets import METRIC_VERSION, RETRIEVAL_DEPENDENT, cache_salt, metric_kind, metric_makers
 from evaluation.metric_summary import summarize
 from evaluation.result_cache import cached
 from evaluation.tool_code_metrics import strict_args_match, tool_sequence, unnecessary_tool_calls
@@ -35,9 +35,10 @@ def _case_fingerprint(case) -> str:
 def _judge_scores(case, kind: str, judge, settings: Settings, label: str) -> dict[str, MetricScore]:
     evaluation = settings.evaluation
     fingerprint = _case_fingerprint(case)
+    salt = cache_salt()
     scores: dict[str, MetricScore] = {}
     for name, make in metric_makers(kind, judge, case).items():
-        key = [fingerprint, evaluation.judge_model, str(evaluation.judge_temperature), name, str(METRIC_VERSION[name])]
+        key = [fingerprint, evaluation.judge_model, str(evaluation.judge_temperature), name, str(METRIC_VERSION[name]), salt]
         raw = cached(evaluation.cache_dir, key, lambda make=make, name=name: measure_isolated(
             make, case, label=f"{label}/{name}").to_dict(), keep=lambda result: result.get("error") is None)
         scores[name] = MetricScore(**raw)

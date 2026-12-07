@@ -37,7 +37,9 @@ def run_consistency(runner: EvalRunner, goldens: list, first_results: dict[str, 
     - key_facts_std_mean: độ lệch chuẩn quần thể của độ phủ key_facts qua các lần, trung bình theo câu (thấp = ổn định).
     - tool_sequence_agreement_rate: tỉ lệ câu có dãy tên tool giống nhau ở mọi lần chạy.
     """
-    subset = [g for g in pick_subset(goldens, subset_size) if _meta(g).get("id") in first_results]
+    # Câu lần 1 đã lỗi bị loại: thiếu dữ liệu tool/đáp án sẽ làm sai số đo độ ổn định.
+    subset = [g for g in pick_subset(goldens, subset_size)
+              if _meta(g).get("id") in first_results and not first_results[_meta(g)["id"]].error]
     if runs <= 1 or not subset:
         return None
     all_runs: dict[str, list[RunResult]] = {}
@@ -49,7 +51,7 @@ def run_consistency(runner: EvalRunner, goldens: list, first_results: dict[str, 
     for golden in subset:
         results = all_runs[_meta(golden)["id"]]
         run_errors += sum(1 for r in results if r.error)
-        if len({tuple(c["name"] for c in r.tools_called) for r in results}) == 1:
+        if len({tuple(c["name"] for c in r.tools_called) for r in results if not r.error}) <= 1:
             agree += 1
         facts = _meta(golden).get("key_facts")
         if facts:
