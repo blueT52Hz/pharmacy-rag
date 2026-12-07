@@ -1,0 +1,65 @@
+# Stack eval và fixture (PHA-80)
+
+Môi trường eval tách riêng, dữ liệu biết trước, chạy lại cho ra cùng kết quả.
+Thiết kế: `docs/superpowers/specs/2026-12-07-pha-80-eval-fixture-stack-design.md` (workspace gốc).
+
+Gồm: Postgres riêng, backend (image `pharmacy-backend:latest` có sẵn), Qdrant riêng. Không có MinIO, OCR, RAG.
+Cổng (chỉ `127.0.0.1`): Postgres 5543, backend 3890, Qdrant 6433.
+
+## Chuẩn bị
+
+1. Copy `.env.example` thành `.env`, điền secret và thông số SSH export.
+2. Build image backend ở repo backend: `docker build -t pharmacy-backend:latest ../pharmacy-management-system-backend` (nhánh có migration cùng head với `export-meta.json`).
+3. Docker Desktop đang chạy.
+4. Python venv cho bước embed (torch bản CPU trước để khỏi kéo CUDA):
+   `python -m venv .venv`, `.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu`, `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+
+## Lần đầu (tạo `fixture-v1`)
+
+Chạy từ gốc repo `pharmacy-rag`:
+
+0. `python -m evaluation.stack.eval_stack_cli prepare-leaflets --csv <hdsd_593_thuoc_machine_raw.csv>` - offline: tách mục tờ HDSD (cần repo `pharmacy-ocr` cạnh `pharmacy-rag`), ghi `fixture-v1/leaflet-source/leaflets.jsonl.gz`. Production không có tờ HDSD nên nguồn này dùng tạm.
+1. `python -m evaluation.stack.eval_stack_cli export-production --yes` - chỉ `SELECT` trên DB production qua SSH, ghi `fixture-v1/data/*.csv.gz`.
+2. Viết `fixture-v1/handwritten.sql` (chi nhánh, sản phẩm, tồn kho, tài khoản eval).
+3. `python -m evaluation.stack.eval_stack_cli init --no-corpus`
+4. `python -m evaluation.stack.eval_stack_cli snapshot-corpus` - dựng corpus từ DB fixture.
+5. `python -m evaluation.stack.eval_stack_cli write-manifest`
+6. `python -m evaluation.stack.eval_stack_cli init` - nạp Qdrant, kiểm tra số dòng với manifest.
+
+## Hằng ngày
+
+`python -m evaluation.stack.eval_stack_cli reset` - đưa Postgres và Qdrant về đúng `fixture-v1` trước mỗi lần chạy eval.
+
+`reset` từ chối chạy nếu database mẫu được chụp từ nội dung fixture khác với file hiện tại (mẫu bị đóng dấu bằng sha256 của fixture); khi đó chạy lại `init`. Sửa bất kỳ file nào trong `fixture-v1/` (trừ `manifest.json`) thì chạy lại `write-manifest` rồi `init`.
+
+## Dữ liệu `fixture-v1` và các ca dành cho golden (PHA-81)
+
+Quy mô: 583 thuốc có nội dung tờ HDSD (nguồn tạm: CSV tách mục, không có `han_dung`, 10 dòng bị loại), 8279 tài liệu corpus, 13002 point Qdrant. Tài khoản eval: `EVAL_USERNAME` trong `.env`, vai trò PHARMACY_MANAGER, chi nhánh EVAL01.
+
+Lớp viết tay (`fixture-v1/handwritten.sql`) gồm 2 chi nhánh `EVAL01`, `EVAL02` và 21 sản phẩm mã `EVP-001` đến `EVP-021`. Tồn kho cố định, hạn dùng 2030-12-31.
+
+| Ca | Sản phẩm (mã) | Tồn kho |
+|---|---|---|
+| Thuốc thông thường, có hàng ở EVAL01 | Hapacol 250 Granule (001), Lorytec 10 (002), Acetylcysteine 200mg (003), Hasan-C 500 (004), Clorpheniramin 4mg (005), Vidirex (006), Omeprazol 20mg (007), Sotstop (008) | EVAL01: 120 / 50 / 500 / 300 / 200 / 80 / 150 / 60 |
+| Hết hàng ở EVAL01 | Fexet Tablets 120mg (009), Mebeverine 100 mg (010) | EVAL01: 0. Fexet còn 90 ở EVAL02, Mebeverine không có ở EVAL02 |
+| Chỉ có ở EVAL02 | Bromabi Tab (011), Benita Xylo (012) | EVAL02: 70 / 40 |
+| Tồn khác nhau giữa hai chi nhánh | Hapacol 250 Granule (001), Aspilets EC (017) | 001: 120 và 200. 017: 110 và 35 |
+| Cùng hoạt chất và hàm lượng, khác nhà sản xuất | Glipizid 5 mg (013), Hacutrol 5 (014), Hapizide 5 (015) | EVAL01: 100 / 80 / 60. Hacutrol 5 và Hapizide 5 cùng tập đoàn Hasan-Dermapharm, chỉ khác chuỗi tên nhà sản xuất |
+| Thuốc kiểm soát đặc biệt loại 5 | Salbutamol 2mg (020) | EVAL01: 55 |
+| Kháng sinh kê đơn | Levorisan 500 (018), Rilipam (021) | EVAL01: 70 / 30 |
+| Thuốc kê đơn khác | Plahasan (016), Aspilets EC (017), RIVAHASAN 10 (019) | EVAL01: 90 / 110 / 45 |
+
+Cặp tương tác (nguồn: DDInter, theo số đăng ký thuốc):
+
+| Mức | Cặp |
+|---|---|
+| Major | Omeprazol 20mg + Plahasan; Sotstop + Aspilets EC; Glipizid 5 mg (hoặc Hacutrol 5, Hapizide 5) + Levorisan 500; RIVAHASAN 10 + Aspilets EC; RIVAHASAN 10 + Sotstop |
+| Moderate | Clorpheniramin 4mg + Vidirex; Benita Xylo + Salbutamol 2mg; Aspilets EC + Plahasan |
+| Không có tương tác (đã kiểm tra hai chiều) | Hapacol 250 Granule + Levorisan 500; Hapacol 250 Granule + RIVAHASAN 10 |
+| Không có ánh xạ DDInter | Mebeverine 100 mg, Bromabi Tab |
+
+Không có ca "sắp hết hạn" vì kết quả phụ thuộc ngày chạy. Danh sách chọn thuốc và lý do: `plans/reports/analyst-261207-0700-fixture-drug-picks.md` (workspace gốc).
+
+## Quy tắc phiên bản
+
+Đổi bất kỳ phần nào (dữ liệu, lớp viết tay, corpus) thì tạo `fixture-v2/` và nâng golden theo (cặp `golden-vN` với `fixture-vN`).

@@ -1,0 +1,3 @@
+# fixture-v1 được kiểm bằng sha256 của byte thô (manifest.json): không để git đổi LF/CRLF khi checkout.
+evaluation/stack/fixture-v1/** -text
+*.gz binary
