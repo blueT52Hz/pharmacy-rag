@@ -12,7 +12,8 @@ services:
   mlflow:
     build: .
     restart: unless-stopped
-    mem_limit: 1g
+    # Đã đo trên VPS: tắt job execution thì ~355MiB (1 worker) tới ~550MiB (2 workers) lúc rảnh. 1536m chừa lề cho upload artifact.
+    mem_limit: 1536m
     # Chỉ nghe loopback: nginx trên host là cổng vào duy nhất (có xác thực).
     ports:
       - "127.0.0.1:${MLFLOW_HOST_PORT:-5000}:5000"
@@ -26,10 +27,14 @@ services:
       # UI gửi POST kèm header Origin (cùng origin cũng có). Không khai báo origin này thì middleware CORS của MLflow
       # trả 403 "Cross-origin request blocked" và UI không liệt kê được run. Runner Python không gửi Origin nên không bị.
       MLFLOW_SERVER_CORS_ALLOWED_ORIGINS: https://${MLFLOW_DOMAIN}
+      # MLflow 3.18 mặc định bật job runner nền (huey, ~8 process x 240MB = ~1.5GiB RAM) cho scorer/optimizer GenAI.
+      # Eval offline của ta chỉ cần tracking + artifact, nên tắt: nếu không, vượt mem_limit và bị OOM-kill lặp lại.
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
       # Truyền URI qua env (không đặt trong command) để mật khẩu không hiện ở `ps`.
-      MLFLOW_BACKEND_STORE_URI: postgresql://mlflow:${MLFLOW_DB_PASSWORD:?Đặt MLFLOW_DB_PASSWORD trong deploy/mlflow/.env}@postgres:5432/mlflow
+      # Phải ghi rõ `+psycopg2`: nếu chỉ `postgresql://`, SQLAlchemy (MLflow 3.18) chọn driver psycopg v3, mà image chỉ cài psycopg2-binary.
+      MLFLOW_BACKEND_STORE_URI: postgresql+psycopg2://mlflow:${MLFLOW_DB_PASSWORD:?Đặt MLFLOW_DB_PASSWORD trong deploy/mlflow/.env}@postgres:5432/mlflow
     # --serve-artifacts: client đẩy artifact qua server, không cần khóa S3 ở máy chạy eval.
-    # --workers 2: giữ RAM trong mem_limit 1g.
+    # --workers 2: mỗi worker uvicorn thêm ~190-250MB.
     command:
       - mlflow
       - server

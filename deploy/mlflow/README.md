@@ -58,7 +58,8 @@ Không đụng database `pharmacy`, các bucket hiện có, và compose chính `
    - Database và bucket có thật: `docker exec pharmacy-postgres-1 psql -U <superuser> -c '\l'` thấy `mlflow`; `docker run --rm --network pharmacy_default --entrypoint /bin/sh "$MINIO_IMAGE" -c 'mc alias set l http://minio:9000 <root-user> <root-pass> >/dev/null && mc ls l'` thấy `mlflow-artifacts`.
    - **Mở UI bằng trình duyệt**, vào một experiment và xem danh sách run hiện ra. Runner Python không gửi header `Origin` nên kiểm tra bằng runner không bắt được lỗi CORS của UI.
    - Nếu 403 "Invalid Host header": `MLFLOW_DOMAIN` trong `.env` không khớp domain đang truy cập. Nếu 403 "Cross-origin request blocked": kiểm tra `MLFLOW_SERVER_CORS_ALLOWED_ORIGINS` (phải đúng `https://<domain>`, không có `/` cuối).
-   - Đối chiếu một lần lúc deploy: `docker compose run --rm --entrypoint mlflow mlflow server --help` phải có `--serve-artifacts`, `--artifacts-destination`, `--workers`, và `[env var: MLFLOW_BACKEND_STORE_URI]`.
+   - Đối chiếu một lần lúc deploy: `docker compose run --rm --entrypoint mlflow mlflow server --help` phải có `--serve-artifacts`, `--artifacts-destination`, `--workers`. (Biến `MLFLOW_BACKEND_STORE_URI` không hiện trong help 3.18 nhưng vẫn hoạt động; URI phải là `postgresql+psycopg2://`.)
+   - RAM lúc rảnh ~550MiB (2 workers). Nếu `docker stats` báo >1GiB hoặc container bị OOM-kill: kiểm tra `MLFLOW_SERVER_ENABLE_JOB_EXECUTION=false` còn trong compose (bật lại sẽ thêm ~1.5GiB do job runner).
 
 ## Backup
 
