@@ -1,6 +1,6 @@
 """Chạy một câu hỏi qua vòng tool (chỉ tool tìm kiến thức) và gom câu trả lời + ngữ cảnh, không qua HTTP."""
 import dataclasses
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from rag.chat.chat_turn_context import ChatTurnContext
 from rag.retrieval.rag_pipeline import RagPipeline
@@ -17,6 +17,7 @@ class CollectedAnswer:
     tool_calls: list[str]
     usage: list[dict]
     corpus_version: str | None
+    doc_ids: list[str] = field(default_factory=list)  # doc_id của các đoạn đã truy xuất (chấm retrieval theo nhãn)
 
 
 def knowledge_only(settings: Settings) -> Settings:
@@ -54,4 +55,5 @@ def collect_answer(
         tool_calls=tool_calls,
         usage=[record.to_dict() for record in turn.usage],
         corpus_version=turn.corpus_version,
+        doc_ids=list(dict.fromkeys(chunk.doc_id for chunk in turn.sources)),
     )

@@ -1,7 +1,14 @@
-# Nguong that se dat sau khi co dataset that.
+# Ngưỡng nghiệm thu. Đang 0.0 vì chưa đo baseline trên golden-v1: run_eval báo gating_enabled=false và
+# `passed` chưa có nghĩa chất lượng. Sau lần chạy baseline đầu tiên, đặt ngưỡng > 0 để bật cổng.
 metrics:
   faithfulness: 0.0
   answer_relevancy: 0.0
   context_precision: 0.0
   context_recall: 0.0
+# Chỉ số theo nhãn golden (evaluation/golden_metrics.py).
+golden_metrics:
+  retrieval_recall: 0.0
+  key_facts_coverage: 0.0
+  key_facts_coverage_critical: 0.0
+  refusal_complete_rate: 0.0
 refusal_rate_min: 0.0

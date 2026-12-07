@@ -10,6 +10,8 @@ from pathlib import Path
 import yaml
 
 from evaluation.golden_dataset import load_dataset
+from evaluation.golden_metrics import compute_golden_metrics
+from evaluation.key_facts_scorer import score_key_facts
 from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
 from evaluation.result_cache import cached
 from rag.chat.answer_collector import collect_answer
@@ -28,6 +30,15 @@ def _meta(golden) -> dict:
 def _needs_backend_tools(golden) -> bool:
     meta = _meta(golden)
     return meta.get("type") == "tool_backend" or bool(meta.get("command")) or bool(meta.get("cart"))
+
+
+def _key_facts_scorer(settings: Settings, effective: str):
+    """Hàm chấm key_facts có cache đĩa (khóa gồm câu hỏi, câu trả lời, ý bắt buộc, cấu hình)."""
+    def score(cases: list[dict]) -> list[float | None]:
+        key = hashlib.sha256(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+        return cached(settings.evaluation.cache_dir, [key, effective, "key_facts"],
+                      lambda: {"scores": score_key_facts(cases, settings)})["scores"]
+    return score
 
 
 def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) -> list[str]:
@@ -65,13 +76,15 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
         return collect_answer(pipeline, settings, item.input, meta.get("history") or [], meta.get("mentions") or [])
 
     samples = []
+    answered = []
     for item in answerable:
         got = collect(item)
+        answered.append((item, got))
         # Khóa sample giữ tên cũ (question/ground_truth) để các scorer không phải đổi.
         samples.append({"question": item.input, "answer": got.answer, "contexts": got.contexts,
                         "ground_truth": item.expected_output or ""})
-    refusals = [collect(i).answer for i in items if not _meta(i).get("answerable", True)]  # chỉ phục vụ refusal_rate
-    refusal = refusal_rate(refusals) if refusals else None
+    refused = [(i, collect(i)) for i in items if not _meta(i).get("answerable", True)]
+    refusal = refusal_rate([got.answer for _, got in refused]) if refused else None  # chỉ tìm cụm từ chối
 
     effective = repr(settings)
     # Khóa cache gồm cả đáp án chuẩn, câu trả lời và ngữ cảnh: đổi tham chiếu hoặc corpus thì không dùng điểm cũ.
@@ -82,11 +95,19 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     for name in chosen:
         scores[name] = cached(settings.evaluation.cache_dir, [questions, effective, name],
                               lambda scorer=scorers[name]: scorer(samples, settings))
+    golden = compute_golden_metrics(answered, refused, _key_facts_scorer(settings, effective))
+    golden["counts"].update(total=len(goldens), skipped_backend=len(goldens) - len(items),
+                            scored_by_content_metrics=len(samples))
     thresholds = yaml.safe_load(THRESHOLDS_PATH.read_text(encoding="utf-8")) or {}
     failures = [f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds)]
     failures += _check({}, refusal, thresholds)
-    result = {"scores": scores, "refusal_rate": refusal, "passed": not failures, "failures": failures,
-              "settings": dataclasses.asdict(settings)}
+    failures += _check({k: v for k, v in golden.items() if isinstance(v, float)}, None,
+                       {"metrics": thresholds.get("golden_metrics")})
+    gated = any(v > 0 for v in [*(thresholds.get("metrics") or {}).values(), *(thresholds.get("golden_metrics") or {}).values(),
+                                thresholds.get("refusal_rate_min", 0.0)])
+    # gating_enabled=False: mọi ngưỡng đang 0.0 nên `passed` chưa có nghĩa chất lượng (chờ đo baseline).
+    result = {"scores": scores, "golden_metrics": golden, "refusal_rate": refusal, "passed": not failures,
+              "gating_enabled": gated, "failures": failures, "settings": dataclasses.asdict(settings)}
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -105,7 +126,7 @@ def main() -> None:
     result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework)
     if result.get("empty"):
         sys.exit(EXIT_NO_DATA)
-    print(json.dumps({k: result[k] for k in ("scores", "refusal_rate", "passed", "failures")},
+    print(json.dumps({k: result[k] for k in ("scores", "golden_metrics", "refusal_rate", "passed", "gating_enabled", "failures")},
                      ensure_ascii=False, indent=2))
     sys.exit(0 if result["passed"] else 1)
 
