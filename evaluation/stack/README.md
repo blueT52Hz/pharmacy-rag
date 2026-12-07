@@ -94,6 +94,12 @@ Chấm thử vài câu (cần stack đã `reset`, tốn tiền judge):
 
 `.venv\Scripts\python.exe -m evaluation.smoke_run --ids g083,g084,g096,g097,g001,g025,g071 --score [--consistency-runs 2]`
 
+## Ghi kết quả vào MLflow (PHA-84)
+
+`run_eval` ghi mỗi lượt thành một MLflow run khi có `MLFLOW_TRACKING_URI` (xem mục "MLflow cho eval" trong `README.md`). Kết quả có thêm khóa `mlflow` (`status`: `uploaded`, `partial`, `spooled` hoặc `disabled`). Khóa metric dùng `/` để UI gom nhóm: `metric/<tên>`, `metric_n/<tên>`, `metric_judge_errors/<tên>`, `type/<loại>/<tên>`, `nonfunc/<tên>`, `consistency/<tên>`, `golden/<tên>`, `legacy/<framework>/<metric>`, `passed`, `failures_count`. Mỗi câu một trace (span gốc `eval_item`, các lời gọi LLM của chatbot bên trong; lời gọi judge không trace). `items.json` giữ nguyên lý do judge của từng metric từng câu.
+
+Đẩy lại khi server về lại: `.venv\Scripts\python.exe -m evaluation.mlflow_replay`.
+
 ## Quy tắc phiên bản
 
 Đổi bất kỳ phần nào (dữ liệu, lớp viết tay, corpus) thì tạo `fixture-v2/` và nâng golden theo (cặp `golden-vN` với `fixture-vN`).
