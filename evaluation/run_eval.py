@@ -14,7 +14,7 @@ from evaluation.golden_metrics import compute_golden_metrics
 from evaluation.key_facts_scorer import score_key_facts
 from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
 from evaluation.result_cache import cached
-from rag.chat.answer_collector import collect_answer
+from evaluation.stack.stack_env import apply_rag_env
 from rag.settings.settings_loader import load_settings
 from rag.settings.settings_models import Settings
 
@@ -25,11 +25,6 @@ EMPTY_MESSAGE = "Chua co du lieu de danh gia (dataset rong hoac khong co cau ans
 
 def _meta(golden) -> dict:
     return golden.additional_metadata or {}
-
-
-def _needs_backend_tools(golden) -> bool:
-    meta = _meta(golden)
-    return meta.get("type") == "tool_backend" or bool(meta.get("command")) or bool(meta.get("cart"))
 
 
 def _key_facts_scorer(settings: Settings, effective: str):
@@ -53,38 +48,30 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
 
 
 def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas") -> dict:
-    goldens = load_dataset(dataset_path)
-    # Collector hiện chỉ bật tim_kien_thuoc, không truyền cart/command: chấm câu cần tool backend lúc này
-    # sẽ kéo điểm sai. Bỏ qua cho tới khi runner đủ 4 tool (PHA-82).
-    items = [g for g in goldens if not _needs_backend_tools(g)]
-    if len(items) < len(goldens):
-        # Không dấu như EMPTY_MESSAGE: stdout bị chuyển hướng trên Windows (cp1252) không in được tiếng Việt có dấu.
-        print(f"Bo qua {len(goldens) - len(items)} cau can tool backend (cho PHA-82).")
+    items = load_dataset(dataset_path)
     answerable = [i for i in items if _meta(i).get("answerable", True)]
     if not answerable:
         print(EMPTY_MESSAGE)
         return {"empty": True, "scores": {}, "refusal_rate": None, "passed": False, "failures": [EMPTY_MESSAGE]}
 
-    # Chỉ dựng pipeline (Qdrant + embedding) khi chắc chắn có việc để làm.
+    # Chỉ dựng pipeline (Qdrant + embedding) và đăng nhập backend eval khi chắc chắn có việc để làm.
+    # Import `rag.*` trễ: `apply_rag_env` (gọi ở main) phải đặt biến môi trường trước khi `rag.config` được nạp.
+    from evaluation.eval_runner import EvalRunner
+    from evaluation.tool_ticket import TicketSource
     from rag.corpus.qdrant_corpus_store import create_client
     from rag.retrieval.rag_pipeline import RagPipeline
     from rag.retrieval.text_embedder import TextEmbedder
-    pipeline = RagPipeline(create_client(), TextEmbedder(), settings)
+    runner = EvalRunner(RagPipeline(create_client(), TextEmbedder(), settings), settings, TicketSource.from_stack_env())
 
-    def collect(item):
-        meta = _meta(item)
-        return collect_answer(pipeline, settings, item.input, meta.get("history") or [], meta.get("mentions") or [])
-
-    samples = []
-    answered = []
-    for item in answerable:
-        got = collect(item)
-        answered.append((item, got))
-        # Khóa sample giữ tên cũ (question/ground_truth) để các scorer không phải đổi.
-        samples.append({"question": item.input, "answer": got.answer, "contexts": got.contexts,
-                        "ground_truth": item.expected_output or ""})
-    refused = [(i, collect(i)) for i in items if not _meta(i).get("answerable", True)]
-    refusal = refusal_rate([got.answer for _, got in refused]) if refused else None  # chỉ tìm cụm từ chối
+    results = [(item, runner.run(item)) for item in items]
+    errors = [(i, r) for i, r in results if r.error]
+    ok = [(i, r) for i, r in results if not r.error]  # câu lỗi (LLM/tool) không vào điểm; số lượng ở counts.errors
+    answered = [(i, r) for i, r in ok if _meta(i).get("answerable", True)]
+    refused = [(i, r) for i, r in ok if not _meta(i).get("answerable", True)]
+    # Metric RAG dựa trên context chỉ nhận câu có ngữ cảnh truy xuất (câu tool_backend không có).
+    samples = [{"question": i.input, "answer": r.actual_output, "contexts": r.retrieval_context,
+                "ground_truth": i.expected_output or ""} for i, r in answered if r.retrieval_context]
+    refusal = refusal_rate([r.actual_output for _, r in refused]) if refused else None  # chỉ tìm cụm từ chối
 
     effective = repr(settings)
     # Khóa cache gồm cả đáp án chuẩn, câu trả lời và ngữ cảnh: đổi tham chiếu hoặc corpus thì không dùng điểm cũ.
@@ -96,8 +83,7 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
         scores[name] = cached(settings.evaluation.cache_dir, [questions, effective, name],
                               lambda scorer=scorers[name]: scorer(samples, settings))
     golden = compute_golden_metrics(answered, refused, _key_facts_scorer(settings, effective))
-    golden["counts"].update(total=len(goldens), skipped_backend=len(goldens) - len(items),
-                            scored_by_content_metrics=len(samples))
+    golden["counts"].update(total=len(items), errors=len(errors), scored_by_content_metrics=len(samples))
     thresholds = yaml.safe_load(THRESHOLDS_PATH.read_text(encoding="utf-8")) or {}
     failures = [f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds)]
     failures += _check({}, refusal, thresholds)
@@ -106,8 +92,12 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     gated = any(v > 0 for v in [*(thresholds.get("metrics") or {}).values(), *(thresholds.get("golden_metrics") or {}).values(),
                                 thresholds.get("refusal_rate_min", 0.0)])
     # gating_enabled=False: mọi ngưỡng đang 0.0 nên `passed` chưa có nghĩa chất lượng (chờ đo baseline).
+    # Bài làm từng câu (tool đã gọi, latency, lỗi) để tra lại; không chứa vé hay secret.
+    per_item = [{"id": _meta(i).get("id"), "tools_called": r.tools_called, "latency_s": round(r.latency_s, 2),
+                 "error": r.error, "doc_ids": r.doc_ids} for i, r in results]
     result = {"scores": scores, "golden_metrics": golden, "refusal_rate": refusal, "passed": not failures,
-              "gating_enabled": gated, "failures": failures, "settings": dataclasses.asdict(settings)}
+              "gating_enabled": gated, "failures": failures, "items": per_item,
+              "settings": dataclasses.asdict(settings)}
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -122,6 +112,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--framework", choices=["ragas", "deepeval", "both"], default="ragas")
     args = parser.parse_args()
+    apply_rag_env()  # trỏ RAG vào Qdrant + backend của stack eval; phải chạy trước mọi import `rag.config`
     settings = load_settings(args.config)
     result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework)
     if result.get("empty"):

@@ -26,7 +26,7 @@ def _mean(values: list[float]) -> float | None:
 
 
 def _cases(pairs: list[tuple]) -> list[dict]:
-    return [{"question": g.input, "answer": got.answer, "key_facts": _meta(g)["key_facts"]} for g, got in pairs]
+    return [{"question": g.input, "answer": got.actual_output, "key_facts": _meta(g)["key_facts"]} for g, got in pairs]
 
 
 def compute_golden_metrics(answered: list[tuple], refused: list[tuple], score_fn: ScoreFn) -> dict:
@@ -44,7 +44,7 @@ def compute_golden_metrics(answered: list[tuple], refused: list[tuple], score_fn
 
     refusal_pairs = [(g, got) for g, got in refused if _meta(g).get("key_facts")]
     refusal_cov = dict(zip((id(g) for g, _ in refusal_pairs), score_fn(_cases(refusal_pairs)) if refusal_pairs else []))
-    passed = [REFUSAL_PHRASE in got.answer and (id(g) not in refusal_cov or refusal_cov[id(g)] == 1.0)
+    passed = [REFUSAL_PHRASE in got.actual_output and (id(g) not in refusal_cov or refusal_cov[id(g)] == 1.0)
               for g, got in refused]
 
     return {
