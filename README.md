@@ -66,6 +66,14 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 - Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (ragas, deepeval; không có trong image Docker).
 - Hiện chưa có bộ dữ liệu vàng (`evaluation/datasets/`) và khung đánh giá chưa được chạy lần nào. Dataset rỗng hoặc không có câu `answerable: true` thì lệnh thoát mã 2 với thông báo rõ.
 
+## MLflow cho eval
+
+- MLflow server chạy trên VPS (`https://mlflow.nhathuocso.site`, có xác thực), chỉ nhận kết quả eval offline, không trace hội thoại production. Cách dựng, backup, rollback: `deploy/mlflow/README.md`.
+- Biến env cho runner (đặt trong env cục bộ của máy chạy eval, không commit):
+  - `MLFLOW_TRACKING_URI=https://mlflow.nhathuocso.site`
+  - `MLFLOW_TRACKING_USERNAME` và `MLFLOW_TRACKING_PASSWORD`: tài khoản htpasswd do chủ dự án cấp.
+- Artifact đi qua server (`--serve-artifacts`), nên máy chạy eval không cần khóa MinIO.
+
 ## Lưu ý
 
 - Luôn nhớ hội thoại: `history` được đưa vào LLM (tối đa 12.000 ký tự, bỏ từ lượt cũ nhất).
