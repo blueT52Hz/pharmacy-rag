@@ -66,6 +66,17 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 - Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (ragas, deepeval; không có trong image Docker).
 - Hiện chưa có bộ dữ liệu vàng (`evaluation/datasets/`) và khung đánh giá chưa được chạy lần nào. Dataset rỗng hoặc không có câu `answerable: true` thì lệnh thoát mã 2 với thông báo rõ.
 
+## MLflow cho eval
+
+- MLflow server chạy trên VPS (`https://mlflow.nhathuocso.site`, có xác thực), chỉ nhận kết quả eval offline, không trace hội thoại production. Cách dựng, backup, rollback: `deploy/mlflow/README.md`.
+- Biến env cho runner (đặt trong env cục bộ của máy chạy eval, không commit):
+  - `MLFLOW_TRACKING_URI=https://mlflow.nhathuocso.site`
+  - `MLFLOW_TRACKING_USERNAME` và `MLFLOW_TRACKING_PASSWORD`: tài khoản htpasswd do chủ dự án cấp.
+- Artifact đi qua server (`--serve-artifacts`), nên máy chạy eval không cần khóa MinIO.
+- Ghi kết quả (PHA-84): có `MLFLOW_TRACKING_URI` (đặt trong `evaluation/stack/.env` hoặc `.env` gốc, hoặc env của shell) thì `run_eval`/`run_experiment` ghi một run vào experiment `pharmacy-rag-eval`, `sweep` ghi một run cha và mỗi cấu hình một run con. Cờ `--no-mlflow` tắt. Client ghim `mlflow-skinny==3.18.0` (cùng bản server).
+- Luôn ghi spool local trước: `evaluation/.cache/mlflow-spool/<run_key>/` (`run.json`, `items.json` đủ lý do judge, `report.json`, `traces/`, `state.json`). Không tới được server thì chỉ ghi spool, eval không treo (thoát trong vài giây) và không mất dữ liệu. Khi server về lại: `python -m evaluation.mlflow_replay` (hoặc `--dir <spool>`). Spool không tự xóa; xóa thư mục đã `uploaded` khi không cần nữa.
+- Replay khôi phục: params, metrics (mốc thời gian và step gốc), thời gian bắt đầu/kết thúc run, `items.json`, `report.json`, và toàn bộ trace (giữ nguyên `trace_id`). Không khôi phục: trace chưa kịp bắt vì tiến trình chết đột ngột; `mlflow.*` tag gốc của trace (chỉ đặt lại `mlflow.traceName` và `eval.*`); `run_id` trên server là mới; feedback tạo tay trên UI lúc mất mạng. Chi tiết: `docs/superpowers/specs/2026-12-07-pha-84-mlflow-logging-design.md` (§6, workspace gốc).
+
 ## Lưu ý
 
 - Luôn nhớ hội thoại: `history` được đưa vào LLM (tối đa 12.000 ký tự, bỏ từ lượt cũ nhất).

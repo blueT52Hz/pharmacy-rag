@@ -5,3 +5,6 @@ deepeval==4.3.7
 # Judge cua ragas goi OpenRouter qua ChatOpenAI.
 langchain-openai>=0.2
 langchain-huggingface>=0.1
+# Client MLflow ghi ket qua eval (PHA-84). Ghim bang phien ban cua server (deploy/mlflow/Dockerfile).
+# `openai` da co trong requirements.txt (autolog can no).
+mlflow-skinny==3.18.0

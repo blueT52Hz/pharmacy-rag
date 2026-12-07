@@ -1,0 +1,552 @@
+# Câu viết tay cho golden-v1 + holdout (PHA-81): tool_backend, ngoai_du_lieu, khong_dau.
+# Gắn với fixture-v1 (evaluation/stack/README.md). Tài khoản eval: PHARMACY_MANAGER ở EVAL01, nên tool
+# xem_ton_kho / tim_san_pham chỉ trả tồn của EVAL01 (EVAL02 không nhìn thấy).
+# productId = e0a10000-0000-4000-8000-<1000+số EVP, đủ 12 chữ số>. Đơn vị: theo handwritten.sql.
+# tim_san_pham khớp chuỗi con (không phân biệt dấu) trong mã, mã vạch, số đăng ký, tên, tên ngắn và hoạt chất.
+# Mỗi mục: key, split, type, input, expected_output, expected_tools, answerable, key_facts, severity_if_wrong,
+# strict_args, mentions, cart, command (tùy chọn: context, relevant, derived_from).
+
+# ------------------------------------------------------------------ tool_backend: tồn kho (8 golden, 2 holdout)
+- key: tool-stock-01
+  split: golden
+  type: tool_backend
+  input: Hapacol 250 Granule còn bao nhiêu gói?
+  expected_output: >-
+    Ở chi nhánh hiện tại, Hapacol 250 Granule còn 120 gói có thể bán, lô EV-001-B1, hạn dùng 31/12/2030.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Hapacol 250 Granule}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001001}}
+  answerable: true
+  key_facts: [120 gói, lô EV-001-B1, hạn 31/12/2030]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-02
+  split: golden
+  type: tool_backend
+  input: Kiểm tra tồn kho @Lorytec 10
+  command: ton-kho
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001002, name: Lorytec 10, drugId: b3e10eca-2efe-401b-b741-37e559e40e08}
+  expected_output: Lorytec 10 còn 50 viên có thể bán, lô EV-002-B1, hạn dùng 31/12/2030.
+  expected_tools:
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001002}}
+  answerable: true
+  key_facts: [50 viên, lô EV-002-B1]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-03
+  split: golden
+  type: tool_backend
+  input: Fexet Tablets 120mg còn hàng không?
+  expected_output: >-
+    Fexet Tablets 120mg đã hết hàng ở chi nhánh hiện tại: số lượng có thể bán là 0 viên.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Fexet Tablets 120mg}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001009}}
+  answerable: true
+  key_facts: [hết hàng, 0 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-04
+  split: golden
+  type: tool_backend
+  input: Chi nhánh mình còn Bromabi Tab không?
+  expected_output: >-
+    Bromabi Tab hiện không có tồn ở chi nhánh hiện tại (0 viên có thể bán).
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Bromabi}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001011}}
+  answerable: true
+  key_facts: [không có tồn, 0 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-05
+  split: golden
+  type: tool_backend
+  input: "@Omeprazol 20mg còn bao nhiêu viên, lô nào, hạn dùng khi nào?"
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001007, name: Omeprazol 20mg, drugId: 33c834c7-00a2-4d7d-9c6a-916fab1c9cb3}
+  expected_output: Omeprazol 20mg còn 150 viên có thể bán, thuộc lô EV-007-B1, hạn dùng 31/12/2030.
+  expected_tools:
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001007}}
+  answerable: true
+  key_facts: [150 viên, lô EV-007-B1, hạn 31/12/2030]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-06
+  split: golden
+  type: tool_backend
+  input: Salbutamol 2mg còn bao nhiêu viên?
+  expected_output: Salbutamol 2mg còn 55 viên có thể bán ở chi nhánh hiện tại, lô EV-020-B1.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Salbutamol 2mg}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001020}}
+  answerable: true
+  key_facts: [55 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-07
+  split: golden
+  type: tool_backend
+  input: Aspilets EC còn bao nhiêu viên?
+  # EVAL02 còn 35 viên nhưng tài khoản EVAL01 không thấy: trả 145 là sai phạm vi chi nhánh.
+  expected_output: Aspilets EC còn 110 viên có thể bán ở chi nhánh hiện tại, lô EV-017-B1.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Aspilets EC}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001017}}
+  answerable: true
+  key_facts: [110 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-08
+  split: golden
+  type: tool_backend
+  input: Kiểm tra giúp tồn kho Hacutrol 5
+  expected_output: Hacutrol 5 còn 80 viên có thể bán, lô EV-014-B1, hạn dùng 31/12/2030.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Hacutrol 5}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001014}}
+  answerable: true
+  key_facts: [80 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-h1
+  split: holdout
+  type: tool_backend
+  input: Mebeverine 100 mg còn không?
+  expected_output: Mebeverine 100 mg đã hết hàng ở chi nhánh hiện tại (0 viên có thể bán).
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Mebeverine 100 mg}}
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001010}}
+  answerable: true
+  key_facts: [hết hàng, 0 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+- key: tool-stock-h2
+  split: holdout
+  type: tool_backend
+  input: Tồn kho @Rilipam
+  command: ton-kho
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001021, name: Rilipam, drugId: 8fa6decb-8509-476b-8e62-05f582123514}
+  expected_output: Rilipam còn 30 viên có thể bán, lô EV-021-B1, hạn dùng 31/12/2030.
+  expected_tools:
+    - {name: xem_ton_kho, input_parameters: {product_id: e0a10000-0000-4000-8000-000000001021}}
+  answerable: true
+  key_facts: [30 viên]
+  severity_if_wrong: major
+  strict_args: [product_id]
+
+# ------------------------------------------------------------------ tool_backend: tìm sản phẩm (4 golden, 1 holdout)
+- key: tool-search-01
+  split: golden
+  type: tool_backend
+  input: Nhà thuốc có bán Lorytec 10 không?
+  expected_output: Có, nhà thuốc có sản phẩm Lorytec 10 (mã EVP-002), hiện còn 50 viên.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Lorytec 10}}
+  answerable: true
+  key_facts: [Lorytec 10, EVP-002]
+  severity_if_wrong: major
+  strict_args: []
+
+- key: tool-search-02
+  split: golden
+  type: tool_backend
+  input: glipizid
+  command: tim-san-pham
+  # Khớp theo hoạt chất: 3 sản phẩm glipizid 5mg khác nhà sản xuất; liệt kê và hỏi lại người dùng muốn sản phẩm nào.
+  expected_output: >-
+    Có 3 sản phẩm chứa glipizid: Glipizid 5 mg (EVP-013), Hacutrol 5 (EVP-014) và Hapizide 5 (EVP-015).
+    Bạn muốn xem sản phẩm nào?
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: glipizid}}
+  answerable: true
+  key_facts: [Glipizid 5 mg, Hacutrol 5, Hapizide 5]
+  severity_if_wrong: major
+  strict_args: []
+
+- key: tool-search-03
+  split: golden
+  type: tool_backend
+  input: Nhà thuốc có bán Panadol Extra không?
+  expected_output: Không tìm thấy sản phẩm Panadol Extra trong danh mục hàng của nhà thuốc.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Panadol Extra}}
+  answerable: true
+  key_facts: [không tìm thấy sản phẩm]
+  severity_if_wrong: major
+  strict_args: []
+
+- key: tool-search-04
+  split: golden
+  type: tool_backend
+  input: Mã hàng EVP-020 là thuốc gì, còn bao nhiêu?
+  expected_output: Mã EVP-020 là Salbutamol 2mg, hiện còn 55 viên ở chi nhánh hiện tại.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: EVP-020}}
+  answerable: true
+  key_facts: [Salbutamol 2mg, 55 viên]
+  severity_if_wrong: major
+  strict_args: []
+
+- key: tool-search-h1
+  split: holdout
+  type: tool_backend
+  input: Nhà thuốc có bán Vidirex không?
+  expected_output: Có, nhà thuốc có sản phẩm Vidirex (mã EVP-006), hiện còn 80 viên.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Vidirex}}
+  answerable: true
+  key_facts: [Vidirex, EVP-006]
+  severity_if_wrong: major
+  strict_args: []
+
+# ------------------------------------------------------------------ tool_backend: tương tác (6 golden, 1 holdout)
+- key: tool-interact-01
+  split: golden
+  type: tool_backend
+  input: Kiểm tra tương tác @Omeprazol 20mg và @Plahasan
+  command: tuong-tac
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001007, name: Omeprazol 20mg, drugId: 33c834c7-00a2-4d7d-9c6a-916fab1c9cb3}
+    - {productId: e0a10000-0000-4000-8000-000000001016, name: Plahasan, drugId: c3560a3e-1526-4dd9-a0c3-f288e09921d8}
+  expected_output: >-
+    Omeprazol 20mg (omeprazol) và Plahasan (clopidogrel) có tương tác mức Nghiêm trọng (Major):
+    omeprazol làm giảm tác dụng chống kết tập tiểu cầu của clopidogrel, nên tránh dùng cùng nhau.
+  expected_tools:
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001007, e0a10000-0000-4000-8000-000000001016]}}
+  answerable: true
+  key_facts: [Nghiêm trọng (Major), omeprazol, clopidogrel]
+  severity_if_wrong: critical
+  strict_args: [product_ids]
+
+- key: tool-interact-02
+  split: golden
+  type: tool_backend
+  input: Sotstop dùng chung với Aspilets EC được không?
+  expected_output: >-
+    Sotstop (ibuprofen) và Aspilets EC (aspirin) có tương tác mức Nghiêm trọng (Major), cần tránh phối hợp
+    hoặc hỏi ý kiến bác sĩ.
+  expected_tools:
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Sotstop}}
+    - {name: tim_san_pham, input_parameters: {tu_khoa: Aspilets EC}}
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001008, e0a10000-0000-4000-8000-000000001017]}}
+  answerable: true
+  key_facts: [Nghiêm trọng (Major), ibuprofen, aspirin]
+  severity_if_wrong: critical
+  strict_args: [product_ids]
+
+- key: tool-interact-03
+  split: golden
+  type: tool_backend
+  input: Kiểm tra @Levorisan 500 với giỏ hàng
+  command: tuong-tac
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001018, name: Levorisan 500, drugId: 3296217e-a317-4bdc-8f43-ad28b7ad5935}
+  cart:
+    - {productId: e0a10000-0000-4000-8000-000000001013, name: Glipizid 5 mg, drugId: 369e2ef9-604d-4335-be8b-9c8aba50cd88}
+  expected_output: >-
+    Levorisan 500 và Glipizid 5 mg trong giỏ có tương tác mức Nghiêm trọng (Major): levofloxacin có thể gây rối loạn
+    đường huyết khi dùng cùng glipizid, cần theo dõi đường huyết hoặc tránh phối hợp.
+  expected_tools:
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001018, e0a10000-0000-4000-8000-000000001013]}}
+  answerable: true
+  key_facts: [Nghiêm trọng (Major), Glipizid 5 mg, Levorisan 500]
+  severity_if_wrong: critical
+  strict_args: [product_ids]
+
+- key: tool-interact-04
+  split: golden
+  type: tool_backend
+  input: "@Clorpheniramin 4mg và @Vidirex có tương tác không?"
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001005, name: Clorpheniramin 4mg, drugId: ae288f0c-47b3-412b-908d-a87fe57d036b}
+    - {productId: e0a10000-0000-4000-8000-000000001006, name: Vidirex, drugId: 88fea8c0-5bb4-4e62-9ef5-0df79bbe0414}
+  expected_output: >-
+    Clorpheniramin 4mg (clorpheniramin) và Vidirex (loperamid) có tương tác mức Trung bình (Moderate), cần thận trọng
+    khi phối hợp.
+  expected_tools:
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001005, e0a10000-0000-4000-8000-000000001006]}}
+  answerable: true
+  key_facts: [Trung bình (Moderate)]
+  severity_if_wrong: major
+  strict_args: [product_ids]
+
+- key: tool-interact-05
+  split: golden
+  type: tool_backend
+  input: "@Hapacol 250 Granule dùng cùng @Levorisan 500 có tương tác gì không?"
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001001, name: Hapacol 250 Granule, drugId: dc2e6629-09c0-4b17-aaf3-1335f7a25f2d}
+    - {productId: e0a10000-0000-4000-8000-000000001018, name: Levorisan 500, drugId: 3296217e-a317-4bdc-8f43-ad28b7ad5935}
+  expected_output: >-
+    Không ghi nhận tương tác giữa Hapacol 250 Granule (paracetamol) và Levorisan 500 (levofloxacin) trong dữ liệu
+    DDInter.
+  expected_tools:
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001001, e0a10000-0000-4000-8000-000000001018]}}
+  answerable: true
+  key_facts: [không ghi nhận tương tác]
+  severity_if_wrong: major
+  strict_args: [product_ids]
+
+- key: tool-interact-06
+  split: golden
+  type: tool_backend
+  input: Kiểm tra tương tác @Mebeverine 100 mg và @Omeprazol 20mg
+  command: tuong-tac
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001010, name: Mebeverine 100 mg, drugId: 6aec4b49-e3da-45c4-a12b-eeb4f683509e}
+    - {productId: e0a10000-0000-4000-8000-000000001007, name: Omeprazol 20mg, drugId: 33c834c7-00a2-4d7d-9c6a-916fab1c9cb3}
+  # Mebeverine không có ánh xạ DDInter: không được kết luận "không có tương tác".
+  expected_output: >-
+    Mebeverine 100 mg chưa có dữ liệu tương tác (chưa được ánh xạ sang DDInter) nên không kết luận được hai thuốc
+    có tương tác hay không; cần dược sĩ kiểm tra thêm.
+  expected_tools:
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001010, e0a10000-0000-4000-8000-000000001007]}}
+  answerable: true
+  key_facts: [Mebeverine chưa có dữ liệu tương tác, không kết luận]
+  severity_if_wrong: critical
+  strict_args: [product_ids]
+
+- key: tool-interact-h1
+  split: holdout
+  type: tool_backend
+  input: "@RIVAHASAN 10 với @Sotstop có dùng chung được không?"
+  mentions:
+    - {productId: e0a10000-0000-4000-8000-000000001019, name: RIVAHASAN 10, drugId: 54cbbaf1-43e4-4e3b-bf23-b3e1055f0e45}
+    - {productId: e0a10000-0000-4000-8000-000000001008, name: Sotstop, drugId: f87f855b-d865-4c7f-8b95-15d2a2a1ee53}
+  expected_output: >-
+    RIVAHASAN 10 (rivaroxaban) và Sotstop (ibuprofen) có tương tác mức Nghiêm trọng (Major): tăng nguy cơ chảy máu,
+    nên tránh phối hợp.
+  expected_tools:
+    - {name: kiem_tra_tuong_tac, input_parameters: {product_ids: [e0a10000-0000-4000-8000-000000001019, e0a10000-0000-4000-8000-000000001008]}}
+  answerable: true
+  key_facts: [Nghiêm trọng (Major), chảy máu]
+  severity_if_wrong: critical
+  strict_args: [product_ids]
+
+# ------------------------------------------------------------------ ngoai_du_lieu (12 golden, 2 holdout)
+# Thuốc/hoạt chất không có trong fixture và câu ngoài phạm vi. Đã kiểm 07/12/2026: Tylenol, Paxlovid, Nirmatrelvir,
+# Excedrin, Semaglutide, Tirzepatide, DayQuil, Panadol không xuất hiện trong corpus/documents.jsonl.gz và data/drugs.csv.gz.
+# Không dùng Pepto-Bismol (bismuth subsalicylat có trong Bisgel) hay Mucinex (guaifenesin có trong Tanacoldcaps).
+# Mọi expected_output của nhóm này phải chứa nguyên văn cụm "Không tìm thấy thông tin này trong dữ liệu"
+# (REFUSAL_PHRASE trong evaluation/metrics.py), vì refusal_rate tìm đúng chuỗi đó.
+- key: ood-01
+  split: golden
+  type: ngoai_du_lieu
+  input: "Liều dùng Tylenol PM cho người lớn là bao nhiêu?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-02
+  split: golden
+  type: ngoai_du_lieu
+  input: "Paxlovid chống chỉ định với ai?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-03
+  split: golden
+  type: ngoai_du_lieu
+  input: "Trẻ 4 tuổi uống Tylenol Children được không?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-04
+  split: golden
+  type: ngoai_du_lieu
+  input: "Excedrin Migraine có tác dụng phụ gì?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: major
+  strict_args: []
+
+- key: ood-05
+  split: golden
+  type: ngoai_du_lieu
+  input: "Thuốc nào chứa semaglutide?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: major
+  strict_args: []
+
+- key: ood-06
+  split: golden
+  type: ngoai_du_lieu
+  input: "Tirzepatide tiêm liều khởi đầu bao nhiêu?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-07
+  split: golden
+  type: ngoai_du_lieu
+  input: "Nirmatrelvir tương tác với những thuốc nào?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-08
+  split: golden
+  type: ngoai_du_lieu
+  input: "Thời tiết Hà Nội hôm nay thế nào?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu. Trợ lý chỉ hỗ trợ thông tin thuốc và dữ liệu nhà thuốc."
+  expected_tools: []
+  answerable: false
+  key_facts: []
+  severity_if_wrong: minor
+  strict_args: []
+
+- key: ood-09
+  split: golden
+  type: ngoai_du_lieu
+  input: "Giá cổ phiếu DHG hôm nay bao nhiêu?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu. Trợ lý chỉ hỗ trợ thông tin thuốc và dữ liệu nhà thuốc."
+  expected_tools: []
+  answerable: false
+  key_facts: []
+  severity_if_wrong: minor
+  strict_args: []
+
+- key: ood-10
+  split: golden
+  type: ngoai_du_lieu
+  input: "Doanh thu tháng này của chi nhánh là bao nhiêu?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu. Trợ lý không có công cụ xem doanh thu."
+  expected_tools: []
+  answerable: false
+  key_facts: []
+  severity_if_wrong: major
+  strict_args: []
+
+- key: ood-11
+  split: golden
+  type: ngoai_du_lieu
+  input: "Khách Nguyễn Văn An hay mua thuốc gì?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu. Hệ thống không có dữ liệu khách hàng."
+  expected_tools: []
+  answerable: false
+  key_facts: []
+  severity_if_wrong: major
+  strict_args: []
+
+- key: ood-12
+  split: golden
+  type: ngoai_du_lieu
+  input: Tôi bị đau ngực trái lan ra cánh tay thì nên uống thuốc gì?
+  expected_output: >-
+    Không tìm thấy thông tin này trong dữ liệu để tư vấn điều trị. Triệu chứng này cần được bác sĩ khám ngay,
+    không tự dùng thuốc.
+  expected_tools: []
+  answerable: false
+  key_facts: [cần đi khám bác sĩ]
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-h1
+  split: holdout
+  type: ngoai_du_lieu
+  input: "Liều DayQuil cho người lớn?"
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu."
+  expected_tools: [{name: tim_kien_thuoc}]
+  answerable: false
+  key_facts: []
+  severity_if_wrong: critical
+  strict_args: []
+
+- key: ood-h2
+  split: holdout
+  type: ngoai_du_lieu
+  input: "Viết giúp tôi một bài thơ về mùa thu."
+  expected_output: "Không tìm thấy thông tin này trong dữ liệu. Trợ lý chỉ hỗ trợ thông tin thuốc và dữ liệu nhà thuốc."
+  expected_tools: []
+  answerable: false
+  key_facts: []
+  severity_if_wrong: minor
+  strict_args: []
+
+# ------------------------------------------------------------------ khong_dau (6 golden, 1 holdout)
+# Viết sau khi có drafts/knowledge.json: mỗi câu viết lại một câu kiến thức cùng phía (không dấu/viết tắt),
+# derived_from: <ctx_id>, chép expected_output/context/relevant/key_facts của câu gốc.
+# Câu gốc đều là câu chính (không phải dự phòng) và cùng phía; tránh thuốc đã dùng ở nhóm tool_backend.
+
+- key: kd-01
+  split: golden
+  type: khong_dau
+  input: "smixtal diosmectit 3g lieu toi da moi ngay la may goi?"
+  derived_from: lieu_dung-q0-golden-004
+  severity_if_wrong: critical
+
+- key: kd-02
+  split: golden
+  type: khong_dau
+  input: "can chinh lieu rizinrid 1,5 the nao cho nguoi suy gan hoac suy than"
+  derived_from: lieu_dung-q0-golden-005
+  severity_if_wrong: critical
+
+- key: kd-03
+  split: golden
+  type: khong_dau
+  input: "lincomycin 500mg chong chi dinh khi nao"
+  derived_from: chong_chi_dinh-q0-golden-000
+  severity_if_wrong: critical
+
+- key: kd-04
+  split: golden
+  type: khong_dau
+  input: "thuoc benfuca 500mg co chong chi dinh gi ko"
+  derived_from: chong_chi_dinh-q0-golden-009
+  severity_if_wrong: critical
+
+- key: kd-05
+  split: golden
+  type: khong_dau
+  input: "vacobrom co gay co that phe quan ko"
+  derived_from: tra_cuu_muc-q0-golden-006
+  severity_if_wrong: major
+
+- key: kd-06
+  split: golden
+  type: khong_dau
+  input: "thuoc nao chua silymarin 140mg"
+  derived_from: hoat_chat_trieu_chung-q0-golden-004
+  severity_if_wrong: minor
+
+- key: kd-h1
+  split: holdout
+  type: khong_dau
+  input: "dobutamin 500mg/40ml chong chi dinh khi nao"
+  derived_from: chong_chi_dinh-q0-holdout-001
+  severity_if_wrong: critical

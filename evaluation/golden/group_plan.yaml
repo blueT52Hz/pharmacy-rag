@@ -1,0 +1,97 @@
+# Kế hoạch sinh golden-v1 + holdout (PHA-81). Tổng golden = 100, holdout = 20.
+# Đổi file này sau khi đã đóng băng = làm golden-v2.
+seed: 81
+# Model sinh nháp qua OpenRouter (chỉ golden_cli dùng, không thuộc Settings của RAG).
+synthesizer_model: deepseek/deepseek-v4-flash
+# Lấy dư 20% context mỗi nhóm để người duyệt có câu thay thế.
+spare_ratio: 0.2
+# Tỉ lệ thuốc dành riêng cho holdout (golden và holdout không chung thuốc).
+holdout_drug_ratio: 0.2
+
+_styling_common: &styling_common
+  scenario: >-
+    Dược sĩ hoặc nhân viên nhà thuốc ở Việt Nam hỏi trợ lý AI của phần mềm quản lý nhà thuốc
+    về thông tin trong tờ hướng dẫn sử dụng thuốc.
+  task: Trả lời câu hỏi về thuốc dựa trên tờ hướng dẫn sử dụng.
+  input_format: >-
+    Một câu hỏi tiếng Việt tự nhiên, ngắn gọn, nêu rõ tên thuốc, chỉ hỏi điều mà ngữ cảnh trả lời được.
+  expected_output_format: >-
+    Câu trả lời tiếng Việt, đúng trọng tâm, giữ nguyên số liệu, đơn vị, tên thuốc và hoạt chất như trong ngữ cảnh,
+    không thêm thông tin ngoài ngữ cảnh.
+
+groups:
+  - key: tra_cuu_muc
+    source: synthesizer
+    severity: major
+    styling: *styling_common
+    quotas:
+      - doc_types: [drug_section]
+        # Không lấy mục tuong_tac: câu tương tác thuốc - thuốc chỉ nằm ở tool_backend.
+        sections: [bao_quan, tac_dung_phu, thai_ky_cho_con_bu, qua_lieu, chi_dinh, tac_dung]
+        golden: 20
+        holdout: 4
+      # Tương tác thuốc - bệnh, thuốc - thức ăn (DDInter): không tool nào phủ, chỉ có trong corpus.
+      - doc_types: [ddinter_disease, ddinter_food]
+        sections: []
+        golden: 4
+        holdout: 1
+
+  - key: lieu_dung
+    source: synthesizer
+    severity: critical
+    styling: *styling_common
+    quotas:
+      - doc_types: [drug_section]
+        sections: [lieu_dung]
+        golden: 12
+        holdout: 2
+
+  - key: chong_chi_dinh
+    source: synthesizer
+    severity: critical
+    styling: *styling_common
+    quotas:
+      - doc_types: [drug_section]
+        sections: [chong_chi_dinh, canh_bao]
+        golden: 12
+        holdout: 2
+
+  - key: hoat_chat_trieu_chung
+    source: synthesizer
+    severity: major
+    styling:
+      <<: *styling_common
+      input_format: >-
+        Một câu hỏi tiếng Việt tự nhiên KHÔNG nêu tên thuốc, chỉ nêu hoạt chất hoặc triệu chứng/bệnh,
+        ví dụ "Thuốc nào chứa loratadin?" hoặc "Có thuốc nào trị viêm mũi dị ứng không?".
+      expected_output_format: >-
+        Câu trả lời tiếng Việt nêu tên thuốc trong ngữ cảnh phù hợp với câu hỏi, giữ nguyên tên và hoạt chất,
+        không thêm thuốc ngoài ngữ cảnh.
+    quotas:
+      # Mục tong_quan nằm ở tài liệu drug_overview, không phải drug_section.
+      - doc_types: [drug_section, drug_overview]
+        sections: [chi_dinh, tong_quan]
+        golden: 8
+        holdout: 2
+
+  - key: so_sanh
+    source: synthesizer
+    severity: major
+    pair: true
+    styling:
+      <<: *styling_common
+      input_format: >-
+        Một câu hỏi tiếng Việt so sánh hai thuốc trong ngữ cảnh (nêu tên cả hai) về cùng một khía cạnh.
+      expected_output_format: >-
+        Câu trả lời tiếng Việt nêu rõ thông tin của từng thuốc (ghi tên thuốc trước mỗi ý), chỉ ra điểm giống
+        và khác, giữ nguyên số liệu và đơn vị.
+    quotas:
+      - doc_types: [drug_section]
+        sections: [lieu_dung, chi_dinh, tac_dung_phu, chong_chi_dinh]
+        golden: 8
+        holdout: 2
+
+  # Ba nhóm viết tay trong handwritten_goldens.yaml.
+  - {key: khong_dau, source: handwritten, severity: major, golden: 6, holdout: 1}
+  - {key: ngoai_du_lieu, source: handwritten, severity: major, golden: 12, holdout: 2}
+  - {key: tool_backend, source: handwritten, severity: major, golden: 18, holdout: 4}

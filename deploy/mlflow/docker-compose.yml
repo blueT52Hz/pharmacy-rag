@@ -1,0 +1,112 @@
+# MLflow server cho eval pharmacy-rag (PHA-85). Compose project riêng, tách khỏi compose chính `pharmacy`.
+# Dùng Postgres (`postgres`) và MinIO (`minio`) có sẵn qua network `pharmacy_default`.
+# Chạy từ thư mục này, cần file .env bên cạnh (xem .env.example). Hướng dẫn: README.md.
+name: pharmacy-mlflow
+
+networks:
+  default:
+    name: pharmacy_default
+    external: true
+
+services:
+  mlflow:
+    build: .
+    restart: unless-stopped
+    # Đã đo trên VPS: tắt job execution thì ~355MiB (1 worker) tới ~550MiB (2 workers) lúc rảnh. 1536m chừa lề cho upload artifact.
+    mem_limit: 1536m
+    # Chỉ nghe loopback: nginx trên host là cổng vào duy nhất (có xác thực).
+    ports:
+      - "127.0.0.1:${MLFLOW_HOST_PORT:-5000}:5000"
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MLFLOW_S3_ACCESS_KEY:?Đặt MLFLOW_S3_ACCESS_KEY trong deploy/mlflow/.env}
+      AWS_SECRET_ACCESS_KEY: ${MLFLOW_S3_SECRET_KEY:?Đặt MLFLOW_S3_SECRET_KEY trong deploy/mlflow/.env}
+      # Chặn Host header lạ (chống DNS rebinding). Phải có domain thật (nginx chuyển tiếp Host)
+      # và localhost/127.0.0.1 (healthcheck). Thiếu thì bị 403 "Invalid Host header".
+      MLFLOW_SERVER_ALLOWED_HOSTS: ${MLFLOW_DOMAIN:?Đặt MLFLOW_DOMAIN trong deploy/mlflow/.env},localhost:*,127.0.0.1:*
+      # UI gửi POST kèm header Origin (cùng origin cũng có). Không khai báo origin này thì middleware CORS của MLflow
+      # trả 403 "Cross-origin request blocked" và UI không liệt kê được run. Runner Python không gửi Origin nên không bị.
+      MLFLOW_SERVER_CORS_ALLOWED_ORIGINS: https://${MLFLOW_DOMAIN}
+      # MLflow 3.18 mặc định bật job runner nền (huey, ~8 process x 240MB = ~1.5GiB RAM) cho scorer/optimizer GenAI.
+      # Eval offline của ta chỉ cần tracking + artifact, nên tắt: nếu không, vượt mem_limit và bị OOM-kill lặp lại.
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      # Truyền URI qua env (không đặt trong command) để mật khẩu không hiện ở `ps`.
+      # Phải ghi rõ `+psycopg2`: nếu chỉ `postgresql://`, SQLAlchemy (MLflow 3.18) chọn driver psycopg v3, mà image chỉ cài psycopg2-binary.
+      MLFLOW_BACKEND_STORE_URI: postgresql+psycopg2://mlflow:${MLFLOW_DB_PASSWORD:?Đặt MLFLOW_DB_PASSWORD trong deploy/mlflow/.env}@postgres:5432/mlflow
+    # --serve-artifacts: client đẩy artifact qua server, không cần khóa S3 ở máy chạy eval.
+    # --workers 2: mỗi worker uvicorn thêm ~190-250MB.
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "2"
+      - --serve-artifacts
+      - --artifacts-destination
+      - s3://mlflow-artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # --- Init một lần (profile `init`), chạy lại nhiều lần được. Không chạy khi `up` thường. ---
+  #   docker compose --profile init run --rm mlflow-db-init
+  #   docker compose --profile init run --rm mlflow-minio-init
+
+  # Tạo role + database `mlflow` trong Postgres có sẵn.
+  mlflow-db-init:
+    image: postgres:16-alpine
+    profiles: ["init"]
+    restart: "no"
+    volumes:
+      - ./init-mlflow-db.sql:/init-mlflow-db.sql:ro
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_SUPER_USER:?Đặt POSTGRES_SUPER_USER trong deploy/mlflow/.env}
+      PGPASSWORD: ${POSTGRES_SUPER_PASSWORD:?Đặt POSTGRES_SUPER_PASSWORD trong deploy/mlflow/.env}
+      MLFLOW_DB_PASSWORD: ${MLFLOW_DB_PASSWORD:?Đặt MLFLOW_DB_PASSWORD trong deploy/mlflow/.env}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        # Mật khẩu nằm trong URI kết nối: chỉ nhận chữ và số để URI không bị vỡ.
+        case "$$MLFLOW_DB_PASSWORD" in
+          *[!A-Za-z0-9]*) echo "MLFLOW_DB_PASSWORD chỉ được chứa chữ và số (A-Za-z0-9)" >&2; exit 1 ;;
+        esac
+        [ "$${#MLFLOW_DB_PASSWORD}" -ge 16 ] || { echo "MLFLOW_DB_PASSWORD cần >= 16 ký tự" >&2; exit 1; }
+        psql -d postgres -v ON_ERROR_STOP=1 -f /init-mlflow-db.sql
+        echo "Sẵn sàng: database mlflow"
+
+  # Tạo bucket riêng tư `mlflow-artifacts` + user MinIO quyền tối thiểu (theo mẫu `minio-init` của compose chính).
+  mlflow-minio-init:
+    image: ${MINIO_IMAGE:?Đặt MINIO_IMAGE trong deploy/mlflow/.env}
+    profiles: ["init"]
+    restart: "no"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        # `user add` trên tên đã có sẽ đổi mật khẩu user đó, nên access key phải khác root và khác key của app khác.
+        [ "$$MLFLOW_S3_ACCESS_KEY" != "$$MINIO_ROOT_USER" ] || { echo "MLFLOW_S3_ACCESS_KEY phải khác MINIO_ROOT_USER" >&2; exit 1; }
+        [ "$${#MLFLOW_S3_SECRET_KEY}" -ge 12 ] || { echo "MLFLOW_S3_SECRET_KEY cần >= 12 ký tự" >&2; exit 1; }
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing local/mlflow-artifacts
+        mc anonymous set none local/mlflow-artifacts
+        cat > /tmp/mlflow-artifacts.json <<POLICY
+        {"Version":"2012-10-17","Statement":[
+          {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject"],"Resource":["arn:aws:s3:::mlflow-artifacts/*"]},
+          {"Effect":"Allow","Action":["s3:ListBucket","s3:GetBucketLocation"],"Resource":["arn:aws:s3:::mlflow-artifacts"]}
+        ]}
+        POLICY
+        mc admin policy create local mlflow-artifacts-app /tmp/mlflow-artifacts.json
+        mc admin user add local "$$MLFLOW_S3_ACCESS_KEY" "$$MLFLOW_S3_SECRET_KEY"
+        mc admin policy attach local mlflow-artifacts-app --user "$$MLFLOW_S3_ACCESS_KEY" || echo "policy đã gắn từ lần chạy trước"
+        echo "Sẵn sàng: bucket mlflow-artifacts"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Đặt MINIO_ROOT_USER trong deploy/mlflow/.env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Đặt MINIO_ROOT_PASSWORD trong deploy/mlflow/.env}
+      MLFLOW_S3_ACCESS_KEY: ${MLFLOW_S3_ACCESS_KEY:?Đặt MLFLOW_S3_ACCESS_KEY trong deploy/mlflow/.env}
+      MLFLOW_S3_SECRET_KEY: ${MLFLOW_S3_SECRET_KEY:?Đặt MLFLOW_S3_SECRET_KEY trong deploy/mlflow/.env}

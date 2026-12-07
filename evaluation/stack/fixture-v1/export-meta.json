@@ -1,0 +1,22 @@
+{
+  "exportedAt": "2026-12-06T23:39:52+00:00",
+  "productionMigrationHead": "20261207100000_hdsd_ten_nguon",
+  "drugSetCount": 583,
+  "leafletSourceRegs": 583,
+  "unmatchedRegs": [],
+  "generatedLeafletRows": {
+    "drafts": 583,
+    "versions": 583,
+    "drugs": 583
+  },
+  "approxLineCounts": {
+    "national_units": 9,
+    "drugs": 583,
+    "drug_packagings": 600,
+    "national_drug_ddinter_mapping": 745,
+    "ddinter_drugs": 176,
+    "ddinter_interactions_final": 5051,
+    "drug_disease_interactions": 844,
+    "drug_food_interactions": 96
+  }
+}
