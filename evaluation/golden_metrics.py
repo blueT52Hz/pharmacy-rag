@@ -30,7 +30,7 @@ def _cases(pairs: list[tuple]) -> list[dict]:
 
 
 def compute_golden_metrics(answered: list[tuple], refused: list[tuple], score_fn: ScoreFn) -> dict:
-    """answered/refused: [(golden, CollectedAnswer)] của câu trả lời được / câu phải từ chối.
+    """answered/refused: [(golden, RunResult)] của câu trả lời được / câu phải từ chối.
 
     - retrieval_recall: trung bình tỉ lệ doc nhãn được truy xuất (chỉ câu có `relevant`).
     - key_facts_coverage (+ _critical): độ phủ ý bắt buộc ở câu trả lời được; _critical chỉ lấy câu severity critical.

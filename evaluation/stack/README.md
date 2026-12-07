@@ -76,6 +76,8 @@ Nạp qua `evaluation.golden_dataset.load_dataset` (kiểm sha256 và fixture). 
 
 Runner (`evaluation/eval_runner.py`) chạy từng golden qua vòng agent đủ 4 tool, in-process, trên backend + Qdrant của stack này. Nó đọc `evaluation/stack/.env`: `EVAL_BACKEND_PORT`, `EVAL_USERNAME`, `EVAL_PASSWORD`, `JWT_ACCESS_SECRET`, `RAG_INTERNAL_KEY`. Đăng nhập một lần, rồi tự ký vé tool cho từng câu (`evaluation/tool_ticket.py`). Mỗi câu thu: `actual_output`, `retrieval_context`, `tools_called` (tên + tham số + ok/lỗi), `usage`, latency, `error`.
 
+`run_eval`, `experiments.sweep` và `experiments.run_experiment` đều cần stack eval đã chạy (`run_eval` tự gọi `apply_rag_env` và đăng nhập backend eval).
+
 Chạy thử vài câu (cần stack đã `reset`; tốn một ít tiền LLM; dùng Python của `.venv`; không chấm judge):
 
 `.venv\Scripts\python.exe -m evaluation.smoke_run --ids g083,g084,g096,g097,g001`

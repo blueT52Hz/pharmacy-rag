@@ -61,8 +61,8 @@ def login_eval_user(base_url: str, username: str, password: str) -> tuple[str, s
     return str(user_id), str(sid)
 
 
-def sign_tool_ticket(jwt_access_secret: str, user_id: str, sid: str, ttl_s: int = 120) -> str:
-    """Vé HS256 như `AssistantToolTicketService.issue`."""
+def sign_tool_ticket(jwt_access_secret: str, user_id: str, sid: str, ttl_s: int = 180) -> str:
+    """Vé HS256 như `AssistantToolTicketService.issue`. 180s khớp CHAT_MAX_DURATION_MS của backend (rag-service.client.ts)."""
     now = int(time.time())
     header = {"alg": "HS256", "typ": "JWT"}
     payload = {"sub": user_id, "sid": sid, "aud": AUDIENCE, "jti": str(uuid.uuid4()), "iat": now, "exp": now + ttl_s}

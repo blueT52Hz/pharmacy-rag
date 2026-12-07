@@ -48,6 +48,9 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
 
 
 def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas") -> dict:
+    # Gọi ở đây (không chỉ ở main) để sweep/run_experiment cũng trỏ RAG vào stack eval; phải chạy trước khi
+    # `rag.config` được nạp (load_dataset -> kiểm fixture đã có thể nạp nó).
+    apply_rag_env()
     items = load_dataset(dataset_path)
     answerable = [i for i in items if _meta(i).get("answerable", True)]
     if not answerable:
@@ -55,22 +58,23 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
         return {"empty": True, "scores": {}, "refusal_rate": None, "passed": False, "failures": [EMPTY_MESSAGE]}
 
     # Chỉ dựng pipeline (Qdrant + embedding) và đăng nhập backend eval khi chắc chắn có việc để làm.
-    # Import `rag.*` trễ: `apply_rag_env` (gọi ở main) phải đặt biến môi trường trước khi `rag.config` được nạp.
     from evaluation.eval_runner import EvalRunner
     from evaluation.tool_ticket import TicketSource
     from rag.corpus.qdrant_corpus_store import create_client
     from rag.retrieval.rag_pipeline import RagPipeline
     from rag.retrieval.text_embedder import TextEmbedder
-    runner = EvalRunner(RagPipeline(create_client(), TextEmbedder(), settings), settings, TicketSource.from_stack_env())
+    tickets = TicketSource.from_stack_env()  # đăng nhập trước khi nạp model embedding: sai mật khẩu báo lỗi ngay
+    runner = EvalRunner(RagPipeline(create_client(), TextEmbedder(), settings), settings, tickets)
 
     results = [(item, runner.run(item)) for item in items]
     errors = [(i, r) for i, r in results if r.error]
     ok = [(i, r) for i, r in results if not r.error]  # câu lỗi (LLM/tool) không vào điểm; số lượng ở counts.errors
     answered = [(i, r) for i, r in ok if _meta(i).get("answerable", True)]
     refused = [(i, r) for i, r in ok if not _meta(i).get("answerable", True)]
-    # Metric RAG dựa trên context chỉ nhận câu có ngữ cảnh truy xuất (câu tool_backend không có).
+    # Metric RAG dựa trên context nhận mọi câu kiến thức (kể cả câu model không truy xuất: ngữ cảnh rỗng phải kéo điểm
+    # xuống, không được biến mất khỏi mẫu); câu tool_backend không vào (đáp án là tồn kho/tương tác, không phải tờ HDSD).
     samples = [{"question": i.input, "answer": r.actual_output, "contexts": r.retrieval_context,
-                "ground_truth": i.expected_output or ""} for i, r in answered if r.retrieval_context]
+                "ground_truth": i.expected_output or ""} for i, r in answered if _meta(i).get("type") != "tool_backend"]
     refusal = refusal_rate([r.actual_output for _, r in refused]) if refused else None  # chỉ tìm cụm từ chối
 
     effective = repr(settings)
@@ -79,13 +83,14 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
     scorers = {"ragas": score_ragas, "deepeval": score_deepeval}
     chosen = list(scorers) if framework == "both" else [framework]
     scores: dict[str, dict[str, float]] = {}
-    for name in chosen:
+    no_samples = [] if samples else ["không có câu nào để chấm bằng metric RAG (mọi câu lỗi hoặc dataset toàn tool_backend)"]
+    for name in chosen if samples else []:  # scorer ném lỗi khi mẫu rỗng: bỏ qua, không làm mất cả lượt chạy
         scores[name] = cached(settings.evaluation.cache_dir, [questions, effective, name],
                               lambda scorer=scorers[name]: scorer(samples, settings))
     golden = compute_golden_metrics(answered, refused, _key_facts_scorer(settings, effective))
     golden["counts"].update(total=len(items), errors=len(errors), scored_by_content_metrics=len(samples))
     thresholds = yaml.safe_load(THRESHOLDS_PATH.read_text(encoding="utf-8")) or {}
-    failures = [f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds)]
+    failures = [*no_samples, *(f"{fw}: {f}" for fw, s in scores.items() for f in _check(s, None, thresholds))]
     failures += _check({}, refusal, thresholds)
     failures += _check({k: v for k, v in golden.items() if isinstance(v, float)}, None,
                        {"metrics": thresholds.get("golden_metrics")})
@@ -112,7 +117,6 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--framework", choices=["ragas", "deepeval", "both"], default="ragas")
     args = parser.parse_args()
-    apply_rag_env()  # trỏ RAG vào Qdrant + backend của stack eval; phải chạy trước mọi import `rag.config`
     settings = load_settings(args.config)
     result = run_eval(settings, args.dataset or Path(settings.evaluation.dataset), args.out, args.framework)
     if result.get("empty"):

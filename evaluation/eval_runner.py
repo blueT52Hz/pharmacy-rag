@@ -19,6 +19,7 @@ from rag.settings.settings_models import Settings
 
 ALL_TOOLS = (KNOWLEDGE_TOOL, PRODUCT_TOOL, STOCK_TOOL, INTERACTION_TOOL)
 ERROR_MAX_CHARS = 500
+SESSION_EXPIRED = "Phiên làm việc đã hết hạn"  # câu BackendToolClient trả khi backend từ chối vé (HTTP 401)
 
 
 @dataclass
@@ -67,6 +68,10 @@ class EvalRunner:
             result.error = f"{type(exc).__name__}: {exc}"[:ERROR_MAX_CHARS]
         result.latency_s = time.perf_counter() - started
         result.tools_called = executor.calls
+        # Phiên eval bị thu hồi/hết hạn giữa chừng (vd có người đăng nhập tài khoản eval): tool trả 401 chỉ là
+        # `ok: False` nên phải đánh dấu lỗi, kẻo câu bị chấm như thể hệ thống trả lời sai.
+        if not result.error and any(c.get("error") == SESSION_EXPIRED for c in executor.calls):
+            result.error = "Phiên tài khoản eval hết hạn hoặc bị thu hồi khi gọi tool (xem tools_called)"
         if turn is not None:
             result.retrieval_context = [chunk.text for chunk in turn.sources]
             result.doc_ids = list(dict.fromkeys(chunk.doc_id for chunk in turn.sources))

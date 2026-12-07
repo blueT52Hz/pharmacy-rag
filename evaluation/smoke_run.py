@@ -43,7 +43,8 @@ def main() -> None:
     if missing:
         raise SystemExit(f"Không có id trong dataset: {', '.join(missing)}")
 
-    runner = EvalRunner(RagPipeline(create_client(), TextEmbedder(), settings), settings, TicketSource.from_stack_env())
+    tickets = TicketSource.from_stack_env()  # đăng nhập trước khi nạp model embedding: sai mật khẩu báo lỗi ngay
+    runner = EvalRunner(RagPipeline(create_client(), TextEmbedder(), settings), settings, tickets)
     saved = {}
     for golden_id in wanted:
         result = runner.run(by_id[golden_id])
