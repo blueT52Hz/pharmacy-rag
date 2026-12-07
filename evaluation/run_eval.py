@@ -92,8 +92,11 @@ def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep:
 
     results = holder.setdefault("results", [])
     for item in items:
-        with session.trace_item(item) if session else nullcontext():  # span gốc: một trace mỗi câu
-            results.append((item, runner.run(item)))
+        with session.trace_item(item) if session else nullcontext() as trace:  # span gốc: một trace mỗi câu
+            run = runner.run(item)
+            if trace is not None:
+                trace.output = run.actual_output
+            results.append((item, run))
     errors = [(i, r) for i, r in results if r.error]
     ok = [(i, r) for i, r in results if not r.error]  # câu lỗi (LLM/tool) không vào điểm; số lượng ở counts.errors
     answered = [(i, r) for i, r in ok if _meta(i).get("answerable", True)]

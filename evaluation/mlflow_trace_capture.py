@@ -22,6 +22,7 @@ class ItemTrace:
 
     def __init__(self) -> None:
         self.trace_id: str | None = None
+        self.output: str | None = None  # người gọi đặt câu trả lời cuối để ghi vào outputs của span gốc
 
 
 def set_capture_dir(path: Path | None) -> None:
@@ -132,6 +133,11 @@ def item_trace(golden_id: str, question: str, kind: str = "item"):
             pass
         raise
     else:
+        try:
+            if holder.output is not None:  # câu trả lời cuối: root span có outputs để xem nhanh trong UI
+                span.set_outputs({"answer": holder.output})
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Không đặt được outputs cho span gốc: %s", type(exc).__name__)
         try:
             span_cm.__exit__(None, None, None)
         except Exception as exc:  # noqa: BLE001

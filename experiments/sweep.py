@@ -88,7 +88,9 @@ def run_sweep(grid_path: Path, dataset_path: Path | None = None) -> list[dict]:
             results.append({"overrides": override, "scores": result["scores"],
                             "refusal_rate": result["refusal_rate"], "passed": result["passed"]})
     except BaseException:  # lỗi/Ctrl+C giữa lưới: chốt run cha là aborted với các cấu hình đã xong, không để RUNNING mãi
-        if parent:
+        if parent and not results:
+            parent.discard()  # chưa cấu hình nào xong (vd sai dataset): không để lại run cha rỗng trên server
+        elif parent:
             parent.finish({"passed": None}, [], dataset_path or Path(base.evaluation.dataset), status="aborted",
                           items=[{"overrides": r["overrides"], "scores": r["scores"]} for r in results])
         raise
