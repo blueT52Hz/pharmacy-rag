@@ -49,6 +49,11 @@ def apply_rag_env() -> None:
     os.environ["QDRANT_API_KEY"] = ""
     os.environ["QDRANT_ALIAS"] = "drug_corpus"
     os.environ["QDRANT_META_COLLECTION"] = "corpus_meta"
+    # Runner eval gọi tool backend của stack eval (BackendToolClient đọc hai biến này lúc import rag.config).
+    if not env.get("RAG_INTERNAL_KEY"):
+        raise SystemExit("Thiếu RAG_INTERNAL_KEY trong evaluation/stack/.env")
+    os.environ["BACKEND_INTERNAL_URL"] = f"http://127.0.0.1:{env.get('EVAL_BACKEND_PORT', '3890')}"
+    os.environ["RAG_INTERNAL_KEY"] = env["RAG_INTERNAL_KEY"]
 
 
 def compose(
