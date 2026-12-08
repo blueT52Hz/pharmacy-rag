@@ -1,0 +1,62 @@
+# Cau hinh cua dot chay baseline: run baseline-v1-20261208 tren golden-v1 (100 cau).
+# Chay: 2026-12-08 02:49 den 03:13 (GMT+7). MLflow experiment pharmacy-rag-eval, run 9d49d2e9de044aa0bf699dc99003b4dc.
+# File nay ghi ro MOI gia tri (khong chi phan ghi de) de sua truc tiep roi chay lai:
+#   .\.venv\Scripts\python.exe -m evaluation.stack.eval_stack_cli reset
+#   .\.venv\Scripts\python.exe -m evaluation.run_eval --config configs\experiments\baseline-v1-20261208.yaml --metric-mode evaluate --run-name <ten-moi> --out evaluation\.cache\<ten-moi>.json
+# Khong co khoa `index` (chi muc co dinh trong base.yaml: e5-small, chunk 800, overlap 1 cau, bm25 k1 1.2 b 0.75).
+# Tuy chon dong lenh khong nam trong YAML nay: --metric-mode evaluate, --consistency-runs, --ids, --no-deep, --no-mlflow.
+# Chay voi --config thi bo qua env cu (TOP_K, LLM_MODEL...), nen ket qua tai lap duoc.
+name: baseline-v1-20261208
+
+# Truy xuat: hybrid dense + BM25 tren Qdrant.
+retrieval:
+  top_k: 6
+  prefetch_limit: 30
+  detect_top_k: 10
+  max_detected_drugs: 3
+  min_drug_name_length: 4
+  prepend_overview: true
+  reranker:
+    enabled: false
+    model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+    candidates: 20
+    top_n: 6
+
+# Viet lai cau hoi truoc khi truy xuat (dang tat).
+query_rewrite:
+  enabled: false
+  model: null
+  prompt_file: query_rewrite.txt
+
+# Model RAG sinh cau tra loi (OpenRouter).
+generation:
+  model: deepseek/deepseek-v4-flash
+  temperature: 0.2
+  max_tokens: null
+  max_tool_calls: 4
+  history_max_chars: 12000
+  enabled_tools:
+    - tim_kien_thuoc
+    - tim_san_pham
+    - xem_ton_kho
+    - kiem_tra_tuong_tac
+
+prompts:
+  dir: prompts
+  system_prompt_file: system_prompt.txt
+  tool_descriptions_file: tool_descriptions.yaml
+
+# Danh gia: judge phai khac model sinh (judge_guard chan neu trung).
+evaluation:
+  judge_model: google/gemini-3.1-flash-lite
+  judge_temperature: 0
+  consistency_runs: 3
+  consistency_subset_size: 20
+  dataset: evaluation/datasets/golden-v1.json
+  holdout_dataset: evaluation/datasets/holdout-v1.json
+  metrics:
+    faithfulness: 1.0
+    answer_relevancy: 1.0
+    context_precision: 1.0
+    context_recall: 1.0
+  cache_dir: evaluation/.cache

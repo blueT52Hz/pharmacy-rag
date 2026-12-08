@@ -32,21 +32,30 @@ def _case_fingerprint(case) -> str:
     return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
-def _judge_scores(case, kind: str, judge, settings: Settings, label: str) -> dict[str, MetricScore]:
+def _cache_key_fn(settings: Settings) -> Callable:
+    """Khóa cache điểm judge (dùng chung cho chế độ measure và evaluate)."""
     evaluation = settings.evaluation
-    fingerprint = _case_fingerprint(case)
     salt = cache_salt()
-    scores: dict[str, MetricScore] = {}
-    for name, make in metric_makers(kind, judge, case).items():
-        key = [fingerprint, evaluation.judge_model, str(evaluation.judge_temperature), name, str(METRIC_VERSION[name]), salt]
-        raw = cached(evaluation.cache_dir, key, lambda make=make, name=name: measure_isolated(
-            make, case, label=f"{label}/{name}").to_dict(), keep=lambda result: result.get("error") is None)
-        scores[name] = MetricScore(**raw)
+    return lambda case, name: [_case_fingerprint(case), evaluation.judge_model, str(evaluation.judge_temperature),
+                               name, str(METRIC_VERSION[name]), salt]
+
+
+def _zero_without_context(scores: dict[str, MetricScore], kind: str, case) -> dict[str, MetricScore]:
     if kind in ("knowledge", "dose") and not case.retrieval_context:
         # Không truy xuất được thì không có căn cứ: tính 0.0 (không để biến mất khỏi mẫu làm điểm cao giả).
         for name in RETRIEVAL_DEPENDENT:
             scores[name] = MetricScore(score=0.0, reason="Không truy xuất được ngữ cảnh nào để làm căn cứ")
     return scores
+
+
+def _judge_scores(case, kind: str, judge, settings: Settings, label: str) -> dict[str, MetricScore]:
+    key_fn = _cache_key_fn(settings)
+    scores: dict[str, MetricScore] = {}
+    for name, make in metric_makers(kind, judge, case).items():
+        raw = cached(settings.evaluation.cache_dir, key_fn(case, name), lambda make=make, name=name: measure_isolated(
+            make, case, label=f"{label}/{name}").to_dict(), keep=lambda result: result.get("error") is None)
+        scores[name] = MetricScore(**raw)
+    return _zero_without_context(scores, kind, case)
 
 
 def _code_scores(golden, result: RunResult, kind: str) -> dict[str, MetricScore]:
@@ -69,18 +78,34 @@ def _code_scores(golden, result: RunResult, kind: str) -> dict[str, MetricScore]
     return scores
 
 
-def score_items(pairs: list[tuple], settings: Settings, key_facts_fn: KeyFactsFn) -> dict:
-    """pairs: [(Golden, RunResult)]. Trả {metrics_by_item, metrics_summary, skipped_runner_errors}."""
+METRIC_MODES = ("measure", "evaluate")
+
+
+def score_items(pairs: list[tuple], settings: Settings, key_facts_fn: KeyFactsFn, mode: str = "measure") -> dict:
+    """pairs: [(Golden, RunResult)]. Trả {metrics_by_item, metrics_summary, skipped_runner_errors}.
+
+    mode `measure`: chấm tuần tự từng (câu, metric). mode `evaluate`: gom nhóm và chạy song song qua
+    `deepeval.evaluate()` (xem deepeval_evaluate_mode). Cả hai dùng chung cache và cho cùng cấu trúc kết quả.
+    """
+    if mode not in METRIC_MODES:
+        raise ValueError(f"metric mode không hợp lệ: {mode!r} (chọn một trong {METRIC_MODES})")
     from evaluation.deepeval_scorer import _judge_class
 
     judge = _judge_class()(settings.evaluation.judge_model, settings.evaluation.judge_temperature)
     ok = [(g, r) for g, r in pairs if not r.error]
+    cases = [(str((g.additional_metadata or {}).get("id") or f"item-{n}"), metric_kind(g), to_test_case(g, r))
+             for n, (g, r) in enumerate(ok)]
+    precomputed = {}
+    if mode == "evaluate":
+        from evaluation.deepeval_evaluate_mode import evaluate_judge_scores
+
+        precomputed = evaluate_judge_scores(cases, judge, settings, _cache_key_fn(settings))
     items: list[dict] = []
-    for golden, result in ok:
+    for (golden, result), (label, kind, case) in zip(ok, cases):
         meta = golden.additional_metadata or {}
-        case = to_test_case(golden, result)
-        kind = metric_kind(golden)
-        scores = {**_judge_scores(case, kind, judge, settings, str(meta.get("id"))), **_code_scores(golden, result, kind)}
+        judged = (_zero_without_context(precomputed[label], kind, case) if mode == "evaluate"
+                  else _judge_scores(case, kind, judge, settings, label))
+        scores = {**judged, **_code_scores(golden, result, kind)}
         items.append({"id": meta.get("id"), "type": meta.get("type"), "kind": kind, "scores": scores})
 
     # Độ phủ key_facts chấm một lượt cho cả lô (key_facts_scorer có retry và cache riêng).

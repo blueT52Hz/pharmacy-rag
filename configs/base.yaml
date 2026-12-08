@@ -51,9 +51,11 @@ prompts:
   system_prompt_file: system_prompt.txt
   tool_descriptions_file: tool_descriptions.yaml
 
-# Danh gia (RAGAS/DeepEval). metrics: ten metric -> trong so xep hang.
+# Danh gia (DeepEval). metrics: ten metric -> trong so xep hang.
 evaluation:
-  # Judge phai khac model sinh (evaluation.judge_guard chan neu trung). Tam thoi dung gemini flash lite.
+  # Judge phai khac model sinh (evaluation.judge_guard chan neu trung). Da do ngay 2026-12-08 voi prompt cham that
+  # (~3k token): gemini-3.1-flash-lite p95 6s, 0 timeout; deepseek-v4-flash-0731 p95 39-55s va timeout ~10%
+  # (suy luan 2-3k token, OpenRouter luan chuyen nhieu provider), nen khong dung deepseek lam judge.
   judge_model: google/gemini-3.1-flash-lite
   judge_temperature: 0
   # Consistency: chay lai moi cau trong tap con N lan (runs <= 1 thi tat), tap con chon xac dinh theo nhom cau.
