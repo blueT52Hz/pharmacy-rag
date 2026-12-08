@@ -13,6 +13,7 @@ SECTION_LABELS: dict[str, str] = {
     "qua_lieu": "Quá liều",
     "bao_quan": "Bảo quản",
     "han_dung": "Hạn dùng",
+    "hdsd_goc": "HDSD gốc",
     "tuong_tac_thuoc": "Tương tác thuốc",
     "tuong_tac_chua_ro": "Tương tác thuốc chưa rõ mức độ",
     "tuong_tac_benh": "Tương tác với bệnh",
