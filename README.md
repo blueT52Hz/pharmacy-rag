@@ -62,8 +62,8 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 - Prompt nằm ở `prompts/` (`system_prompt.txt`, `tool_descriptions.yaml`, `query_rewrite.txt`), đường dẫn khai báo trong nhóm `prompts` của YAML.
 - Ưu tiên: ở production, env cũ (`TOP_K`, `LLM_MODEL`, `LLM_TEMPERATURE`, `PREFETCH_LIMIT`, `DETECT_TOP_K`, `MAX_DETECTED_DRUGS`) ghi đè YAML. Khi chạy với file experiment, experiment thắng env cho các khóa này. Env của khóa `index` luôn áp dụng.
 - Chạy một experiment: `python -m experiments.run_experiment configs/experiments/exp_002.yaml` (kết quả ở `experiments/results/<name>.json`). Quét lưới: `python -m experiments.sweep experiments/sweep-grid-example.yaml`. Đánh giá trực tiếp: `python -m evaluation.run_eval --config <yaml>`.
-- `APP_ENV` phải là `development` hoặc `production` (không đặt = `production`); khóa gốc lạ trong `configs/*.yaml` là lỗi. Mã thoát của `run_experiment`/`run_eval`: 0 đạt ngưỡng, 1 không đạt ngưỡng, 2 không có dữ liệu. Cờ `--dataset <file>` có ở cả hai lệnh (và `sweep`); `--framework ragas|deepeval|both` chỉ có ở `run_eval`.
-- Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (ragas, deepeval; không có trong image Docker).
+- `APP_ENV` phải là `development` hoặc `production` (không đặt = `production`); khóa gốc lạ trong `configs/*.yaml` là lỗi. Mã thoát của `run_experiment`/`run_eval`: 0 đạt ngưỡng, 1 không đạt ngưỡng, 2 không có dữ liệu. Cờ `--dataset <file>` có ở cả hai lệnh (và `sweep`); `--framework deepeval|none` và `--metric-mode measure|evaluate` (chấm tuần tự hay song song qua `deepeval.evaluate()`) chỉ có ở `run_eval`.
+- Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (deepeval, mlflow-skinny; không có trong image Docker).
 - Hiện chưa có bộ dữ liệu vàng (`evaluation/datasets/`) và khung đánh giá chưa được chạy lần nào. Dataset rỗng hoặc không có câu `answerable: true` thì lệnh thoát mã 2 với thông báo rõ.
 
 ## MLflow cho eval

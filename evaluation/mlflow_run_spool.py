@@ -97,7 +97,7 @@ def build_metrics(result: dict, ts_ms: int) -> list[dict]:
     for type_name, cells in (summary.get("by_type") or {}).items():
         for name, cell in cells.items():
             flat[f"type/{type_name}/{name}"] = _number(cell.get("mean"))
-    for section, prefix in (("nonfunctional", "nonfunc"), ("consistency", "consistency")):
+    for section, prefix in (("nonfunctional", "nonfunc"), ("consistency", "consistency"), ("judge_usage", "judge")):
         for name, value in (result.get(section) or {}).items():
             flat[f"{prefix}/{name}"] = _number(value)
     for name, value in (result.get("golden_metrics") or {}).items():

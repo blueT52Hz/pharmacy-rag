@@ -11,7 +11,7 @@ from evaluation.golden_dataset import load_dataset
 from evaluation.golden_metrics import compute_golden_metrics
 from evaluation.judge_guard import assert_judge_differs
 from evaluation.key_facts_cached_scorer import _key_facts_scorer  # noqa: F401 (re-export cho smoke_run)
-from evaluation.metrics import refusal_rate, score_deepeval, score_ragas
+from evaluation.metrics import refusal_rate, score_deepeval
 from evaluation.result_cache import cached
 from evaluation.stack.stack_env import apply_rag_env
 from rag.settings.settings_models import Settings
@@ -37,8 +37,10 @@ def _check(scores: dict[str, float], refusal: float | None, thresholds: dict) ->
 
 
 def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep: bool, session, holder: dict,
-                   ids: list[str] | None = None) -> dict:
+                   ids: list[str] | None = None, metric_mode: str = "measure") -> dict:
     """Thân của run_eval. `holder["results"]` được điền dần để khi bị ngắt, phiên MLflow vẫn ghi được phần đã có."""
+    from evaluation import judge_usage_meter
+    judge_usage_meter.reset()  # đếm token/tiền judge của riêng lượt này
     items = load_dataset(dataset_path)
     if ids:  # chạy thử một vài câu theo id (vd g083,g001)
         items = [i for i in items if _meta(i).get("id") in ids]
@@ -76,8 +78,12 @@ def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep:
     effective = repr(settings)
     # Khóa cache gồm cả đáp án chuẩn, câu trả lời và ngữ cảnh: đổi tham chiếu hoặc corpus thì không dùng điểm cũ.
     questions = hashlib.sha256(json.dumps(samples, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
-    scorers = {"ragas": score_ragas, "deepeval": score_deepeval}
-    chosen = [] if framework == "none" else list(scorers) if framework == "both" else [framework]
+    scorers = {"deepeval": score_deepeval}
+    if framework is None:
+        # Mặc định: chạy `deep` thì bộ metric theo loại câu đã chấm 4 metric RAG này (tránh chấm trùng, điểm vào
+        # `metrics_summary` và vẫn được áp ngưỡng); không `deep` (sweep) thì cần đường nhẹ này để xếp hạng.
+        framework = "none" if deep else "deepeval"
+    chosen = [] if framework == "none" else [framework]
     scores: dict[str, dict[str, float]] = {}
     no_samples = ["không có câu nào để chấm bằng metric RAG (mọi câu lỗi hoặc dataset toàn tool_backend)"] \
         if chosen and not samples else []
@@ -96,7 +102,7 @@ def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep:
         # Tiền runner đã chi: lỗi bất ngờ ở bước chấm/Consistency không được làm mất cả kết quả, chỉ ghi vào failures.
         try:
             from evaluation.deepeval_metric_runner import score_items
-            metrics = score_items(results, settings, key_facts_fn)
+            metrics = score_items(results, settings, key_facts_fn, mode=metric_mode)
         except Exception as exc:
             extra_failures.append(f"bộ metric DeepEval lỗi: {type(exc).__name__}: {str(exc)[:200]}")
         try:
@@ -128,14 +134,17 @@ def _run_eval_core(settings: Settings, dataset_path: Path, framework: str, deep:
               "gating_enabled": gated, "failures": failures, "items": per_item,
               "metrics_by_item": metrics["metrics_by_item"], "metrics_summary": metrics["metrics_summary"],
               "nonfunctional": nonfunctional_summary([r for _, r in results]), "consistency": consistency,
+              "judge_usage": judge_usage_meter.snapshot(),
               "settings": dataclasses.asdict(settings)}
     return result
 
 
-def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str = "ragas",
+def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = None, framework: str | None = None,
              deep: bool = True, run_name: str | None = None, parent_key: str | None = None,
-             use_mlflow: bool = True, ids: list[str] | None = None) -> dict:
+             use_mlflow: bool = True, ids: list[str] | None = None, metric_mode: str = "measure") -> dict:
     """`deep=False` bỏ bộ metric DeepEval theo loại câu và Consistency (sweep chỉ cần đường chấm cũ để xếp hạng).
+
+    `metric_mode`: `measure` chấm tuần tự từng (câu, metric); `evaluate` chạy song song qua `deepeval.evaluate()`.
 
     Có MLFLOW_TRACKING_URI thì mỗi lượt là một MLflow run (xem mlflow_session); `use_mlflow=False` tắt hẳn.
     """
@@ -149,7 +158,7 @@ def run_eval(settings: Settings, dataset_path: Path, out_path: Path | None = Non
         session = MlflowSession.open(run_name or "eval", settings, parent_key=parent_key)
     holder: dict = {}
     try:
-        result = _run_eval_core(settings, dataset_path, framework, deep, session, holder, ids)
+        result = _run_eval_core(settings, dataset_path, framework, deep, session, holder, ids, metric_mode)
     except BaseException:  # kể cả Ctrl+C: giữ lại trace và phần kết quả đã có
         if session:
             if holder.get("results"):

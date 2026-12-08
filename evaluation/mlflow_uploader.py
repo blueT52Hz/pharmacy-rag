@@ -163,7 +163,9 @@ def upload_spool(spool_dir: Path, breaker: CircuitBreaker, experiment: str = DEF
         def artifacts() -> None:
             for name in ("items.json", "report.json"):
                 if (spool_dir / name).exists():
-                    client.log_dict(rid, json.loads((spool_dir / name).read_text(encoding="utf-8")), name)
+                    # Tải nguyên file: `log_dict` ghi lại bằng json.dump mặc định (ensure_ascii=True) nên tiếng Việt
+                    # thành \uXXXX khó đọc trên UI; file spool đã là UTF-8 giữ nguyên dấu.
+                    client.log_artifact(rid, str(spool_dir / name))
 
         _step(state, spool_dir, breaker, "artifacts", artifacts)
         traces_done = _upload_traces(client, spool_dir, state, breaker)
