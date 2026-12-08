@@ -1,12 +1,7 @@
-"""Chấm điểm: RAGAS, DeepEval và tỉ lệ từ chối. Samples: dict {question, answer, contexts, ground_truth}."""
+"""Chấm điểm: DeepEval và tỉ lệ từ chối. Samples: dict {question, answer, contexts, ground_truth}."""
 from rag.settings.settings_models import Settings
 
 REFUSAL_PHRASE = "Không tìm thấy thông tin này trong dữ liệu"
-
-
-def score_ragas(samples: list[dict], settings: Settings) -> dict[str, float]:
-    from evaluation.ragas_scorer import ragas_scores
-    return ragas_scores(samples, settings)
 
 
 def score_deepeval(samples: list[dict], settings: Settings) -> dict[str, float]:
