@@ -6,6 +6,7 @@ KNOWLEDGE_TOOL = "tim_kien_thuoc"
 PRODUCT_TOOL = "tim_san_pham"
 STOCK_TOOL = "xem_ton_kho"
 INTERACTION_TOOL = "kiem_tra_tuong_tac"
+CUSTOMER_TOOL = "xem_ho_so_khach"
 
 COMMAND_TOOL = {
     "tim-thuoc": KNOWLEDGE_TOOL,
@@ -19,6 +20,7 @@ TOOL_LABELS = {
     PRODUCT_TOOL: "Đang tìm sản phẩm...",
     STOCK_TOOL: "Đang xem tồn kho...",
     INTERACTION_TOOL: "Đang kiểm tra tương tác...",
+    CUSTOMER_TOOL: "Đang xem hồ sơ khách...",
 }
 
 
@@ -41,17 +43,24 @@ def _tool(name: str, descriptions: dict, properties: dict, required: list[str]) 
 _ID_LIST = {"type": "array", "items": {"type": "string"}}
 
 
-def build_tools(settings: Settings) -> list[dict]:
-    """Danh sách tool gửi cho model, chỉ gồm các tool trong generation.enabled_tools (giữ thứ tự khai báo)."""
+def build_tools(settings: Settings, context: dict) -> list[dict]:
+    """Danh sách tool gửi cho model, chỉ gồm các tool trong generation.enabled_tools (giữ thứ tự khai báo).
+
+    Tool hồ sơ khách chỉ đưa cho model khi lượt này có khách được @ (backend đã kiểm quyền xem)."""
     d = load_tool_descriptions(settings)
     all_tools = [
         _tool(KNOWLEDGE_TOOL, d, {"cau_truy_van": {"type": "string"}, "product_ids": _ID_LIST}, ["cau_truy_van"]),
         _tool(PRODUCT_TOOL, d, {"tu_khoa": {"type": "string"}}, ["tu_khoa"]),
         _tool(STOCK_TOOL, d, {"product_id": {"type": "string"}}, ["product_id"]),
         _tool(INTERACTION_TOOL, d, {"product_ids": _ID_LIST}, ["product_ids"]),
+        _tool(CUSTOMER_TOOL, d, {}, []),
     ]
     enabled = set(settings.generation.enabled_tools)
-    return [t for t in all_tools if t["function"]["name"] in enabled]
+    has_customer = bool(context.get("customer"))
+    return [
+        t for t in all_tools
+        if t["function"]["name"] in enabled and (has_customer or t["function"]["name"] != CUSTOMER_TOOL)
+    ]
 
 
 def _ids(products: list[dict]) -> list[str]:

@@ -44,6 +44,7 @@ generation:
     - tim_san_pham
     - xem_ton_kho
     - kiem_tra_tuong_tac
+    - xem_ho_so_khach
 
 # File prompt, tinh tu thu muc prompts.dir.
 prompts:

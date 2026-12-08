@@ -64,10 +64,23 @@ class ContextProduct(BaseModel):
     drugId: str | None = Field(default=None, max_length=64)
 
 
+class ContextCartLine(ContextProduct):
+    """Dòng giỏ POS kèm nhãn "Mua cho" (Bản thân, Mẹ...); None = chưa gán."""
+    forWhom: str | None = Field(default=None, max_length=50)
+
+
+class CustomerRef(BaseModel):
+    """Khách được @ ở lượt này: chỉ có mã khách. Tên, SĐT, id khách không sang RAG."""
+    code: str = Field(max_length=20)
+
+
 class ChatContext(BaseModel):
     mentions: list[ContextProduct] = Field(default_factory=list, max_length=50)
     earlierMentions: list[ContextProduct] = Field(default_factory=list, max_length=50)
-    cart: list[ContextProduct] = Field(default_factory=list, max_length=50)
+    cart: list[ContextCartLine] = Field(default_factory=list, max_length=50)
+    customer: CustomerRef | None = None
+    # Backend có nhận khách nhưng người hỏi không được xem hồ sơ sức khỏe khách đó.
+    customerDenied: bool = False
 
 
 class ChatRequest(BaseModel):
