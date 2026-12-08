@@ -8,7 +8,7 @@ from rag.chat.chat_turn_context import ChatTurnContext
 from rag.chat.openrouter_llm_client import ToolCall
 from rag.retrieval.rag_pipeline import CorpusNotReady, RagPipeline
 from rag.corpus.section_labels import section_label
-from rag.chat.tool_definitions import INTERACTION_TOOL, KNOWLEDGE_TOOL, PRODUCT_TOOL, STOCK_TOOL
+from rag.chat.tool_definitions import CUSTOMER_TOOL, INTERACTION_TOOL, KNOWLEDGE_TOOL, PRODUCT_TOOL, STOCK_TOOL
 
 logger = logging.getLogger("pharmacy-rag.tools")
 
@@ -60,6 +60,8 @@ class ToolExecutor:
                 if len(product_ids) < 2:
                     return _failed("Cần ít nhất 2 sản phẩm để kiểm tra tương tác")
                 return self._backend("kiem-tra-tuong-tac", {"productIds": product_ids[:20]}, turn)
+            if call.name == CUSTOMER_TOOL:
+                return self._customer_profile(turn)
             return _failed("Công cụ không tồn tại")
         except ValueError:  # gồm cả JSON hỏng
             return _failed(_BAD_ARGUMENTS)
@@ -70,6 +72,18 @@ class ToolExecutor:
     def _backend(self, path: str, body: dict, turn: ChatTurnContext) -> ToolOutcome:
         result = BackendToolClient(turn.ticket).call(path, body)
         return ToolOutcome(json.dumps(result, ensure_ascii=False), result)
+
+    def _customer_profile(self, turn: ChatTurnContext) -> ToolOutcome:
+        """Hồ sơ khách: không có tham số. Khách nằm trong vé (backend), RAG chỉ chuyển giỏ kèm nhãn "Mua cho"."""
+        if not turn.context.get("customer"):
+            return _failed("Chưa có khách hàng nào được @ trong câu hỏi")
+        cart = []
+        for line in turn.context.get("cart", [])[:50]:
+            item = {"productId": line["productId"]}
+            if line.get("forWhom"):
+                item["forWhom"] = line["forWhom"]
+            cart.append(item)
+        return self._backend("xem-ho-so-khach", {"cart": cart}, turn)
 
     def _products(self, arguments: dict, turn: ChatTurnContext) -> ToolOutcome:
         outcome = self._backend("tim-san-pham", {"tuKhoa": _text(arguments.get("tu_khoa"))[:200]}, turn)

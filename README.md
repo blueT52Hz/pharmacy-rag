@@ -33,8 +33,11 @@ Mở `.env`, điền `OPENROUTER_API_KEY`, `QDRANT_URL` và `S3_*`.
 - Mặc định lắng nghe `127.0.0.1:8790`. BE đặt `RAG_SERVICE_URL=http://127.0.0.1:8790`; `RAG_INTERNAL_KEY` hai bên phải trùng nhau (để trống = không kiểm).
 - `GET /info`: số thuốc, số đoạn, `corpusVersion`.
 - `POST /chat` (SSE): `status`, `tool-start`, `tool-result`, `sources`, `delta`, `done`, `error`.
-  - Body: `question`, `history`, `topK`, `context {mentions, earlierMentions, cart}`, `command`, `toolTicket`.
-  - AI tự gọi công cụ (tối đa 4 lần mỗi lượt): `tim_kien_thuoc` tìm tại chỗ; `tim_san_pham`, `xem_ton_kho`, `kiem_tra_tuong_tac` gọi ngược backend ở `BACKEND_INTERNAL_URL` bằng `X-Internal-Key` + `toolTicket`. Thiếu một trong hai thì ba công cụ này báo lỗi, câu trả lời vẫn hoàn tất.
+  - Body: `question`, `history`, `topK`, `context {mentions, earlierMentions, cart, customer, customerDenied}`, `command`, `toolTicket`.
+    - `cart[]` có `forWhom` (nhãn "Mua cho", null = chưa gán).
+    - `customer` chỉ có `code` (mã khách); tên, SĐT, id khách không sang RAG. `customerDenied = true` khi người hỏi không được xem hồ sơ khách đã @.
+  - AI tự gọi công cụ (tối đa 4 lần mỗi lượt): `tim_kien_thuoc` tìm tại chỗ; `tim_san_pham`, `xem_ton_kho`, `kiem_tra_tuong_tac`, `xem_ho_so_khach` gọi ngược backend ở `BACKEND_INTERNAL_URL` bằng `X-Internal-Key` + `toolTicket`. Thiếu một trong hai thì các công cụ này báo lỗi, câu trả lời vẫn hoàn tất.
+  - `xem_ho_so_khach` không có tham số và chỉ được đưa cho model khi `context.customer` có giá trị; khách nằm trong vé công cụ do backend ký.
   - `sources[].snippet` là nguyên văn đoạn LLM đã đọc, kèm `contentHash`, `corpusVersion`, `docType`.
   - `done` có `corpusVersion` và `usage`.
   - Corpus chưa build lần đầu: `tim_kien_thuoc` báo "Kho kiến thức chưa sẵn sàng", các công cụ khác vẫn dùng được.

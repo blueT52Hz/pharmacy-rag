@@ -16,3 +16,6 @@ kiem_tra_tuong_tac:
   description: "Kiểm tra tương tác và trùng hoạt chất giữa từ 2 hàng hoá trở lên."
   parameters:
     product_ids: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."
+xem_ho_so_khach:
+  description: "Xem bệnh sử và thuốc đã từng mua của khách hàng được @ (đã bỏ thông tin cá nhân), nhóm theo người 'Mua cho', kèm cảnh báo đã kiểm sẵn: tương tác giữa thuốc trong giỏ và thuốc đã mua, lưu ý thuốc - bệnh của thuốc trong giỏ. Không có tham số."
+  parameters: {}

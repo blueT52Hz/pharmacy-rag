@@ -30,9 +30,28 @@ def context_message(turn: ChatTurnContext) -> str:
     for group, title in _GROUP_TITLES:
         products = turn.context.get(group) or []
         if products:
-            lines = "\n".join(f"- {p['name']} (productId: {p['productId']})" for p in products)
+            lines = "\n".join(f"- {_product_line(p)}" for p in products)
             blocks.append(f"{title}:\n{lines}")
+    customer = turn.context.get("customer")
+    if customer:
+        blocks.append(
+            f"Khách hàng được @ trong câu hỏi: {customer['code']}. "
+            "Dùng công cụ xem_ho_so_khach để xem bệnh sử và thuốc đã mua của khách này."
+        )
+    elif turn.context.get("customerDenied"):
+        blocks.append(
+            "Nhân viên đã @ một khách hàng nhưng không có quyền xem hồ sơ sức khỏe của khách này. "
+            "Nói rõ điều đó, không đoán bệnh sử."
+        )
     return "\n\n".join(blocks)
+
+
+def _product_line(product: dict) -> str:
+    """Một dòng hàng trong ngữ cảnh; dòng giỏ kèm nhãn "Mua cho" nếu có."""
+    detail = f"productId: {product['productId']}"
+    if product.get("forWhom"):
+        detail += f", mua cho: {product['forWhom']}"
+    return f"{product['name']} ({detail})"
 
 
 def build_messages(turn: ChatTurnContext, settings: Settings) -> list[dict]:

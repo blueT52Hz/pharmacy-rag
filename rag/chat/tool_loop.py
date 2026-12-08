@@ -24,7 +24,7 @@ def _assistant_message(text: str, calls: list[ToolCall]) -> dict:
 
 def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Settings) -> Iterator[tuple[str, dict]]:
     generation = settings.generation
-    tools = build_tools(settings)
+    tools = build_tools(settings, turn.context)
     messages = build_messages(turn, settings)
     choice = build_tool_choice(turn.command, turn.context, generation.enabled_tools)
     calls_used = 0
