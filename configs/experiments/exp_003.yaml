@@ -1,4 +1,4 @@
-# Bat reranker cross-encoder.
+# Bat rerank theo diem Jev.
 name: exp_003_reranker
 retrieval:
   reranker:
