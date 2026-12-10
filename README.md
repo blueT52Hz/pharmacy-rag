@@ -7,7 +7,7 @@ backend export -> MinIO pharmacy-rag/corpus/<version>/ -> job reindex -> Qdrant 
 câu hỏi -> nhận diện thuốc -> hybrid search (dense + BM25, RRF) -> LLM (OpenRouter) -> SSE
 ```
 
-- **Embedding:** `intfloat/multilingual-e5-small`, khoá theo revision, chạy local.
+- **Embedding:** `Dqdung205/medical_vietnamese_embedding` (768 chiều, nền gte-multilingual-base), khoá theo revision, chạy local. Model chạy code riêng trong repo của nó (`trust_remote_code`) nên `transformers` và `sentence-transformers` được khoá phiên bản. Model card chưa khai báo giấy phép. Cấu hình e5-small cũ: `configs/index-profiles/e5-small-baseline.yaml`.
 - **Kho vector:** Qdrant; point `corpus_meta` ghi model, tham số và phiên bản đang phục vụ.
 - **Phiên bản corpus:** `YYYYMMDD-HHmmss` (giờ Việt Nam), do backend cấp khi export.
 - **Cấu trúc `rag/`:** `settings/` (nạp YAML, prompt), `retrieval/` (hybrid search, rerank, pipeline), `chat/` (vòng gọi tool, LLM, SSE), `corpus/` (chunk, kho Qdrant/MinIO), `reindex/` (job reindex, build offline, nạp vector), cùng `config.py` (biến môi trường) và `tools/`.
@@ -64,6 +64,7 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 - Tham số chất lượng nằm trong `configs/`: `base.yaml` (mặc định) gộp với `development.yaml` hoặc `production.yaml` theo biến `APP_ENV` (mặc định `production`), rồi tới file experiment nếu có. Tham số chỉ mục (`index`) cố định trong `base.yaml`, experiment chứa khóa `index` sẽ báo lỗi. Khóa sai chính tả cũng báo lỗi nêu đường dẫn khóa.
 - Prompt nằm ở `prompts/` (`system_prompt.txt`, `tool_descriptions.yaml`, `query_rewrite.txt`), đường dẫn khai báo trong nhóm `prompts` của YAML.
 - Ưu tiên: ở production, env cũ (`TOP_K`, `LLM_MODEL`, `LLM_TEMPERATURE`, `PREFETCH_LIMIT`, `DETECT_TOP_K`, `MAX_DETECTED_DRUGS`) ghi đè YAML. Khi chạy với file experiment, experiment thắng env cho các khóa này. Env của khóa `index` luôn áp dụng.
+- Đổi cả bộ tham số chỉ mục: đặt `INDEX_PROFILE=<tên>` để nhóm `index` được thay bằng `configs/index-profiles/<tên>.yaml` (phải ghi đủ mọi khóa). `INDEX_PROFILE=e5-small-baseline` dùng cho eval baseline và để quay lui. Đổi profile thì vector đang phục vụ không còn khớp: phải import bundle dựng đúng profile đó.
 - Chạy một experiment: `python -m experiments.run_experiment configs/experiments/exp_002.yaml` (kết quả ở `experiments/results/<name>.json`). Quét lưới: `python -m experiments.sweep experiments/sweep-grid-example.yaml`. Đánh giá trực tiếp: `python -m evaluation.run_eval --config <yaml>`.
 - `APP_ENV` phải là `development` hoặc `production` (không đặt = `production`); khóa gốc lạ trong `configs/*.yaml` là lỗi. Mã thoát của `run_experiment`/`run_eval`: 0 đạt ngưỡng, 1 không đạt ngưỡng, 2 không có dữ liệu. Cờ `--dataset <file>` có ở cả hai lệnh (và `sweep`); `--framework deepeval|none` và `--metric-mode measure|evaluate` (chấm tuần tự hay song song qua `deepeval.evaluate()`) chỉ có ở `run_eval`.
 - Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (deepeval, mlflow-skinny; không có trong image Docker).

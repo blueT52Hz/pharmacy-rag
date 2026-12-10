@@ -138,6 +138,18 @@ def _apply_env(raw: dict, table: dict) -> list[str]:
 ROOT_KEYS = frozenset({"index", "retrieval", "query_rewrite", "generation", "prompts", "evaluation"})
 
 
+def _read_index_profile(name: str) -> dict:
+    """Bộ tham số chỉ mục thay thế (configs/index-profiles/<name>.yaml), chọn bằng env INDEX_PROFILE."""
+    profile_dir = CONFIG_DIR / "index-profiles"
+    valid = sorted(p.stem for p in profile_dir.glob("*.yaml"))
+    if name not in valid:
+        raise SettingsError(f"INDEX_PROFILE={name!r} không có, hợp lệ: {valid}")
+    data = _read_yaml(profile_dir / f"{name}.yaml")
+    if set(data) != {"index"} or not isinstance(data["index"], dict):
+        raise SettingsError(f"configs/index-profiles/{name}.yaml: chỉ được có khóa gốc 'index'")
+    return data["index"]
+
+
 def load_settings(experiment: Path | dict | None = None, app_env: str | None = None) -> Settings:
     """Nạp cấu hình: base -> {app_env}.yaml -> experiment (đường dẫn hoặc dict), rồi áp env."""
     app_env = app_env or os.getenv("APP_ENV") or "production"
@@ -150,6 +162,10 @@ def load_settings(experiment: Path | dict | None = None, app_env: str | None = N
     unknown_roots = [k for k in raw if k not in ROOT_KEYS]
     if unknown_roots:
         raise SettingsError(f"configs/base.yaml + {app_env}.yaml: khóa gốc không tồn tại {unknown_roots}")
+    profile = os.getenv("INDEX_PROFILE") or None
+    if profile:
+        # Profile phải ghi đủ khóa: thay hẳn nhóm index, không gộp để khỏi lẫn tham số của model khác.
+        raw["index"] = _read_index_profile(profile)
     if experiment is not None:
         exp = experiment if isinstance(experiment, dict) else _read_yaml(Path(experiment))
         if "index" in exp:
@@ -171,6 +187,7 @@ def load_settings(experiment: Path | dict | None = None, app_env: str | None = N
         prompts=_build(PromptSettings, raw.get("prompts"), "prompts"),
         evaluation=_build(EvaluationSettings, raw.get("evaluation"), "evaluation"),
         app_env=app_env,
+        index_profile=profile,
         env_overrides=tuple(overrides),
     )
     _validate_tools(settings.generation.enabled_tools)

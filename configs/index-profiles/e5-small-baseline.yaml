@@ -1,0 +1,13 @@
+# Cau hinh chi muc e5-small truoc PHA-107, giu lam baseline eval va de quay lui.
+# Chon bang INDEX_PROFILE=e5-small-baseline (thay han nhom index cua base.yaml, nen phai du moi khoa).
+index:
+  embedding_model: intfloat/multilingual-e5-small
+  embedding_model_revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  embedding_dim: 384
+  trust_remote_code: false
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  chunk_size: 800
+  chunk_overlap_sentences: 1
+  bm25_k1: 1.2
+  bm25_b: 0.75
