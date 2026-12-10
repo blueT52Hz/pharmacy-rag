@@ -3,7 +3,7 @@
 tim_kien_thuoc:
   description: "Tìm kiến thức về thuốc (thông tin thuốc Dược Quốc gia, tương tác DDInter) trong kho kiến thức. Bắt buộc gọi trước khi trả lời câu hỏi kiến thức về thuốc."
   parameters:
-    cau_truy_van: "Câu cần tìm, viết đầy đủ tên thuốc / hoạt chất."
+    cau_truy_van: "Câu cần tìm, viết đầy đủ dấu và đầy đủ tên thuốc / hoạt chất người dùng đã nêu. Không tự thêm hoạt chất người dùng chưa nêu."
     product_ids: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."
 tim_san_pham:
   description: "Tìm hàng hoá của nhà thuốc theo tên, mã, mã vạch hoặc số đăng ký để lấy productId."
@@ -17,9 +17,9 @@ kiem_tra_tuong_tac:
   parameters:
     product_ids: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."
 de_xuat_thuoc:
-  description: "Tìm hàng còn tồn của nhà thuốc theo hoạt chất, để hiện thẻ thêm vào hoá đơn. Bắt buộc gọi (sau tim_kien_thuoc) mỗi khi người dùng cần chọn thuốc: hỏi theo tác dụng, triệu chứng, bệnh, nhóm thuốc, hoạt chất, đối tượng dùng hoặc tìm thuốc thay thế. Không gồm thuốc kê đơn, kiểm soát."
+  description: "Tìm hàng còn tồn của nhà thuốc theo hoạt chất, để hiện thẻ thêm vào hoá đơn. Bắt buộc gọi (sau tim_kien_thuoc) mỗi khi người dùng cần chọn thuốc: hỏi theo tác dụng, triệu chứng, bệnh, nhóm thuốc, hoạt chất, đối tượng dùng hoặc tìm thuốc thay thế. Không gọi khi có dấu hiệu nguy cấp (khó thở, đau ngực, co giật, lơ mơ, nôn hoặc đi ngoài ra máu, phản vệ, quá liều, trẻ dưới 3 tháng sốt). Chỉ truyền các hoạt chất đủ điều kiện theo bước 5 của quy trình tìm thuốc; danh sách rỗng thì bỏ qua công cụ. Kết quả chỉ xác nhận sản phẩm có chứa hoạt chất, không xác nhận tương đương. Không gồm thuốc kê đơn, kiểm soát."
   parameters:
-    hoat_chat: "1-5 tên hoạt chất gốc thực sự khuyên dùng, mỗi tên một phần tử, không kèm gốc muối, hàm lượng (ví dụ ambroxol, acetylcystein, paracetamol). Không đưa hoạt chất đang cảnh báo không nên dùng."
+    hoat_chat: "1-5 tên hoạt chất gốc lấy từ kết quả tim_kien_thuoc cho đúng nhu cầu này, mỗi tên một phần tử, không kèm gốc muối, hàm lượng. Không đưa hoạt chất không có trong kết quả tim_kien_thuoc hoặc đang cảnh báo không nên dùng."
     tranh_hoat_chat: "Mọi hoạt chất người này không nên dùng (dị ứng, chống chỉ định, tương tác, hoặc bạn đang cảnh báo). Hàng phối hợp có chứa chúng sẽ bị loại."
 xem_ho_so_khach:
   description: "Xem bệnh sử và thuốc đã từng mua của khách hàng được @ (đã bỏ thông tin cá nhân), nhóm theo người 'Mua cho', kèm cảnh báo đã kiểm sẵn: tương tác giữa thuốc trong giỏ và thuốc đã mua, lưu ý thuốc - bệnh của thuốc trong giỏ. Không có tham số."
