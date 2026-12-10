@@ -59,7 +59,8 @@ class RouterSettings:
 
 @dataclass(frozen=True)
 class ContextGradeSettings:
-    """Đánh giá ngữ cảnh bằng Jev (qua OpenRouter) sau truy xuất; luôn bật."""
+    """Đánh giá ngữ cảnh bằng Jev (qua OpenRouter) sau truy xuất."""
+    enabled: bool  # bật thì loại đoạn dưới min_score và từ chối khi không còn đoạn nào
     url: str
     model: str
     min_score: float  # điểm 0-4; đoạn dưới mức này bị loại

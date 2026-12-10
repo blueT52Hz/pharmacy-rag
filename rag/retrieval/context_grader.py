@@ -103,13 +103,13 @@ def _record_usage(usage: list[UsageRecord], model: str, records: list[dict]) -> 
 
 
 def _select(
-    chunks: list[RetrievedChunk], grades: list[Grade], min_score: float, reranker: RerankerSettings
+    chunks: list[RetrievedChunk], grades: list[Grade], min_score: float | None, reranker: RerankerSettings
 ) -> list[RetrievedChunk]:
-    """Loại đoạn dưới ngưỡng. Bật rerank: xếp theo điểm, confidence, thứ tự truy xuất; đoạn chưa chấm đứng sau."""
+    """Loại đoạn dưới ngưỡng (`min_score` None = không loại). Bật rerank: xếp theo điểm, confidence, thứ tự truy xuất; đoạn chưa chấm đứng sau."""
     kept = [
         (position, chunk, grade)
         for position, (chunk, grade) in enumerate(zip(chunks, grades))
-        if grade is None or grade[0] >= min_score
+        if grade is None or min_score is None or grade[0] >= min_score
     ]
     if reranker.enabled:
         kept.sort(key=lambda item: (1, 0, 0, item[0]) if item[2] is None else (0, -item[2][0], -item[2][1], item[0]))
@@ -120,13 +120,18 @@ def _select(
 def grade_chunks(
     query: str, chunks: list[RetrievedChunk], settings: Settings, usage: list[UsageRecord]
 ) -> list[RetrievedChunk]:
-    """Trả các đoạn đạt ngưỡng (giữ nguyên đối tượng, `score` vẫn là điểm RRF)."""
-    if not chunks:
-        return []
+    """Lọc theo ngưỡng và/hoặc xếp lại theo điểm Jev (giữ nguyên đối tượng, `score` vẫn là điểm RRF).
+
+    Tắt cả đánh giá ngữ cảnh lẫn rerank thì trả nguyên danh sách, không gọi Jev.
+    """
+    config = settings.context_grade
+    reranker = settings.retrieval.reranker
+    if not chunks or not (config.enabled or reranker.enabled):
+        return list(chunks)
     started = time.perf_counter()
     grades, records = _grade_all(query, chunks, settings)
-    _record_usage(usage, settings.context_grade.model, records)
-    selected = _select(chunks, grades, settings.context_grade.min_score, settings.retrieval.reranker)
+    _record_usage(usage, config.model, records)
+    selected = _select(chunks, grades, config.min_score if config.enabled else None, reranker)
     logger.info(
         "graded=%d kept=%d errors=%d scores=%s ms=%.0f",
         len(chunks),
