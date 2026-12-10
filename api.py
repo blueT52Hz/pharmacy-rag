@@ -11,6 +11,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from rag.chat.chat_tracer import start_turn_trace
 from rag.chat.chat_turn_context import ChatTurnContext
 from rag.config import RAG_API_HOST, RAG_API_PORT, RAG_INTERNAL_KEY
 from rag.corpus.corpus_object_store import VERSION_PATTERN, CorpusObjectStore
@@ -91,6 +92,8 @@ class ChatRequest(BaseModel):
     command: Literal["tim-thuoc", "tim-san-pham", "tuong-tac", "ton-kho"] | None = None
     # Backend cấp cho đúng lượt này; gửi lại khi gọi công cụ.
     toolTicket: str | None = Field(default=None, max_length=4000)
+    # Backend chỉ bật cho super admin: phát thêm sự kiện `tool-debug`.
+    debug: bool = False
 
 
 class ReindexRequest(BaseModel):
@@ -124,21 +127,32 @@ def chat(req: ChatRequest) -> StreamingResponse:
         command=req.command,
         ticket=req.toolTicket,
         top_k=req.topK or settings.retrieval.top_k,
+        debug=req.debug,
     )
+    # Có khách đang xem hồ sơ thì câu trả lời có thể nhắc bệnh sử: ẩn trên trace.
+    turn.trace = start_turn_trace(turn.question, hide_answer=bool(turn.context.get("customer")))
 
     # Generator đồng bộ: Starlette chạy nó trong threadpool nên embed/LLM không chặn event loop.
     def events() -> Iterator[str]:
         def used() -> list[dict]:  # token / chi phí từng lời gọi mô hình của lượt này
             return [record.to_dict() for record in turn.usage]
 
+        answer: list[str] = []
+        failed = False
         try:
             yield sse("status", {"stage": "generate", "label": "Đang suy nghĩ..."})
             for event, data in run_tool_loop(turn, ToolExecutor(pipeline), settings):
+                if event == "delta":
+                    answer.append(data["text"])
                 yield sse(event, data)
             yield sse("done", {"answerId": None, "usage": used(), "corpusVersion": turn.corpus_version})
         except Exception:  # lỗi mạng / API key / model slug sai - không lộ chi tiết ra FE
+            failed = True
             logger.exception("Lỗi khi trả lời câu hỏi")
             yield sse("error", {"message": "Trợ lý gặp lỗi khi trả lời. Kiểm tra log server RAG.", "usage": used()})
+        finally:  # gồm cả khi người hỏi ngắt giữa chừng
+            if turn.trace:
+                turn.trace.end("".join(answer), used(), turn.corpus_version, failed)
 
     return StreamingResponse(
         events(),

@@ -63,3 +63,8 @@ RAG_API_PORT = int(_env("RAG_API_PORT", "8790"))
 # Gọi công cụ: địa chỉ nội bộ của BE (không đi qua nginx công khai). Rỗng = công cụ dữ liệu không dùng được.
 BACKEND_INTERNAL_URL = _env("BACKEND_INTERNAL_URL", "").rstrip("/")
 TOOL_HTTP_TIMEOUT_S = 10
+
+# Ghi trace câu hỏi thật lên MLflow. Cần cờ riêng: `.env` máy dev đã có MLFLOW_TRACKING_URI cho eval.
+# Tài khoản (MLFLOW_TRACKING_USERNAME / _PASSWORD) do thư viện mlflow tự đọc từ env.
+RAG_CHAT_TRACE = _env("RAG_CHAT_TRACE", "false").lower() == "true"
+MLFLOW_TRACKING_URI = _env("MLFLOW_TRACKING_URI", "")

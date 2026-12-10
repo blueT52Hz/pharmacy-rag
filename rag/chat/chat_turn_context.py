@@ -1,8 +1,12 @@
 """Trạng thái của một lượt hỏi, dùng chung giữa các vòng gọi công cụ."""
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from rag.retrieval.hybrid_retriever import RetrievedChunk
 from rag.chat.usage_record import UsageRecord
+
+if TYPE_CHECKING:
+    from rag.chat.chat_tracer import TurnTrace
 
 _CONTEXT_GROUPS = ("mentions", "earlierMentions", "cart")
 
@@ -19,6 +23,8 @@ class ChatTurnContext:
     sources: list[RetrievedChunk] = field(default_factory=list)  # cộng dồn, số [n] = vị trí + 1
     corpus_version: str | None = None
     drug_ids: dict[str, str] = field(default_factory=dict)  # productId -> drug_id của corpus
+    debug: bool = False  # phát sự kiện `tool-debug` cho từng lời gọi công cụ
+    trace: "TurnTrace | None" = None  # trace MLflow của lượt này; None khi không ghi
 
     def __post_init__(self) -> None:
         for group in _CONTEXT_GROUPS:
