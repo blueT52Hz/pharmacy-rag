@@ -16,7 +16,7 @@ index:
   bm25_k1: 1.2
   bm25_b: 0.75
 
-# Truy xuat: hybrid dense + BM25 tren Qdrant, tuy chon rerank bang cross-encoder.
+# Truy xuat: hybrid dense + BM25 tren Qdrant, tuy chon rerank theo diem Jev (context_grade).
 retrieval:
   top_k: 6
   prefetch_limit: 30
@@ -26,7 +26,6 @@ retrieval:
   prepend_overview: true
   reranker:
     enabled: false
-    model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
     candidates: 20
     top_n: 6
 
@@ -47,6 +46,14 @@ router:
   answer_max_chars: 1000
   timeout_s: 2.0
   questions_file: router_questions.yaml
+
+# Danh gia ngu canh: Jev cham moi doan truy xuat (thang 0-4), loai doan duoi min_score. Luon bat.
+context_grade:
+  url: https://openrouter.ai/api/alpha/decisions
+  model: typesafe/jev-1.14
+  min_score: 2.0
+  timeout_s: 2.0
+  question_file: context_grade_question.yaml
 
 # Sinh cau tra loi qua OpenRouter. max_tokens null = khong gui tham so.
 generation:

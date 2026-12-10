@@ -19,8 +19,8 @@ class IndexSettings:
 
 @dataclass(frozen=True)
 class RerankerSettings:
+    """Xếp các đoạn theo điểm Jev của bước đánh giá ngữ cảnh."""
     enabled: bool
-    model: str
     candidates: int
     top_n: int
 
@@ -58,6 +58,16 @@ class RouterSettings:
 
 
 @dataclass(frozen=True)
+class ContextGradeSettings:
+    """Đánh giá ngữ cảnh bằng Jev (qua OpenRouter) sau truy xuất; luôn bật."""
+    url: str
+    model: str
+    min_score: float  # điểm 0-4; đoạn dưới mức này bị loại
+    timeout_s: float
+    question_file: str
+
+
+@dataclass(frozen=True)
 class GenerationSettings:
     model: str
     temperature: float
@@ -92,6 +102,7 @@ class Settings:
     retrieval: RetrievalSettings
     query_rewrite: QueryRewriteSettings
     router: RouterSettings
+    context_grade: ContextGradeSettings
     generation: GenerationSettings
     prompts: PromptSettings
     evaluation: EvaluationSettings

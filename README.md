@@ -76,6 +76,15 @@ Router hỏi Jev (`typesafe/jev-1.14` qua OpenRouter) hai câu có/không trư�
 
 Đo trước khi bật (gọi API thật, tốn phí): `python -m evaluation.router_eval`.
 
+## Chọn ngữ cảnh (Jev)
+
+Sau khi truy xuất (và chèn đoạn tổng quan), Jev chấm từng đoạn theo thang 0-4 và loại đoạn dưới `context_grade.min_score`. Bước này luôn bật. Không còn đoạn nào và lượt đó chỉ tra kiến thức thì chatbot trả câu từ chối cố định.
+
+- `retrieval.reranker.enabled`: bật thì lấy `candidates` đoạn, xếp theo điểm Jev, giữ `top_n`; tắt thì giữ thứ tự truy xuất.
+- Nội dung thang điểm ở `prompts/context_grade_question.yaml`.
+- Đoạn chấm lỗi được giữ lại; Jev sập thì chatbot dùng kết quả truy xuất, không lọc.
+- Câu truy vấn và nội dung đoạn corpus được gửi qua OpenRouter (mỗi đoạn một request, tốn phí).
+
 ## MLflow cho eval
 
 - MLflow server chạy trên VPS (`https://mlflow.nhathuocso.site`, có xác thực), chỉ nhận kết quả eval offline, không trace hội thoại production. Cách dựng, backup, rollback: `deploy/mlflow/README.md`.

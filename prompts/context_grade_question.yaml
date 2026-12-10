@@ -1,0 +1,12 @@
+# Câu hỏi Score gửi Jev để chấm từng đoạn truy xuất. Thứ tự `criteria` là mức 0-4.
+relevance:
+  instructions: >-
+    Rate how useful this candidate passage is for answering the user question. Judge direct topical
+    relevance, whether the passage contains answer-bearing facts, and whether it helps answer the
+    specific question rather than merely sharing words.
+  criteria:
+    - "Completely irrelevant or unrelated"
+    - "Slightly related but not useful for answering the question"
+    - "Moderately relevant and may provide supporting context"
+    - "Highly relevant and contains useful answer-bearing information"
+    - "Directly answers the question with specific supporting information"
