@@ -4,6 +4,7 @@ from typing import Iterator
 from rag.chat.chat_messages import build_messages
 from rag.chat.chat_turn_context import ChatTurnContext
 from rag.chat.openrouter_llm_client import ToolCall, stream_completion
+from rag.chat.semantic_router import route_question
 from rag.settings.settings_models import Settings
 from rag.chat.sse_payloads import to_source
 from rag.chat.tool_definitions import KNOWLEDGE_TOOL, TOOL_LABELS, build_tool_choice, build_tools
@@ -41,6 +42,10 @@ def _assistant_message(text: str, calls: list[ToolCall]) -> dict:
 
 
 def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Settings) -> Iterator[tuple[str, dict]]:
+    decision = route_question(turn, settings)
+    if decision.reply:  # bị chặn hoặc ngoài phạm vi: dừng trước khi truy xuất và gọi LLM
+        yield "delta", {"text": decision.reply}
+        return
     generation = settings.generation
     tools = build_tools(settings, turn.context)
     messages = build_messages(turn, settings)

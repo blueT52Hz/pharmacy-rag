@@ -33,5 +33,9 @@ def load_system_prompt(settings: Settings) -> str:
     return load_text(settings, settings.prompts.system_prompt_file)
 
 
+def load_yaml(settings: Settings, filename: str) -> dict:
+    return _read_yaml(_resolve(settings, filename))
+
+
 def load_tool_descriptions(settings: Settings) -> dict:
-    return _read_yaml(_resolve(settings, settings.prompts.tool_descriptions_file))
+    return load_yaml(settings, settings.prompts.tool_descriptions_file)

@@ -70,6 +70,12 @@ Bình thường backend tự gửi tín hiệu sau mỗi lần export. Chạy ta
 - Cài thêm thư viện đánh giá bằng `pip install -r requirements-eval.txt` (deepeval, mlflow-skinny; không có trong image Docker).
 - Hiện chưa có bộ dữ liệu vàng (`evaluation/datasets/`) và khung đánh giá chưa được chạy lần nào. Dataset rỗng hoặc không có câu `answerable: true` thì lệnh thoát mã 2 với thông báo rõ.
 
+## Semantic router
+
+Router hỏi Jev (`typesafe/jev-1.14` qua OpenRouter) hai câu có/không trước khi truy xuất: câu không an toàn bị chặn, câu ngoài phạm vi bị từ chối. Bật bằng `router.enabled: true` trong YAML, ngưỡng ở nhóm `router`, nội dung hai câu ở `prompts/router_questions.yaml`. Router lỗi thì câu vẫn đi tiếp.
+
+Đo trước khi bật (gọi API thật, tốn phí): `python -m evaluation.router_eval`.
+
 ## MLflow cho eval
 
 - MLflow server chạy trên VPS (`https://mlflow.nhathuocso.site`, có xác thực), chỉ nhận kết quả eval offline, không trace hội thoại production. Cách dựng, backup, rollback: `deploy/mlflow/README.md`.
