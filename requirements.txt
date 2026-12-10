@@ -12,3 +12,5 @@ python-dotenv>=1.0
 pyyaml>=6.0
 fastapi>=0.115
 uvicorn>=0.30
+# Trace chatbot (RAG_CHAT_TRACE). Cùng bản với MLflow server và requirements-eval.txt.
+mlflow-skinny==3.18.0

@@ -1,4 +1,5 @@
 """Vòng LLM <-> công cụ của một lượt hỏi, sinh ra các sự kiện (tên, dữ liệu) để gửi về backend."""
+import time
 from typing import Iterator
 
 from rag.chat.chat_messages import build_messages
@@ -6,7 +7,7 @@ from rag.chat.chat_turn_context import ChatTurnContext
 from rag.chat.openrouter_llm_client import ToolCall, stream_completion
 from rag.chat.semantic_router import route_question
 from rag.settings.settings_models import Settings
-from rag.chat.sse_payloads import to_source
+from rag.chat.sse_payloads import to_source, to_tool_debug
 from rag.chat.tool_definitions import KNOWLEDGE_TOOL, TOOL_LABELS, build_tool_choice, build_tools
 from rag.chat.tool_executor import ToolExecutor
 
@@ -14,6 +15,8 @@ _EMPTY_ANSWER = "Tôi chưa soạn được câu trả lời, vui lòng hỏi l�
 # Model hay tra kiến thức nhiều lần cho từng hoạt chất và ăn hết lượt, không còn lượt cho de_xuat_thuoc.
 _MAX_KNOWLEDGE_CALLS = 2
 _KNOWLEDGE_LIMIT = "Đã hết lượt tra kiến thức cho câu hỏi này. Dùng kết quả đã có và làm bước tiếp theo."
+# Chỉ hiện trong debug: lời gọi bị cắt không có message trả lời gửi cho model.
+_TOOL_LIMIT = "Đã hết lượt gọi công cụ, lời gọi này không được chạy."
 # Phải chứa đúng cụm `evaluation.metrics.REFUSAL_PHRASE` để eval nhận ra câu từ chối.
 _NO_DATA_REPLY = "Không tìm thấy thông tin này trong dữ liệu của kho kiến thức nhà thuốc."
 
@@ -43,6 +46,16 @@ def _assistant_message(text: str, calls: list[ToolCall]) -> dict:
     }
 
 
+def _report_call(
+    turn: ChatTurnContext, call: ToolCall, result: str, refused: bool = False, start_ns: int | None = None
+) -> Iterator[tuple[str, dict]]:
+    """Báo một lời gọi công cụ cho trace MLflow và cho khối Debug (chỉ phát sự kiện khi `turn.debug`)."""
+    if turn.trace:
+        turn.trace.tool_call(call, result, refused, start_ns or time.time_ns())
+    if turn.debug:
+        yield "tool-debug", to_tool_debug(call, result, refused)
+
+
 def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Settings) -> Iterator[tuple[str, dict]]:
     decision = route_question(turn, settings)
     if decision.reply:  # bị chặn hoặc ngoài phạm vi: dừng trước khi truy xuất và gọi LLM
@@ -61,6 +74,7 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
             choice = "none"  # hết lượt công cụ: model phải trả lời
         text = ""
         calls: list[ToolCall] = []
+        round_start_ns = time.time_ns()
         for kind, value in stream_completion(messages, tools, choice, turn.usage, generation):
             if kind == "text":
                 # Chữ của vòng sau tách đoạn với chữ đã hiện ở vòng trước.
@@ -70,24 +84,36 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
             else:
                 calls = value
         answered = answered or bool(text)
+        if turn.trace:
+            turn.trace.llm_round(text, calls, round_start_ns)
         if not calls or choice == "none":
+            for call in calls:
+                yield from _report_call(turn, call, _TOOL_LIMIT, refused=True)
             break
         # Mỗi tool_call nêu trong message phải có message trả lời, nên chỉ giữ số còn được chạy.
         allowed, refused = _split_calls(calls, knowledge_used)
-        allowed = allowed[: generation.max_tool_calls - calls_used]
+        budget = generation.max_tool_calls - calls_used
+        allowed, over_budget = allowed[:budget], allowed[budget:]
         messages.append(_assistant_message(text, allowed + refused))
         outcomes = []
         for call in allowed:
             used_other_tool = used_other_tool or call.name != KNOWLEDGE_TOOL
             yield "tool-start", {"callId": call.id, "name": call.name, "label": TOOL_LABELS.get(call.name, "Đang xử lý...")}
+            call_start_ns = time.time_ns()
             outcome = executor.run(call, turn)
             outcomes.append(outcome)
+            yield from _report_call(turn, call, outcome.content, start_ns=call_start_ns)
             if outcome.event is not None:
                 yield "tool-result", {"callId": call.id, "name": call.name, **outcome.event}
             if outcome.sources_changed:
                 sources = [to_source(chunk, turn.corpus_version) for chunk in turn.sources]
                 yield "sources", {"sources": sources}
             messages.append({"role": "tool", "tool_call_id": call.id, "content": outcome.content})
+        # Phát trước nhánh từ chối bên dưới, vì nhánh đó kết thúc lượt luôn.
+        for call in refused:
+            yield from _report_call(turn, call, _KNOWLEDGE_LIMIT, refused=True)
+        for call in over_budget:
+            yield from _report_call(turn, call, _TOOL_LIMIT, refused=True)
         # Lượt chỉ tra kiến thức và không có đoạn nào đạt: từ chối, không gọi LLM thêm.
         if not used_other_tool and not turn.sources and outcomes and all(o.no_context for o in outcomes):
             yield "delta", {"text": ("\n\n" if answered else "") + _NO_DATA_REPLY}
