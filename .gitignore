@@ -6,3 +6,5 @@ __pycache__/
 data/ds-thuoc-dailymed.csv
 experiments/results/
 evaluation/.cache/
+# Corpus tải từ production và bundle vector dựng local
+.cache/
