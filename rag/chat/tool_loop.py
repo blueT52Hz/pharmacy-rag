@@ -6,10 +6,28 @@ from rag.chat.chat_turn_context import ChatTurnContext
 from rag.chat.openrouter_llm_client import ToolCall, stream_completion
 from rag.settings.settings_models import Settings
 from rag.chat.sse_payloads import to_source
-from rag.chat.tool_definitions import TOOL_LABELS, build_tool_choice, build_tools
+from rag.chat.tool_definitions import KNOWLEDGE_TOOL, TOOL_LABELS, build_tool_choice, build_tools
 from rag.chat.tool_executor import ToolExecutor
 
 _EMPTY_ANSWER = "Tôi chưa soạn được câu trả lời, vui lòng hỏi lại."
+# Model hay tra kiến thức nhiều lần cho từng hoạt chất và ăn hết lượt, không còn lượt cho de_xuat_thuoc.
+_MAX_KNOWLEDGE_CALLS = 2
+_KNOWLEDGE_LIMIT = "Đã hết lượt tra kiến thức cho câu hỏi này. Dùng kết quả đã có và làm bước tiếp theo."
+
+
+def _split_calls(calls: list[ToolCall], knowledge_used: int) -> tuple[list[ToolCall], list[ToolCall]]:
+    """Tách lời gọi được chạy và lời gọi tra kiến thức vượt giới hạn."""
+    allowed: list[ToolCall] = []
+    refused: list[ToolCall] = []
+    for call in calls:
+        if call.name != KNOWLEDGE_TOOL:
+            allowed.append(call)
+        elif knowledge_used < _MAX_KNOWLEDGE_CALLS:
+            knowledge_used += 1
+            allowed.append(call)
+        else:
+            refused.append(call)
+    return allowed, refused
 
 
 def _assistant_message(text: str, calls: list[ToolCall]) -> dict:
@@ -28,6 +46,7 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
     messages = build_messages(turn, settings)
     choice = build_tool_choice(turn.command, turn.context, generation.enabled_tools)
     calls_used = 0
+    knowledge_used = 0
     answered = False
     while True:
         if calls_used >= generation.max_tool_calls:
@@ -46,9 +65,10 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
         if not calls or choice == "none":
             break
         # Mỗi tool_call nêu trong message phải có message trả lời, nên chỉ giữ số còn được chạy.
-        calls = calls[: generation.max_tool_calls - calls_used]
-        messages.append(_assistant_message(text, calls))
-        for call in calls:
+        allowed, refused = _split_calls(calls, knowledge_used)
+        allowed = allowed[: generation.max_tool_calls - calls_used]
+        messages.append(_assistant_message(text, allowed + refused))
+        for call in allowed:
             yield "tool-start", {"callId": call.id, "name": call.name, "label": TOOL_LABELS.get(call.name, "Đang xử lý...")}
             outcome = executor.run(call, turn)
             if outcome.event is not None:
@@ -57,7 +77,14 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
                 sources = [to_source(chunk, turn.corpus_version) for chunk in turn.sources]
                 yield "sources", {"sources": sources}
             messages.append({"role": "tool", "tool_call_id": call.id, "content": outcome.content})
-        calls_used += len(calls)
+        for call in refused:
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": _KNOWLEDGE_LIMIT})
+        # Vòng chỉ toàn lời gọi bị từ chối vẫn tính một lượt, để vòng lặp luôn dừng.
+        calls_used += len(allowed) or 1
+        knowledge_used += sum(call.name == KNOWLEDGE_TOOL for call in allowed)
+        if knowledge_used >= _MAX_KNOWLEDGE_CALLS:
+            # Bỏ khỏi danh sách tool; chỉ giữ nguyên khi đó là tool duy nhất (API không nhận danh sách rỗng).
+            tools = [t for t in tools if t["function"]["name"] != KNOWLEDGE_TOOL] or tools
         choice = "auto"
     if not answered:
         yield "delta", {"text": _EMPTY_ANSWER}

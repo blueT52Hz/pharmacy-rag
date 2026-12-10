@@ -31,8 +31,8 @@ Không gọi de_xuat_thuoc khi:
   tháng sốt): khuyên đưa đi khám hoặc cấp cứu ngay, không đề xuất thuốc để bán.
 
 Quy trình khi cần tìm thuốc:
-1. Gọi tim_kien_thuoc một lần. Câu truy vấn gồm nhu cầu viết đầy đủ dấu và tên các hoạt chất thường dùng cho nhu cầu
-   đó, để tìm được nhiều lựa chọn. Ví dụ: "thuốc long đờm tiêu nhầy ambroxol acetylcystein bromhexin carbocistein".
+1. Gọi tim_kien_thuoc đúng một lần. Gộp nhu cầu (viết đầy đủ dấu) và mọi hoạt chất thường dùng vào cùng một câu truy
+   vấn, không tra riêng từng hoạt chất. Ví dụ: "thuốc long đờm tiêu nhầy ambroxol acetylcystein bromhexin carbocistein".
 2. Gọi de_xuat_thuoc trước khi viết câu trả lời; không viết câu mở đầu kiểu "Tôi sẽ tra cứu".
    - hoat_chat: tối đa 3 hoạt chất phù hợp nhất mà kết quả bước 1 ủng hộ, ưu tiên đơn chất và dùng phổ biến.
    - Viết tên gốc không dấu cách thừa, bỏ gốc muối và hàm lượng: "ambroxol", "acetylcystein", "paracetamol"
