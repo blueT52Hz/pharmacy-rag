@@ -88,7 +88,7 @@ Sau khi truy xuất (và chèn đoạn tổng quan), Jev chấm từng đoạn t
 
 ## MLflow cho eval
 
-- MLflow server chạy trên VPS (`https://mlflow.nhathuocso.site`, có xác thực), chỉ nhận kết quả eval offline, không trace hội thoại production. Cách dựng, backup, rollback: `deploy/mlflow/README.md`.
+- MLflow server chạy trên VPS (`https://mlflow.nhathuocso.site`, có xác thực), nhận kết quả eval offline. Khi đặt `RAG_CHAT_TRACE=true` (mặc định tắt), mỗi câu hỏi tới `/chat` còn được ghi thành trace trong experiment `pharmacy-rag-chat`, đã che dữ liệu khách và giữ 30 ngày. Cách dựng, backup, rollback, giới hạn của việc che: `deploy/mlflow/README.md`.
 - Biến env cho runner (đặt trong env cục bộ của máy chạy eval, không commit):
   - `MLFLOW_TRACKING_URI=https://mlflow.nhathuocso.site`
   - `MLFLOW_TRACKING_USERNAME` và `MLFLOW_TRACKING_PASSWORD`: tài khoản htpasswd do chủ dự án cấp.

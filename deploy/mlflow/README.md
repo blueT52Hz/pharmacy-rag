@@ -1,6 +1,6 @@
 # MLflow server trên VPS (PHA-85)
 
-Chỗ lưu và xem kết quả eval chung của `pharmacy-rag`, truy cập từ bất kỳ đâu qua `https://mlflow.nhathuocso.site` (HTTPS + xác thực). Chỉ nhận eval offline.
+Chỗ lưu và xem kết quả eval chung của `pharmacy-rag`, truy cập từ bất kỳ đâu qua `https://mlflow.nhathuocso.site` (HTTPS + xác thực). Nhận kết quả eval offline, và trace câu hỏi thật của chatbot khi RAG bật `RAG_CHAT_TRACE` (experiment `pharmacy-rag-chat`, xem mục "Trace chatbot").
 
 | Thành phần | Chỗ nằm |
 |---|---|
@@ -60,6 +60,34 @@ Không đụng database `pharmacy`, các bucket hiện có, và compose chính `
    - Nếu 403 "Invalid Host header": `MLFLOW_DOMAIN` trong `.env` không khớp domain đang truy cập. Nếu 403 "Cross-origin request blocked": kiểm tra `MLFLOW_SERVER_CORS_ALLOWED_ORIGINS` (phải đúng `https://<domain>`, không có `/` cuối).
    - Đối chiếu một lần lúc deploy: `docker compose run --rm --entrypoint mlflow mlflow server --help` phải có `--serve-artifacts`, `--artifacts-destination`, `--workers`. (Biến `MLFLOW_BACKEND_STORE_URI` không hiện trong help 3.18 nhưng vẫn hoạt động; URI phải là `postgresql+psycopg2://`.)
    - RAM lúc rảnh ~550MiB (2 workers). Nếu `docker stats` báo >1GiB hoặc container bị OOM-kill: kiểm tra `MLFLOW_SERVER_ENABLE_JOB_EXECUTION=false` còn trong compose (bật lại sẽ thêm ~1.5GiB do job runner).
+
+## Trace chatbot
+
+Bật: thêm vào `.env` của RAG (không phải `.env` ở thư mục này) rồi build lại service `rag`:
+
+```
+RAG_CHAT_TRACE=true
+MLFLOW_TRACKING_URI=https://mlflow.nhathuocso.site
+MLFLOW_TRACKING_USERNAME=<tên-user htpasswd>
+MLFLOW_TRACKING_PASSWORD=<mật khẩu>
+```
+
+Tắt: `RAG_CHAT_TRACE=false`.
+
+Dữ liệu:
+- Được che: kết quả công cụ hồ sơ khách; số điện thoại và email; ở lượt đang xem hồ sơ khách thì cả câu trả lời, tham số và kết quả mọi công cụ.
+- Không ghi: prompt gửi model, lịch sử chat, người hỏi.
+- **Không che được:** tên khách hay bệnh sử gõ tay vào câu hỏi; câu trả lời ở lượt không còn đính khách nhưng nhắc lại từ lịch sử chat.
+
+Ai có tài khoản MLflow đều đọc được các trace này.
+
+Giữ 30 ngày. Cron hằng ngày (`crontab -e`, sau khi chép `delete-old-chat-traces.py` lên `~/pharmacy/mlflow/`):
+
+```
+30 3 * * * cd ~/pharmacy/mlflow && docker compose exec -T -e MLFLOW_TRACKING_URI=http://127.0.0.1:5000 mlflow python - < delete-old-chat-traces.py >> ~/pharmacy/mlflow/cleanup.log 2>&1
+```
+
+Địa chỉ `127.0.0.1:*` đã nằm trong `MLFLOW_SERVER_ALLOWED_HOSTS` của compose.
 
 ## Backup
 
