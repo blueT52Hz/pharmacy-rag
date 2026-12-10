@@ -37,7 +37,7 @@ generation:
   model: deepseek/deepseek-v4-flash
   temperature: 0.2
   max_tokens: null
-  max_tool_calls: 4
+  max_tool_calls: 6
   history_max_chars: 12000
   enabled_tools:
     - tim_kien_thuoc
