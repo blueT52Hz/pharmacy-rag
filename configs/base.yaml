@@ -36,6 +36,18 @@ query_rewrite:
   model: null
   prompt_file: query_rewrite.txt
 
+# Semantic router (Jev qua OpenRouter): chan cau khong an toan, tu choi cau ngoai pham vi truoc khi truy xuat.
+router:
+  enabled: false
+  url: https://openrouter.ai/api/alpha/decisions
+  model: typesafe/jev-1.14
+  unsafe_threshold: 0.7
+  in_scope_threshold: 0.3
+  history_turns: 1
+  answer_max_chars: 1000
+  timeout_s: 2.0
+  questions_file: router_questions.yaml
+
 # Sinh cau tra loi qua OpenRouter. max_tokens null = khong gui tham so.
 generation:
   model: deepseek/deepseek-v4-flash
