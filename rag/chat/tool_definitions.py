@@ -7,6 +7,7 @@ PRODUCT_TOOL = "tim_san_pham"
 STOCK_TOOL = "xem_ton_kho"
 INTERACTION_TOOL = "kiem_tra_tuong_tac"
 CUSTOMER_TOOL = "xem_ho_so_khach"
+SUGGEST_TOOL = "de_xuat_thuoc"
 
 COMMAND_TOOL = {
     "tim-thuoc": KNOWLEDGE_TOOL,
@@ -21,6 +22,7 @@ TOOL_LABELS = {
     STOCK_TOOL: "Đang xem tồn kho...",
     INTERACTION_TOOL: "Đang kiểm tra tương tác...",
     CUSTOMER_TOOL: "Đang xem hồ sơ khách...",
+    SUGGEST_TOOL: "Đang tìm thuốc đề xuất...",
 }
 
 
@@ -54,6 +56,7 @@ def build_tools(settings: Settings, context: dict) -> list[dict]:
         _tool(STOCK_TOOL, d, {"product_id": {"type": "string"}}, ["product_id"]),
         _tool(INTERACTION_TOOL, d, {"product_ids": _ID_LIST}, ["product_ids"]),
         _tool(CUSTOMER_TOOL, d, {}, []),
+        _tool(SUGGEST_TOOL, d, {"hoat_chat": _ID_LIST, "tranh_hoat_chat": _ID_LIST}, ["hoat_chat"]),
     ]
     enabled = set(settings.generation.enabled_tools)
     has_customer = bool(context.get("customer"))

@@ -8,7 +8,14 @@ from rag.chat.chat_turn_context import ChatTurnContext
 from rag.chat.openrouter_llm_client import ToolCall
 from rag.retrieval.rag_pipeline import CorpusNotReady, RagPipeline
 from rag.corpus.section_labels import section_label
-from rag.chat.tool_definitions import CUSTOMER_TOOL, INTERACTION_TOOL, KNOWLEDGE_TOOL, PRODUCT_TOOL, STOCK_TOOL
+from rag.chat.tool_definitions import (
+    CUSTOMER_TOOL,
+    INTERACTION_TOOL,
+    KNOWLEDGE_TOOL,
+    PRODUCT_TOOL,
+    STOCK_TOOL,
+    SUGGEST_TOOL,
+)
 
 logger = logging.getLogger("pharmacy-rag.tools")
 
@@ -62,6 +69,12 @@ class ToolExecutor:
                 return self._backend("kiem-tra-tuong-tac", {"productIds": product_ids[:20]}, turn)
             if call.name == CUSTOMER_TOOL:
                 return self._customer_profile(turn)
+            if call.name == SUGGEST_TOOL:
+                names = [name[:100] for name in _id_list(arguments.get("hoat_chat"))[:3]]
+                if not names:
+                    return _failed(_BAD_ARGUMENTS)
+                avoid = [name[:100] for name in _id_list(arguments.get("tranh_hoat_chat") or [])[:10]]
+                return self._backend("de-xuat-thuoc", {"hoatChat": names, "tranhHoatChat": avoid}, turn)
             return _failed("Công cụ không tồn tại")
         except ValueError:  # gồm cả JSON hỏng
             return _failed(_BAD_ARGUMENTS)
