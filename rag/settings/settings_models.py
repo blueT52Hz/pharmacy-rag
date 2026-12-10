@@ -44,6 +44,20 @@ class QueryRewriteSettings:
 
 
 @dataclass(frozen=True)
+class RouterSettings:
+    """Semantic router (Jev qua OpenRouter) đứng trước truy xuất."""
+    enabled: bool
+    url: str
+    model: str
+    unsafe_threshold: float  # xác suất `unsafe` từ mức này trở lên thì chặn
+    in_scope_threshold: float  # xác suất `in_scope` từ mức này trở xuống thì từ chối
+    history_turns: int  # số lượt hỏi đáp gần nhất gửi kèm
+    answer_max_chars: int  # câu trả lời cũ cắt còn chừng này ký tự
+    timeout_s: float
+    questions_file: str
+
+
+@dataclass(frozen=True)
 class GenerationSettings:
     model: str
     temperature: float
@@ -77,6 +91,7 @@ class Settings:
     index: IndexSettings
     retrieval: RetrievalSettings
     query_rewrite: QueryRewriteSettings
+    router: RouterSettings
     generation: GenerationSettings
     prompts: PromptSettings
     evaluation: EvaluationSettings
