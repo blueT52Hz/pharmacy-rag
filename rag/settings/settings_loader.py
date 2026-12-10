@@ -21,7 +21,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 log = logging.getLogger(__name__)
 CONFIG_DIR = PROJECT_ROOT / "configs"
-TOOL_NAMES = ("tim_kien_thuoc", "tim_san_pham", "xem_ton_kho", "kiem_tra_tuong_tac", "xem_ho_so_khach")
+TOOL_NAMES = ("tim_kien_thuoc", "tim_san_pham", "xem_ton_kho", "kiem_tra_tuong_tac", "xem_ho_so_khach", "de_xuat_thuoc")
 EXPERIMENT_GROUPS = ("retrieval", "query_rewrite", "generation", "prompts", "evaluation")
 
 # Env cũ -> (nhóm, khóa, kiểu). ENV_RUNTIME chỉ áp khi production và không có experiment.
