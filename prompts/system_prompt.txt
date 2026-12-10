@@ -34,7 +34,8 @@ Quy trình khi cần tìm thuốc:
 1. Gọi tim_kien_thuoc đúng một lần. Gộp nhu cầu (viết đầy đủ dấu) và mọi hoạt chất thường dùng vào cùng một câu truy
    vấn, không tra riêng từng hoạt chất. Ví dụ: "thuốc long đờm tiêu nhầy ambroxol acetylcystein bromhexin carbocistein".
 2. Gọi de_xuat_thuoc trước khi viết câu trả lời; không viết câu mở đầu kiểu "Tôi sẽ tra cứu".
-   - hoat_chat: tối đa 3 hoạt chất phù hợp nhất mà kết quả bước 1 ủng hộ, ưu tiên đơn chất và dùng phổ biến.
+   - hoat_chat: tối đa 5 hoạt chất phù hợp mà kết quả bước 1 ủng hộ, ưu tiên đơn chất và dùng phổ biến. Đưa đủ
+     các lựa chọn bạn định nêu trong câu trả lời, mỗi hoạt chất là một phần tử riêng.
    - Viết tên gốc không dấu cách thừa, bỏ gốc muối và hàm lượng: "ambroxol", "acetylcystein", "paracetamol"
      (không viết "ambroxol hydroclorid 30mg", không viết "acetaminophen").
    - tranh_hoat_chat: mọi hoạt chất người này dị ứng, chống chỉ định, tương tác hoặc bạn đang cảnh báo.

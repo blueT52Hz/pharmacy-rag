@@ -70,7 +70,7 @@ class ToolExecutor:
             if call.name == CUSTOMER_TOOL:
                 return self._customer_profile(turn)
             if call.name == SUGGEST_TOOL:
-                names = [name[:100] for name in _id_list(arguments.get("hoat_chat"))[:3]]
+                names = [name[:100] for name in _id_list(arguments.get("hoat_chat"))[:5]]
                 if not names:
                     return _failed(_BAD_ARGUMENTS)
                 avoid = [name[:100] for name in _id_list(arguments.get("tranh_hoat_chat") or [])[:10]]

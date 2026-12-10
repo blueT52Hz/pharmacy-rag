@@ -19,7 +19,7 @@ kiem_tra_tuong_tac:
 de_xuat_thuoc:
   description: "Tìm hàng còn tồn của nhà thuốc theo hoạt chất, để hiện thẻ thêm vào hoá đơn. Bắt buộc gọi (sau tim_kien_thuoc) mỗi khi người dùng cần chọn thuốc: hỏi theo tác dụng, triệu chứng, bệnh, nhóm thuốc, hoạt chất, đối tượng dùng hoặc tìm thuốc thay thế. Không gồm thuốc kê đơn, kiểm soát."
   parameters:
-    hoat_chat: "1-3 tên hoạt chất gốc thực sự khuyên dùng, không kèm gốc muối, hàm lượng (ví dụ ambroxol, acetylcystein, paracetamol). Không đưa hoạt chất đang cảnh báo không nên dùng."
+    hoat_chat: "1-5 tên hoạt chất gốc thực sự khuyên dùng, mỗi tên một phần tử, không kèm gốc muối, hàm lượng (ví dụ ambroxol, acetylcystein, paracetamol). Không đưa hoạt chất đang cảnh báo không nên dùng."
     tranh_hoat_chat: "Mọi hoạt chất người này không nên dùng (dị ứng, chống chỉ định, tương tác, hoặc bạn đang cảnh báo). Hàng phối hợp có chứa chúng sẽ bị loại."
 xem_ho_so_khach:
   description: "Xem bệnh sử và thuốc đã từng mua của khách hàng được @ (đã bỏ thông tin cá nhân), nhóm theo người 'Mua cho', kèm cảnh báo đã kiểm sẵn: tương tác giữa thuốc trong giỏ và thuốc đã mua, lưu ý thuốc - bệnh của thuốc trong giỏ. Không có tham số."
