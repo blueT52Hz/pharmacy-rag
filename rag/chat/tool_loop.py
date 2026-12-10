@@ -75,6 +75,7 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
         text = ""
         calls: list[ToolCall] = []
         round_start_ns = time.time_ns()
+        usage_before = len(turn.usage)
         for kind, value in stream_completion(messages, tools, choice, turn.usage, generation):
             if kind == "text":
                 # Chữ của vòng sau tách đoạn với chữ đã hiện ở vòng trước.
@@ -85,7 +86,9 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
                 calls = value
         answered = answered or bool(text)
         if turn.trace:
-            turn.trace.llm_round(text, calls, round_start_ns)
+            # Gọi trước khi nối thêm vào `messages`, nên đây đúng là prompt của vòng này.
+            record = turn.usage[usage_before] if len(turn.usage) > usage_before else None
+            turn.trace.llm_round(messages, tools, choice, generation.model, record, text, calls, round_start_ns)
         if not calls or choice == "none":
             for call in calls:
                 yield from _report_call(turn, call, _TOOL_LIMIT, refused=True)

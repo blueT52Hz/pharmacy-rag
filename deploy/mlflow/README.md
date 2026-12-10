@@ -76,7 +76,8 @@ Tắt: `RAG_CHAT_TRACE=false`.
 
 Dữ liệu:
 - Được che: kết quả công cụ hồ sơ khách; số điện thoại và email; ở lượt đang xem hồ sơ khách thì cả câu trả lời, tham số và kết quả mọi công cụ.
-- Không ghi: prompt gửi model, lịch sử chat, người hỏi.
+- Span `llm` ghi toàn bộ prompt (system prompt, **lịch sử chat**, kết quả công cụ), model và token; lượt đang xem hồ sơ khách thì ẩn cả prompt.
+- Không ghi: người hỏi.
 - **Không che được:** tên khách hay bệnh sử gõ tay vào câu hỏi; câu trả lời ở lượt không còn đính khách nhưng nhắc lại từ lịch sử chat.
 
 Ai có tài khoản MLflow đều đọc được các trace này.
