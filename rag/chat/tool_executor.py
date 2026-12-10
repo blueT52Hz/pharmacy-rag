@@ -118,7 +118,8 @@ class ToolExecutor:
             return ToolOutcome(json.dumps({"ok": False, "error": "Không tìm được kho kiến thức"}, ensure_ascii=False))
         turn.corpus_version = result.corpus_version
         if not result.chunks:
-            return ToolOutcome(_NO_RESULT, no_context=True)
+            # Tắt đánh giá ngữ cảnh thì không từ chối cố định, để LLM trả lời như trước.
+            return ToolOutcome(_NO_RESULT, no_context=self.pipeline.settings.context_grade.enabled)
         passages = [
             f"[{number}] {chunk.title} · {section_label(chunk.section)}\n{chunk.text}"
             for number, chunk in turn.add_sources(result.chunks)

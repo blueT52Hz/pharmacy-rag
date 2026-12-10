@@ -47,8 +47,10 @@ router:
   timeout_s: 2.0
   questions_file: router_questions.yaml
 
-# Danh gia ngu canh: Jev cham moi doan truy xuat (thang 0-4), loai doan duoi min_score. Luon bat.
+# Danh gia ngu canh: Jev cham moi doan truy xuat (thang 0-4), loai doan duoi min_score va tu choi khi khong con doan.
+# Dang tat: corpus con thieu to HDSD (khoang 1% thuoc co), bat len se tu choi nhieu cau thuoc thong dung.
 context_grade:
+  enabled: false
   url: https://openrouter.ai/api/alpha/decisions
   model: typesafe/jev-1.14
   min_score: 2.0

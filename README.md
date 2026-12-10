@@ -78,8 +78,9 @@ Router hỏi Jev (`typesafe/jev-1.14` qua OpenRouter) hai câu có/không trư�
 
 ## Chọn ngữ cảnh (Jev)
 
-Sau khi truy xuất (và chèn đoạn tổng quan), Jev chấm từng đoạn theo thang 0-4 và loại đoạn dưới `context_grade.min_score`. Bước này luôn bật. Không còn đoạn nào và lượt đó chỉ tra kiến thức thì chatbot trả câu từ chối cố định.
+Sau khi truy xuất (và chèn đoạn tổng quan), Jev chấm từng đoạn theo thang 0-4. Có hai công tắc độc lập, mặc định đều tắt; tắt cả hai thì không gọi Jev.
 
+- `context_grade.enabled`: bật thì loại đoạn dưới `context_grade.min_score`; không còn đoạn nào và lượt đó chỉ tra kiến thức thì chatbot trả câu từ chối cố định. Đang tắt vì corpus còn thiếu tờ HDSD.
 - `retrieval.reranker.enabled`: bật thì lấy `candidates` đoạn, xếp theo điểm Jev, giữ `top_n`; tắt thì giữ thứ tự truy xuất.
 - Nội dung thang điểm ở `prompts/context_grade_question.yaml`.
 - Đoạn chấm lỗi được giữ lại; Jev sập thì chatbot dùng kết quả truy xuất, không lọc.
