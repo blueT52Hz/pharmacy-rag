@@ -1,4 +1,7 @@
-sentence-transformers>=3.0
+# Khoá đúng bản model embedding đã dùng: transformers 5.x làm hỏng buffer trong code riêng của model
+# (medical_vietnamese_embedding), và vector dựng ở máy local phải khớp image Docker (parity 0,999).
+sentence-transformers==5.1.0
+transformers==4.56.1
 numpy>=1.26
 # Cùng minor với image qdrant/qdrant:v1.20.x trong docker compose.
 qdrant-client==1.20.0

@@ -8,6 +8,9 @@ class IndexSettings:
     embedding_model: str
     embedding_model_revision: str
     embedding_dim: int
+    trust_remote_code: bool  # model có code riêng trong repo (khóa theo revision)
+    query_prefix: str  # tiền tố câu hỏi mà model yêu cầu, "" nếu không cần
+    passage_prefix: str  # tiền tố đoạn tài liệu, "" nếu không cần
     chunk_size: int
     chunk_overlap_sentences: int
     bm25_k1: float
@@ -78,4 +81,5 @@ class Settings:
     prompts: PromptSettings
     evaluation: EvaluationSettings
     app_env: str
+    index_profile: str | None  # tên profile chỉ mục đang dùng (env INDEX_PROFILE), None = base.yaml
     env_overrides: tuple[str, ...]  # các khóa YAML bị biến môi trường ghi đè
