@@ -1,4 +1,4 @@
-"""Tìm kiến thức: xác định thuốc (id cho trước hoặc nhận diện theo tên) -> hybrid search Qdrant -> chèn tổng quan."""
+"""Tìm kiến thức: xác định thuốc -> hybrid search Qdrant -> chèn tổng quan -> Jev đánh giá ngữ cảnh."""
 import logging
 import time
 from dataclasses import dataclass
@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from qdrant_client import QdrantClient
 
 from rag.corpus.corpus_meta_store import read_meta
-from rag.retrieval.cross_encoder_reranker import CrossEncoderReranker
+from rag.retrieval.context_grader import grade_chunks
 from rag.retrieval.drug_mention_detector import DetectedDrugs, build_drug_filter, detect_drugs
 from rag.retrieval.hybrid_retriever import HybridRetriever, RetrievedChunk
 from rag.retrieval.query_rewriter import rewrite_query
@@ -35,9 +35,6 @@ class RagPipeline:
         self.embedder = embedder
         self.settings = settings
         self.retriever = HybridRetriever(client, embedder, settings.retrieval)
-        reranker = settings.retrieval.reranker
-        # Tạo một lần khi bật; model chỉ được tải ở lần rerank đầu.
-        self.reranker = CrossEncoderReranker(reranker.model) if reranker.enabled else None
         self._meta: dict | None = None
         self._meta_read_at = 0.0
 
@@ -87,19 +84,17 @@ class RagPipeline:
         # Chỉ câu truy vấn tìm kiếm được viết lại; nhận diện thuốc ở trên dùng câu gốc của người dùng.
         query = rewrite_query(question, self.settings, usage)
         found = self._search(query, top_k, build_drug_filter(detected))
-        return RetrievalResult(self._merge_overviews(found, detected), meta["currentVersion"], detected.notes)
+        # Chấm theo câu truy vấn của công cụ, không theo câu đã viết lại; tổng quan cũng bị chấm.
+        chunks = grade_chunks(question, self._merge_overviews(found, detected), self.settings, usage)
+        return RetrievalResult(chunks, meta["currentVersion"], detected.notes)
 
     def _search(self, query: str, top_k: int, drug_filter) -> list[RetrievedChunk]:
-        if self.reranker is None:
-            return self.retriever.search(query, top_k, drug_filter)
-        # Lấy `candidates` ứng viên rồi rerank; số kết quả cuối do top_n quyết định (cắt về candidates),
-        # top_k của request không áp dụng khi reranker bật.
+        # Bật rerank: lấy nhiều ứng viên hơn, số giữ lại do top_n quyết định (top_k của request không áp dụng).
         config = self.settings.retrieval.reranker
-        found = self.retriever.search(query, config.candidates, drug_filter)
-        return self.reranker.rerank(query, found, min(config.top_n, config.candidates))
+        return self.retriever.search(query, config.candidates if config.enabled else top_k, drug_filter)
 
     def _merge_overviews(self, found: list[RetrievedChunk], detected: DetectedDrugs) -> list[RetrievedChunk]:
-        """Tổng quan của thuốc được hỏi luôn đứng đầu, để AI thấy dòng "Chưa có dữ liệu trong corpus"."""
+        """Chèn tổng quan của thuốc được hỏi lên đầu (bước đánh giá ngữ cảnh sau đó vẫn có thể loại hay xếp lại)."""
         if not self.settings.retrieval.prepend_overview:
             return list(found)
         overviews = self.retriever.overview_chunks([drug["drug_id"] for drug in detected.drugs])

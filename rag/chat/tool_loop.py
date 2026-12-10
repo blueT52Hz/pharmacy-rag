@@ -14,6 +14,8 @@ _EMPTY_ANSWER = "Tôi chưa soạn được câu trả lời, vui lòng hỏi l�
 # Model hay tra kiến thức nhiều lần cho từng hoạt chất và ăn hết lượt, không còn lượt cho de_xuat_thuoc.
 _MAX_KNOWLEDGE_CALLS = 2
 _KNOWLEDGE_LIMIT = "Đã hết lượt tra kiến thức cho câu hỏi này. Dùng kết quả đã có và làm bước tiếp theo."
+# Phải chứa đúng cụm `evaluation.metrics.REFUSAL_PHRASE` để eval nhận ra câu từ chối.
+_NO_DATA_REPLY = "Không tìm thấy thông tin này trong dữ liệu của kho kiến thức nhà thuốc."
 
 
 def _split_calls(calls: list[ToolCall], knowledge_used: int) -> tuple[list[ToolCall], list[ToolCall]]:
@@ -53,6 +55,7 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
     calls_used = 0
     knowledge_used = 0
     answered = False
+    used_other_tool = False
     while True:
         if calls_used >= generation.max_tool_calls:
             choice = "none"  # hết lượt công cụ: model phải trả lời
@@ -73,15 +76,22 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
         allowed, refused = _split_calls(calls, knowledge_used)
         allowed = allowed[: generation.max_tool_calls - calls_used]
         messages.append(_assistant_message(text, allowed + refused))
+        outcomes = []
         for call in allowed:
+            used_other_tool = used_other_tool or call.name != KNOWLEDGE_TOOL
             yield "tool-start", {"callId": call.id, "name": call.name, "label": TOOL_LABELS.get(call.name, "Đang xử lý...")}
             outcome = executor.run(call, turn)
+            outcomes.append(outcome)
             if outcome.event is not None:
                 yield "tool-result", {"callId": call.id, "name": call.name, **outcome.event}
             if outcome.sources_changed:
                 sources = [to_source(chunk, turn.corpus_version) for chunk in turn.sources]
                 yield "sources", {"sources": sources}
             messages.append({"role": "tool", "tool_call_id": call.id, "content": outcome.content})
+        # Lượt chỉ tra kiến thức và không có đoạn nào đạt: từ chối, không gọi LLM thêm.
+        if not used_other_tool and not turn.sources and outcomes and all(o.no_context for o in outcomes):
+            yield "delta", {"text": ("\n\n" if answered else "") + _NO_DATA_REPLY}
+            return
         for call in refused:
             messages.append({"role": "tool", "tool_call_id": call.id, "content": _KNOWLEDGE_LIMIT})
         # Vòng chỉ toàn lời gọi bị từ chối vẫn tính một lượt, để vòng lặp luôn dừng.

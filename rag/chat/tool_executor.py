@@ -28,6 +28,7 @@ class ToolOutcome:
     content: str  # nội dung message `tool` gửi lại model
     event: dict | None = None  # dữ liệu sự kiện `tool-result` (thiếu callId, name)
     sources_changed: bool = False
+    no_context: bool = False  # tra kiến thức chạy được nhưng không có đoạn nào đạt
 
 
 def _text(value) -> str:
@@ -117,7 +118,7 @@ class ToolExecutor:
             return ToolOutcome(json.dumps({"ok": False, "error": "Không tìm được kho kiến thức"}, ensure_ascii=False))
         turn.corpus_version = result.corpus_version
         if not result.chunks:
-            return ToolOutcome(_NO_RESULT)
+            return ToolOutcome(_NO_RESULT, no_context=True)
         passages = [
             f"[{number}] {chunk.title} · {section_label(chunk.section)}\n{chunk.text}"
             for number, chunk in turn.add_sources(result.chunks)

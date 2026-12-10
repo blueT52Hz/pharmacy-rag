@@ -12,7 +12,7 @@ import yaml
 from dotenv import load_dotenv
 
 from rag.settings.settings_models import (
-    EvaluationSettings, GenerationSettings, IndexSettings, PromptSettings,
+    ContextGradeSettings, EvaluationSettings, GenerationSettings, IndexSettings, PromptSettings,
     QueryRewriteSettings, RetrievalSettings, RouterSettings, Settings,
 )
 
@@ -22,7 +22,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 log = logging.getLogger(__name__)
 CONFIG_DIR = PROJECT_ROOT / "configs"
 TOOL_NAMES = ("tim_kien_thuoc", "tim_san_pham", "xem_ton_kho", "kiem_tra_tuong_tac", "xem_ho_so_khach", "de_xuat_thuoc")
-EXPERIMENT_GROUPS = ("retrieval", "query_rewrite", "router", "generation", "prompts", "evaluation")
+EXPERIMENT_GROUPS = ("retrieval", "query_rewrite", "router", "context_grade", "generation", "prompts", "evaluation")
 
 # Env cũ -> (nhóm, khóa, kiểu). ENV_RUNTIME chỉ áp khi production và không có experiment.
 ENV_RUNTIME = {
@@ -135,7 +135,9 @@ def _apply_env(raw: dict, table: dict) -> list[str]:
     return applied
 
 
-ROOT_KEYS = frozenset({"index", "retrieval", "query_rewrite", "router", "generation", "prompts", "evaluation"})
+ROOT_KEYS = frozenset(
+    {"index", "retrieval", "query_rewrite", "router", "context_grade", "generation", "prompts", "evaluation"}
+)
 
 
 def _read_index_profile(name: str) -> dict:
@@ -184,6 +186,7 @@ def load_settings(experiment: Path | dict | None = None, app_env: str | None = N
         retrieval=_build(RetrievalSettings, raw.get("retrieval"), "retrieval"),
         query_rewrite=_build(QueryRewriteSettings, raw.get("query_rewrite"), "query_rewrite"),
         router=_build(RouterSettings, raw.get("router"), "router"),
+        context_grade=_build(ContextGradeSettings, raw.get("context_grade"), "context_grade"),
         generation=_build(GenerationSettings, raw.get("generation"), "generation"),
         prompts=_build(PromptSettings, raw.get("prompts"), "prompts"),
         evaluation=_build(EvaluationSettings, raw.get("evaluation"), "evaluation"),

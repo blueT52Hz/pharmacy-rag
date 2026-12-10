@@ -18,7 +18,6 @@ retrieval:
   prepend_overview: true
   reranker:
     enabled: false
-    model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
     candidates: 20
     top_n: 6
 
