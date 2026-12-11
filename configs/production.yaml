@@ -1,1 +1,5 @@
-# Ghi de so voi base.yaml khi APP_ENV=production (mac dinh). Hien de trong.
+# Ghi de so voi base.yaml khi APP_ENV=production (mac dinh).
+
+# PHA-115: bat semantic router (Jev). Quay lui: doi thanh false hoac xoa nhom nay.
+router:
+  enabled: true
