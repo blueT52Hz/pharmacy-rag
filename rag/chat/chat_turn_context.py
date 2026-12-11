@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from rag.retrieval.context_grade_record import GradeRecord
 from rag.retrieval.hybrid_retriever import RetrievedChunk
 from rag.chat.usage_record import UsageRecord
 
@@ -20,6 +21,7 @@ class ChatTurnContext:
     ticket: str | None
     top_k: int
     usage: list[UsageRecord] = field(default_factory=list)
+    grade_log: list[GradeRecord] = field(default_factory=list)  # mỗi lần chấm ngữ cảnh một bản ghi, cho trace
     sources: list[RetrievedChunk] = field(default_factory=list)  # cộng dồn, số [n] = vị trí + 1
     corpus_version: str | None = None
     drug_ids: dict[str, str] = field(default_factory=dict)  # productId -> drug_id của corpus
