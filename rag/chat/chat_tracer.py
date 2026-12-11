@@ -8,12 +8,18 @@ import os
 import re
 import threading
 import time
+from typing import TYPE_CHECKING
 
 from rag.chat.openrouter_llm_client import ToolCall
 from rag.chat.sse_payloads import DEBUG_MAX_CHARS
 from rag.chat.tool_definitions import CUSTOMER_TOOL
 from rag.chat.usage_record import UsageRecord
 from rag.config import MLFLOW_TRACKING_URI, RAG_CHAT_TRACE
+from rag.retrieval.context_grade_record import GradeRecord
+from rag.settings.settings_models import RouterSettings
+
+if TYPE_CHECKING:  # chỉ dùng cho chú thích kiểu
+    from rag.chat.semantic_router import RouteDecision
 
 logger = logging.getLogger("pharmacy-rag.trace")
 
@@ -39,6 +45,26 @@ def _mask(value):
     if isinstance(value, list):
         return [_mask(item) for item in value]
     return value
+
+
+def _model_attributes(model: str, usage: UsageRecord | None) -> dict:
+    """Hai khoá chuẩn của MLflow để giao diện hiện model và cộng token cho cả trace."""
+    attributes = {"mlflow.llm.model": model}
+    if usage:
+        attributes["mlflow.chat.tokenUsage"] = {
+            "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens,
+            "total_tokens": usage.input_tokens + usage.output_tokens,
+        }
+    return attributes
+
+
+def _jev_attributes(model: str, usage: UsageRecord | None) -> dict:
+    """Span router và chấm ngữ cảnh ghi thêm chi phí OpenRouter trả về."""
+    attributes = _model_attributes(model, usage)
+    if usage and usage.cost_usd is not None:
+        attributes["costUsd"] = usage.cost_usd
+    return attributes
 
 
 def _connect() -> None:
@@ -84,16 +110,65 @@ class TurnTrace:
     def _model_text(self, text: str) -> str:
         return _HIDDEN if self._hide_answer and text else _mask(text)
 
+    def _start_child(
+        self, name: str, span_type: str, inputs: dict, start_ns: int, attributes: dict | None = None, parent=None
+    ):
+        """Mở span con (mặc định của span gốc); nơi gọi tự `end`."""
+        import mlflow
+
+        return mlflow.start_span_no_context(
+            name, span_type=span_type, parent_span=parent or self._root, inputs=inputs, start_time_ns=start_ns,
+            attributes=attributes,
+        )
+
     def _child(
         self, name: str, span_type: str, inputs: dict, outputs: dict, start_ns: int, attributes: dict | None = None
     ) -> None:
-        import mlflow
+        self._start_child(name, span_type, inputs, start_ns, attributes).end(outputs=outputs)
 
-        span = mlflow.start_span_no_context(
-            name, span_type=span_type, parent_span=self._root, inputs=inputs, start_time_ns=start_ns,
-            attributes=attributes,
-        )
-        span.end(outputs=outputs)
+    def router(
+        self, question: str, decision: "RouteDecision", config: RouterSettings, usage: UsageRecord | None,
+        start_ns: int,
+    ) -> None:
+        """Quyết định của semantic router. Không ghi `state` gửi Jev, vì trong đó có câu trả lời cũ."""
+        try:
+            outputs = {
+                "decision": decision.verdict,
+                "unsafe": decision.unsafe,
+                "inScope": decision.in_scope,
+                "unsafeThreshold": config.unsafe_threshold,
+                "inScopeThreshold": config.in_scope_threshold,
+                "error": decision.error,
+            }
+            attributes = _jev_attributes(config.model, usage)
+            self._child("router", "GUARDRAIL", {"question": _mask(question)}, outputs, start_ns, attributes)
+        except Exception:
+            logger.warning("Không ghi được span router", exc_info=True)
+
+    def _context_grade(self, record: GradeRecord, parent) -> None:
+        """Điểm từng đoạn của một lần chấm. Lượt có hồ sơ khách ẩn nguồn và mục, vì chúng có thể lộ bệnh sử."""
+        try:
+            passages = [
+                {
+                    "source": _HIDDEN if self._hide_answer else _mask(passage.source),
+                    "section": _HIDDEN if self._hide_answer else _mask(passage.section),
+                    "score": passage.score,
+                    "confidence": passage.confidence,
+                    "kept": passage.kept,
+                }
+                for passage in record.passages
+            ]
+            outputs = {
+                "minScore": record.min_score,
+                "rerank": record.rerank,
+                "errors": record.errors,
+                "passages": passages,
+            }
+            attributes = _jev_attributes(record.model, record.usage)
+            span = self._start_child("context_grade", "RERANKER", {}, record.start_ns, attributes, parent)
+            span.end(outputs=outputs, end_time_ns=record.end_ns)  # thời điểm chấm xong, không phải lúc ghi
+        except Exception:
+            logger.warning("Không ghi được span chấm ngữ cảnh", exc_info=True)
 
     def llm_round(
         self, messages: list[dict], tools: list[dict], tool_choice: str | dict, model: str,
@@ -113,24 +188,22 @@ class TurnTrace:
                 "text": self._model_text(text),
                 "tool_calls": [{"name": c.name, "arguments": self._model_text(c.arguments)} for c in calls],
             }
-            # Hai khoá chuẩn của MLflow để giao diện hiện model và cộng token cho cả trace.
-            attributes = {"mlflow.llm.model": model}
-            if usage:
-                attributes["mlflow.chat.tokenUsage"] = {
-                    "input_tokens": usage.input_tokens,
-                    "output_tokens": usage.output_tokens,
-                    "total_tokens": usage.input_tokens + usage.output_tokens,
-                }
-            self._child("llm", "LLM", inputs, outputs, start_ns, attributes)
+            self._child("llm", "LLM", inputs, outputs, start_ns, _model_attributes(model, usage))
         except Exception:
             logger.warning("Không ghi được span LLM", exc_info=True)
 
-    def tool_call(self, call: ToolCall, result: str, refused: bool, start_ns: int) -> None:
+    def tool_call(
+        self, call: ToolCall, result: str, refused: bool, start_ns: int, grades: list[GradeRecord] | None = None
+    ) -> None:
+        """Span công cụ; các lần chấm ngữ cảnh diễn ra trong lời gọi này nằm bên trong nó."""
         try:
             # Lượt có hồ sơ: đoạn tra được cũng do bệnh sử quyết định (ví dụ "thận trọng khi suy thận").
             result = _HIDDEN if self._hide_answer or call.name == CUSTOMER_TOOL else _mask(result)
             inputs = {"arguments": self._model_text(call.arguments)}
-            self._child(call.name, "TOOL", inputs, {"result": result, "refused": refused}, start_ns)
+            span = self._start_child(call.name, "TOOL", inputs, start_ns)
+            for record in grades or []:
+                self._context_grade(record, span)
+            span.end(outputs={"result": result, "refused": refused})
         except Exception:
             logger.warning("Không ghi được span công cụ", exc_info=True)
 

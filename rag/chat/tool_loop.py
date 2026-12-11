@@ -10,6 +10,7 @@ from rag.settings.settings_models import Settings
 from rag.chat.sse_payloads import to_source, to_tool_debug
 from rag.chat.tool_definitions import KNOWLEDGE_TOOL, TOOL_LABELS, build_tool_choice, build_tools
 from rag.chat.tool_executor import ToolExecutor
+from rag.retrieval.context_grade_record import GradeRecord
 
 _EMPTY_ANSWER = "Tôi chưa soạn được câu trả lời, vui lòng hỏi lại."
 # Model hay tra kiến thức nhiều lần cho từng hoạt chất và ăn hết lượt, không còn lượt cho de_xuat_thuoc.
@@ -47,17 +48,23 @@ def _assistant_message(text: str, calls: list[ToolCall]) -> dict:
 
 
 def _report_call(
-    turn: ChatTurnContext, call: ToolCall, result: str, refused: bool = False, start_ns: int | None = None
+    turn: ChatTurnContext, call: ToolCall, result: str, refused: bool = False, start_ns: int | None = None,
+    grades: list[GradeRecord] | None = None,
 ) -> Iterator[tuple[str, dict]]:
     """Báo một lời gọi công cụ cho trace MLflow và cho khối Debug (chỉ phát sự kiện khi `turn.debug`)."""
     if turn.trace:
-        turn.trace.tool_call(call, result, refused, start_ns or time.time_ns())
+        turn.trace.tool_call(call, result, refused, start_ns or time.time_ns(), grades)
     if turn.debug:
         yield "tool-debug", to_tool_debug(call, result, refused)
 
 
 def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Settings) -> Iterator[tuple[str, dict]]:
+    router_start_ns = time.time_ns()
+    router_usage_before = len(turn.usage)
     decision = route_question(turn, settings)
+    if turn.trace and settings.router.enabled:  # ghi trước nhánh trả lời sẵn, để câu bị chặn vẫn có span
+        record = turn.usage[router_usage_before] if len(turn.usage) > router_usage_before else None
+        turn.trace.router(turn.question, decision, settings.router, record, router_start_ns)
     if decision.reply:  # bị chặn hoặc ngoài phạm vi: dừng trước khi truy xuất và gọi LLM
         yield "delta", {"text": decision.reply}
         return
@@ -103,9 +110,12 @@ def run_tool_loop(turn: ChatTurnContext, executor: ToolExecutor, settings: Setti
             used_other_tool = used_other_tool or call.name != KNOWLEDGE_TOOL
             yield "tool-start", {"callId": call.id, "name": call.name, "label": TOOL_LABELS.get(call.name, "Đang xử lý...")}
             call_start_ns = time.time_ns()
+            graded_before = len(turn.grade_log)
             outcome = executor.run(call, turn)
             outcomes.append(outcome)
-            yield from _report_call(turn, call, outcome.content, start_ns=call_start_ns)
+            yield from _report_call(
+                turn, call, outcome.content, start_ns=call_start_ns, grades=turn.grade_log[graded_before:]
+            )
             if outcome.event is not None:
                 yield "tool-result", {"callId": call.id, "name": call.name, **outcome.event}
             if outcome.sources_changed:
