@@ -1,0 +1,2 @@
+# Chỉ dùng để vẽ biểu đồ cho báo cáo, chatbot không cần.
+matplotlib>=3.8
