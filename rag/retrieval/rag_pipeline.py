@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from qdrant_client import QdrantClient
 
 from rag.corpus.corpus_meta_store import read_meta
+from rag.retrieval.context_grade_record import GradeRecord
 from rag.retrieval.context_grader import grade_chunks
 from rag.retrieval.drug_mention_detector import DetectedDrugs, build_drug_filter, detect_drugs
 from rag.retrieval.hybrid_retriever import HybridRetriever, RetrievedChunk
@@ -69,7 +70,12 @@ class RagPipeline:
         return DetectedDrugs(drugs=drugs, ddinter_ids=ddinter_ids)
 
     def knowledge_search(
-        self, question: str, drug_ids: list[str], top_k: int, usage: list[UsageRecord]
+        self,
+        question: str,
+        drug_ids: list[str],
+        top_k: int,
+        usage: list[UsageRecord],
+        grade_log: list[GradeRecord] | None = None,
     ) -> RetrievalResult:
         meta = self.meta()
         if meta is None:
@@ -85,7 +91,7 @@ class RagPipeline:
         query = rewrite_query(question, self.settings, usage)
         found = self._search(query, top_k, build_drug_filter(detected))
         # Chấm theo câu truy vấn của công cụ, không theo câu đã viết lại; tổng quan cũng bị chấm.
-        chunks = grade_chunks(question, self._merge_overviews(found, detected), self.settings, usage)
+        chunks = grade_chunks(question, self._merge_overviews(found, detected), self.settings, usage, grade_log)
         return RetrievalResult(chunks, meta["currentVersion"], detected.notes)
 
     def _search(self, query: str, top_k: int, drug_filter) -> list[RetrievedChunk]:

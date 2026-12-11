@@ -110,7 +110,7 @@ class ToolExecutor:
         drug_ids = turn.drug_ids_of(_id_list(arguments.get("product_ids") or []))
         # Không phát `tool-result`: kết quả của công cụ này đến FE qua sự kiện `sources`.
         try:
-            result = self.pipeline.knowledge_search(query, drug_ids, turn.top_k, turn.usage)
+            result = self.pipeline.knowledge_search(query, drug_ids, turn.top_k, turn.usage, turn.grade_log)
         except CorpusNotReady:
             return ToolOutcome(json.dumps({"ok": False, "error": "Kho kiến thức chưa sẵn sàng"}, ensure_ascii=False))
         except Exception:  # Qdrant hay model embedding lỗi: câu trả lời vẫn tiếp tục

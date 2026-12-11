@@ -8,6 +8,7 @@ import httpx
 from rag.chat.usage_record import UsageRecord
 from rag.config import OPENROUTER_API_KEY
 from rag.corpus.section_labels import section_label
+from rag.retrieval.context_grade_record import GradedPassage, GradeRecord
 from rag.retrieval.hybrid_retriever import RetrievedChunk
 from rag.settings.prompt_files import load_yaml
 from rag.settings.settings_models import ContextGradeSettings, RerankerSettings, Settings
@@ -117,8 +118,28 @@ def _select(
     return [chunk for _, chunk, _ in kept]
 
 
+def _passages(
+    chunks: list[RetrievedChunk], grades: list[Grade], selected: list[RetrievedChunk]
+) -> list[GradedPassage]:
+    kept = {id(chunk) for chunk in selected}
+    return [
+        GradedPassage(
+            source=chunk.title,
+            section=section_label(chunk.section),
+            score=None if grade is None else grade[0],
+            confidence=None if grade is None else grade[1],
+            kept=id(chunk) in kept,
+        )
+        for chunk, grade in zip(chunks, grades)
+    ]
+
+
 def grade_chunks(
-    query: str, chunks: list[RetrievedChunk], settings: Settings, usage: list[UsageRecord]
+    query: str,
+    chunks: list[RetrievedChunk],
+    settings: Settings,
+    usage: list[UsageRecord],
+    grade_log: list[GradeRecord] | None = None,
 ) -> list[RetrievedChunk]:
     """Lọc theo ngưỡng và/hoặc xếp lại theo điểm Jev (giữ nguyên đối tượng, `score` vẫn là điểm RRF).
 
@@ -126,12 +147,32 @@ def grade_chunks(
     """
     config = settings.context_grade
     reranker = settings.retrieval.reranker
-    if not chunks or not (config.enabled or reranker.enabled):
+    if not (config.enabled or reranker.enabled):
         return list(chunks)
     started = time.perf_counter()
-    grades, records = _grade_all(query, chunks, settings)
+    start_ns = time.time_ns()
+    # Không có đoạn nào thì không gọi Jev, nhưng vẫn ghi bản ghi rỗng để trace cho thấy lý do.
+    grades, records = _grade_all(query, chunks, settings) if chunks else ([], [])
+    usage_before = len(usage)
     _record_usage(usage, config.model, records)
-    selected = _select(chunks, grades, config.min_score if config.enabled else None, reranker)
+    min_score = config.min_score if config.enabled else None
+    selected = _select(chunks, grades, min_score, reranker)
+    if grade_log is not None:
+        try:
+            grade_log.append(
+                GradeRecord(
+                    model=config.model,
+                    min_score=min_score,
+                    rerank=reranker.enabled,
+                    errors=grades.count(None),
+                    passages=_passages(chunks, grades, selected),
+                    usage=usage[usage_before] if len(usage) > usage_before else None,
+                    start_ns=start_ns,
+                    end_ns=time.time_ns(),
+                )
+            )
+        except Exception:  # bản ghi cho trace hỏng không được làm hỏng kết quả
+            logger.warning("Không ghi được kết quả chấm ngữ cảnh", exc_info=True)
     logger.info(
         "graded=%d kept=%d errors=%d scores=%s ms=%.0f",
         len(chunks),

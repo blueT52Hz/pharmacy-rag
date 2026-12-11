@@ -77,6 +77,7 @@ Tắt: `RAG_CHAT_TRACE=false`.
 Dữ liệu:
 - Được che: kết quả công cụ hồ sơ khách; số điện thoại và email; ở lượt đang xem hồ sơ khách thì cả câu trả lời, tham số và kết quả mọi công cụ.
 - Span `llm` ghi toàn bộ prompt (system prompt, **lịch sử chat**, kết quả công cụ), model và token; lượt đang xem hồ sơ khách thì ẩn cả prompt.
+- Khi bật Jev: span `router` (quyết định, xác suất, ngưỡng) và `context_grade` (điểm từng đoạn, giữ hay loại), kèm model, token, chi phí; lượt đang xem hồ sơ khách ẩn nguồn và mục của đoạn.
 - Không ghi: người hỏi.
 - **Không che được:** tên khách hay bệnh sử gõ tay vào câu hỏi; câu trả lời ở lượt không còn đính khách nhưng nhắc lại từ lịch sử chat.
 
