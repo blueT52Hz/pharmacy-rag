@@ -25,12 +25,17 @@ MUTED_TEXT_COLOR = "#52514e"
 
 # Tên trong file kết quả -> tên hiện trên biểu đồ.
 LABELS = {
-    "current": "Đang dùng (800 ký tự)",
-    "section-400": "Theo mục, 400",
-    "section-800": "Theo mục, 800",
-    "section-1200": "Theo mục, 1200",
+    "current": "Gom câu 800 ký tự, có tiêu đề (đang dùng)",
+    "section-400": "Theo mục 400 ký tự",
+    "section-800": "Theo mục 800 ký tự",
+    "section-1200": "Theo mục 1200 ký tự",
     "semantic": "Theo ý nghĩa",
-    "current+no-header": "Đang dùng, bỏ tiêu đề",
+    "current+no-header": "Gom câu 800 ký tự, bỏ tiêu đề",
+    "current-400": "Gom câu 400 ký tự",
+    "current-600": "Gom câu 600 ký tự",
+    "current-1200": "Gom câu 1200 ký tự",
+    "current-overlap-0": "Gom câu 800 ký tự, lặp 0 câu",
+    "current-overlap-2": "Gom câu 800 ký tự, lặp 2 câu",
 }
 
 
@@ -103,6 +108,24 @@ def main():
     # Vòng 2 so với cách gốc, mà cách gốc đã chạy ở vòng 1.
     header_test = [find_result(round_1, "current"), find_result(round_2, "current+no-header")]
     draw_chart(header_test, "Vòng 2: dòng tiêu đề đầu đoạn", "round2.png")
+
+    # Vòng 3 và 4 chỉ đổi một thứ của cách gom câu. Độ dài 800 và lặp 1 câu là cách gốc ở vòng 1.
+    round_3 = read_results("round3-select.json")
+    length_test = [
+        find_result(round_3, "current-400"),
+        find_result(round_3, "current-600"),
+        find_result(round_1, "current"),
+        find_result(round_3, "current-1200"),
+    ]
+    draw_chart(length_test, "Vòng 3: độ dài đoạn của cách gom câu", "round3.png")
+
+    round_4 = read_results("round4-select.json")
+    overlap_test = [
+        find_result(round_4, "current-overlap-0"),
+        find_result(round_1, "current"),
+        find_result(round_4, "current-overlap-2"),
+    ]
+    draw_chart(overlap_test, "Vòng 4: số câu lặp của cách gom câu", "round4.png")
 
     draw_chart(holdout, "Kiểm tra cuối trên các câu cất riêng", "holdout.png")
 

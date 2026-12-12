@@ -12,6 +12,12 @@ Ví dụ, từ thư mục pharmacy-rag:
 
     # Kiểm tra cuối, chỉ vài cách, trên các câu cất riêng
     .venv\\Scripts\\python.exe -m experiments.chunking.run_comparison --round 1 --split holdout --only current,section-800
+
+    # Vòng 3: các độ dài khác của cách gom câu (400, 600, 1200)
+    .venv\\Scripts\\python.exe -m experiments.chunking.run_comparison --round 3
+
+    # Tìm khi đã lọc theo thuốc (kết quả vào file round1-select-drug-filter.json)
+    .venv\\Scripts\\python.exe -m experiments.chunking.run_comparison --round 1 --drug-filter --only current,section-800
 """
 import argparse
 import dataclasses
@@ -35,6 +41,22 @@ ROUND_1_VARIANTS = [
 ]
 
 
+# Vòng 3: chỉ đổi độ dài đoạn của cách gom câu, số câu lặp giữ nguyên (1 câu).
+# Độ dài 800 chính là cách "current" của vòng 1 nên không chạy lại.
+ROUND_3_VARIANTS = [
+    Variant(name="current-400", strategy="current", size=400),
+    Variant(name="current-600", strategy="current", size=600),
+    Variant(name="current-1200", strategy="current", size=1200),
+]
+
+
+# Vòng 4: chỉ đổi số câu lặp của cách gom câu 800 ký tự (đang dùng là 1 câu).
+ROUND_4_VARIANTS = [
+    Variant(name="current-overlap-0", strategy="current", overlap=0),
+    Variant(name="current-overlap-2", strategy="current", overlap=2),
+]
+
+
 def find_variant(name):
     for variant in ROUND_1_VARIANTS:
         if variant.name == name:
@@ -54,6 +76,10 @@ def make_round_2_variants(base):
 def choose_variants(arguments):
     if arguments.round == 1:
         variants = ROUND_1_VARIANTS
+    elif arguments.round == 3:
+        variants = ROUND_3_VARIANTS
+    elif arguments.round == 4:
+        variants = ROUND_4_VARIANTS
     else:
         if arguments.base is None:
             raise ValueError("Vòng 2 cần --base, ví dụ --base section-800")
@@ -104,20 +130,27 @@ def print_result(result):
     if "hit_5000" in result:
         total = result["questions"]
         line += (
-            f"  hit5000={result['hit_5000']}/{total}  hit@6={result['hit_at_6']}/{total}"
-            f"  mrr={result['mrr']}  hit3000={result['hit_3000']}/{total}"
+            f"  hit5000={result['hit_5000']}/{total}  hit3000={result['hit_3000']}/{total}"
+            f"  hit@1={result['hit_at_1']}  hit@3={result['hit_at_3']}"
+            f"  hit@6={result['hit_at_6']}  hit@20={result['hit_at_20']}"
+            f"  mrr={result['mrr']}"
         )
     print(line, flush=True)
 
 
 def read_arguments():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--round", type=int, choices=[1, 2], required=True)
+    parser.add_argument("--round", type=int, choices=[1, 2, 3, 4], required=True)
     parser.add_argument("--split", choices=["select", "holdout"], default="select")
     parser.add_argument("--limit", type=int, help="chỉ nạp N tờ đầu, dùng khi chạy thử")
     parser.add_argument("--no-score", action="store_true", help="không chấm, chỉ cắt và đo thời gian")
     parser.add_argument("--base", help="cách cắt làm nền cho vòng 2")
     parser.add_argument("--only", help="danh sách tên cách cắt, ngăn bằng dấu phẩy")
+    parser.add_argument(
+        "--drug-filter",
+        action="store_true",
+        help="chỉ tìm trong các đoạn của đúng thuốc trong câu hỏi, kết quả lưu file riêng",
+    )
     return parser.parse_args()
 
 
@@ -130,12 +163,13 @@ def main():
 
     # Chạy thử thì không lưu, để không lẫn với kết quả thật.
     is_trial = arguments.limit is not None or arguments.no_score
-    result_path = RESULTS_DIR / f"round{arguments.round}-{arguments.split}.json"
+    file_suffix = "-drug-filter" if arguments.drug_filter else ""
+    result_path = RESULTS_DIR / f"round{arguments.round}-{arguments.split}{file_suffix}.json"
 
     print(f"{len(documents)} tờ, {len(questions)} câu hỏi, {len(variants)} cách cắt")
     start = time.perf_counter()
     for variant in variants:
-        result = evaluate(variant, documents, questions, embedder)
+        result = evaluate(variant, documents, questions, embedder, arguments.drug_filter)
         print_result(result)
         if not is_trial:
             save_result(result_path, result)
