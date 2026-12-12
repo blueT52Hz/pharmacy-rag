@@ -93,6 +93,17 @@ Tiêu đề giúp đưa đoạn đúng vào nhóm đầu nhiều hơn là lên h
 
 Giải thích hợp lý nhất: câu hỏi nhắc tên thuốc, còn đoạn nằm giữa tờ HDSD thường không có tên thuốc. Không có tiêu đề thì đoạn "người suy thận nặng không dùng" không biết là của thuốc nào.
 
+**Kiểm tra bổ sung: ghi tên mục vào tiêu đề của cách theo mục.** Ở vòng 1, cách theo mục tách được tên mục (chỉ định, liều dùng...) nhưng tiêu đề vẫn ghi "Mục: HDSD gốc". Để chắc cách theo mục không thua chỉ vì thiếu thông tin này, đã chạy thêm biến thể ghi đúng tên mục (70 câu, không lọc thuốc).
+
+| Cách | Trong 5000 | Trong 3000 | Hit@1 | Hit@3 | Hit@6 | Hit@20 | MRR |
+|---|---|---|---|---|---|---|---|
+| Gom câu 800, có tiêu đề (đang dùng) | **58/70** | 49 | 27 | 49 | 60 | 68 | 0.575 |
+| Theo mục 800, tiêu đề "HDSD gốc" | 54/70 | 49 | 27 | 45 | 52 | 63 | 0.529 |
+| Theo mục 800, tiêu đề ghi tên mục | 55/70 | 47 | 28 | 43 | 52 | 63 | 0.532 |
+| Theo mục 800, bỏ tiêu đề | 38/70 | 30 | 20 | 25 | 34 | 44 | 0.360 |
+
+Ghi tên mục chỉ hơn 1 câu (55 so với 54) và vẫn kém gom câu 3 câu, nên kết luận vòng 1 giữ nguyên. Cả ba cách đều có cùng loại tiêu đề, nên tiêu đề không phải lý do gom câu thắng. Nguyên nhân hợp lý hơn: cách theo mục ra nhiều đoạn ngắn hơn (6 đoạn đầu chỉ khoảng 3600 ký tự, so với khoảng 4950 của gom câu) nên phủ ít nội dung hơn. Cách theo ý nghĩa chưa thử với tiêu đề khác vì không có tên mục để ghi.
+
 **Bỏ thử nghiệm "giữ trọn bảng và gạch đầu dòng"** (khác thiết kế ban đầu):
 
 - Chỉ 3/100 tờ có dòng bảng nhận ra được (từ 2 dấu `|`), 1 trong số đó là dòng địa chỉ cuối tờ.
@@ -253,6 +264,7 @@ Từ thư mục `pharmacy-rag`, cần file `data/sample-docs.jsonl` và `data/qu
 .venv\Scripts\python.exe -m experiments.chunking.run_comparison --round 4 --split holdout --only current-overlap-2
 .venv\Scripts\python.exe -m experiments.chunking.run_comparison --round 1 --drug-filter --only current,section-800
 .venv\Scripts\python.exe -m experiments.chunking.run_comparison --round 2 --base current --drug-filter --only current+no-header
+.venv\Scripts\python.exe -m experiments.chunking.run_comparison --round 2 --base section-800
 .venv\Scripts\python.exe -m pip install -r experiments\chunking\requirements.txt
 .venv\Scripts\python.exe -m experiments.chunking.render_report_assets
 ```

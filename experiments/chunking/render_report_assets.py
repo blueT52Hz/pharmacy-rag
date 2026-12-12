@@ -100,7 +100,8 @@ def draw_chart(results, title, file_name):
 def main():
     ASSETS_DIR.mkdir(exist_ok=True)
     round_1 = read_results("round1-select.json")
-    round_2 = read_results("round2-select.json")
+    # Vòng 2 gốc gom câu. File round2-select.json giờ là vòng 2 gốc theo mục.
+    round_2 = read_results("round2-select-base-current.json")
     holdout = read_results("round1-holdout.json")
 
     draw_chart(round_1, "Vòng 1: năm cách cắt", "round1.png")
