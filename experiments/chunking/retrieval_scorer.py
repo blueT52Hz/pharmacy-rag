@@ -7,7 +7,7 @@ Tìm thử trên 5 tờ, từ thư mục pharmacy-rag:
 import time
 import warnings
 
-from qdrant_client import QdrantClient
+from qdrant_client import QdrantClient, models
 
 from experiments.chunking.chunking_strategies import Variant, make_chunks
 from experiments.chunking.prepare_sample_docs import load_sample
@@ -25,6 +25,7 @@ SEARCH_LIMIT = 30  # lấy dư để đủ đoạn mà đong đến ngân sách 
 MAIN_BUDGET = 5000  # số đo chính
 SECOND_BUDGET = 3000  # dùng để kiểm kết luận có vững không
 TOP_K = 6
+RANK_CUTOFFS = [1, 3, TOP_K, 20]  # các mốc k của Hit@k
 
 
 # --- Dựng chỉ mục --------------------------------------------------------------
@@ -114,16 +115,32 @@ def take_within_budget(results, budget):
     return taken
 
 
-def score_questions(retriever, questions):
+def make_drug_filter(drug_id):
+    """Chỉ cho tìm trong các đoạn của đúng thuốc đó, giống chatbot thật khi đã nhận ra thuốc."""
+    return models.Filter(
+        must=[models.FieldCondition(key="drug_id", match=models.MatchValue(value=drug_id))]
+    )
+
+
+def score_questions(retriever, questions, use_drug_filter=False):
     hit_main_ids = []
     hit_second = 0
-    hit_top_k = 0
+    # Hit@k: đoạn đúng nằm trong k đoạn đầu. Đếm số câu trúng cho từng k.
+    hits_at = {cutoff: 0 for cutoff in RANK_CUTOFFS}
+    # Hạng của đoạn đúng đầu tiên cho từng câu (None nếu không có trong kết quả).
+    # Lưu lại để sau này thêm metric theo hạng mà không phải chạy lại.
+    ranks = {}
     reciprocal_ranks = 0.0
     top_k_chars = 0
 
     for question in questions:
-        results = retriever.search(question["question"], SEARCH_LIMIT)
+        # Có lọc: thuốc của câu hỏi lấy từ bộ câu hỏi (coi như đã nhận diện đúng).
+        query_filter = None
+        if use_drug_filter:
+            query_filter = make_drug_filter(question["drug_id"])
+        results = retriever.search(question["question"], SEARCH_LIMIT, query_filter)
         rank = find_rank(results, question)
+        ranks[question["id"]] = rank
 
         if find_rank(take_within_budget(results, MAIN_BUDGET), question) is not None:
             hit_main_ids.append(question["id"])
@@ -131,8 +148,9 @@ def score_questions(retriever, questions):
             hit_second += 1
         if rank is not None:
             reciprocal_ranks += 1 / rank
-            if rank <= TOP_K:
-                hit_top_k += 1
+            for cutoff in RANK_CUTOFFS:
+                if rank <= cutoff:
+                    hits_at[cutoff] += 1
         for result in results[:TOP_K]:
             top_k_chars += len(result.text)
 
@@ -141,10 +159,14 @@ def score_questions(retriever, questions):
         "questions": count,
         "hit_5000": len(hit_main_ids),
         "hit_3000": hit_second,
-        "hit_at_6": hit_top_k,
+        "hit_at_1": hits_at[1],
+        "hit_at_3": hits_at[3],
+        "hit_at_6": hits_at[TOP_K],
+        "hit_at_20": hits_at[20],
         "mrr": round(reciprocal_ranks / count, 3),
         "top6_chars": round(top_k_chars / count),
         "hit_ids": hit_main_ids,
+        "ranks": ranks,
     }
 
 
@@ -161,7 +183,7 @@ def count_truncated(chunks, embedder):
     return count
 
 
-def evaluate(variant, documents, questions, embedder):
+def evaluate(variant, documents, questions, embedder, use_drug_filter=False):
     """Cắt, dựng chỉ mục, chấm. questions rỗng thì chỉ đo số đoạn và thời gian."""
     start = time.perf_counter()
     chunks = cut_all_documents(documents, variant, embedder)
@@ -175,7 +197,8 @@ def evaluate(variant, documents, questions, embedder):
         "prep_seconds": round(prep_seconds, 1),
     }
     if questions:
-        result.update(score_questions(retriever, questions))
+        result.update(score_questions(retriever, questions, use_drug_filter))
+        result["drug_filter"] = use_drug_filter
     return result
 
 

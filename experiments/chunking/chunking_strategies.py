@@ -8,12 +8,14 @@ Nhờ vậy khác biệt giữa các cách chỉ nằm ở việc chia khối.
 Xem thử trên một tờ, từ thư mục pharmacy-rag:
     .venv\\Scripts\\python.exe -m experiments.chunking.chunking_strategies
 """
+from contextlib import contextmanager
 from dataclasses import dataclass
 
 import numpy as np
 
 from experiments.chunking.leaflet_section_splitter import split_sections
 from experiments.chunking.prepare_sample_docs import get_body, get_drug_id, load_sample
+from rag.corpus import corpus_chunker
 from rag.corpus.corpus_chunker import _split_sentences, chunk_document
 from rag.retrieval.text_embedder import TextEmbedder
 
@@ -29,6 +31,7 @@ class Variant:
     strategy: str  # "current", "section" hoặc "semantic"
     size: int = 800  # số ký tự tối đa của phần nội dung, không tính dòng tiêu đề
     header: str = "production"  # "production", "none" hoặc "with_section"
+    overlap: int = 1  # số câu lặp giữa hai đoạn liền nhau (chatbot đang dùng 1)
 
 
 @dataclass(frozen=True)
@@ -136,6 +139,21 @@ def cut_by_meaning(document, variant, embedder):
 
 # --- Hàm chính -----------------------------------------------------------------
 
+@contextmanager
+def use_overlap(sentence_count):
+    """Đổi tạm số câu lặp của bộ cắt đoạn chatbot, xong thì trả lại như cũ.
+
+    Bộ cắt đọc hằng số này trong module của nó. Ta chỉ đổi trong lúc chạy thí nghiệm,
+    không sửa code của chatbot.
+    """
+    original = corpus_chunker.CHUNK_OVERLAP_SENTENCES
+    corpus_chunker.CHUNK_OVERLAP_SENTENCES = sentence_count
+    try:
+        yield
+    finally:
+        corpus_chunker.CHUNK_OVERLAP_SENTENCES = original
+
+
 def remove_header(text):
     lines = text.split("\n")
     return "\n".join(lines[1:])
@@ -146,14 +164,15 @@ def make_chunks(document, variant, embedder=None):
     if variant.header == "with_section" and variant.strategy != "section":
         raise ValueError("Chỉ cách cắt theo mục mới biết tên mục")
 
-    if variant.strategy == "current":
-        texts = cut_current(document, variant)
-    elif variant.strategy == "section":
-        texts = cut_by_section(document, variant)
-    elif variant.strategy == "semantic":
-        texts = cut_by_meaning(document, variant, embedder)
-    else:
-        raise ValueError("Không biết cách cắt: " + variant.strategy)
+    with use_overlap(variant.overlap):
+        if variant.strategy == "current":
+            texts = cut_current(document, variant)
+        elif variant.strategy == "section":
+            texts = cut_by_section(document, variant)
+        elif variant.strategy == "semantic":
+            texts = cut_by_meaning(document, variant, embedder)
+        else:
+            raise ValueError("Không biết cách cắt: " + variant.strategy)
 
     chunks = []
     for text in texts:
