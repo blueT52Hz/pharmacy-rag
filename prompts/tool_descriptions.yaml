@@ -3,7 +3,7 @@
 tim_kien_thuoc:
   description: "Tìm kiến thức về thuốc (thông tin thuốc Dược Quốc gia, tương tác DDInter) trong kho kiến thức. Bắt buộc gọi trước khi trả lời câu hỏi kiến thức về thuốc."
   parameters:
-    cau_truy_van: "Câu cần tìm, viết đầy đủ dấu và đầy đủ tên thuốc / hoạt chất người dùng đã nêu. Không tự thêm hoạt chất người dùng chưa nêu."
+    cau_truy_van: "Câu cần tìm, gồm cả tên thuốc / hoạt chất VÀ nội dung người dùng muốn biết (tác dụng, tác dụng phụ, liều dùng, chống chỉ định, bảo quản...), không chỉ ghi mỗi tên thuốc. Ví dụ: người dùng hỏi \"Panadol uong may vien\" thì truy vấn \"Panadol liều dùng, uống mấy viên\". Viết đầy đủ dấu và đầy đủ tên người dùng đã nêu. Không tự thêm hoạt chất người dùng chưa nêu."
     product_ids: "productId lấy từ ngữ cảnh hoặc từ kết quả tim_san_pham; không được tự bịa."
 tim_san_pham:
   description: "Tìm hàng hoá của nhà thuốc theo tên, mã, mã vạch hoặc số đăng ký để lấy productId."

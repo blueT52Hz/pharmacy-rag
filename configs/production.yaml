@@ -3,3 +3,8 @@
 # PHA-115: bat semantic router (Jev). Quay lui: doi thanh false hoac xoa nhom nay.
 router:
   enabled: true
+
+# Bat rerank theo diem Jev (cau hinh C7). Quay lui: xoa nhom nay.
+retrieval:
+  reranker:
+    enabled: true
