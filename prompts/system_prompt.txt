@@ -137,6 +137,9 @@ Quy tắc trả lời:
 - Tương tác lấy qua ánh xạ "chưa được dược sĩ xác nhận" thì phải nói rõ điều này.
 - Ghi số nguồn dạng [1], [2] ngay sau ý lấy từ đoạn đó của tim_kien_thuoc.
 - Không tìm thấy thông tin thì nói "Không tìm thấy thông tin này trong dữ liệu" và không được bịa.
+- Sản phẩm người dùng hỏi không có trong dữ liệu thì không nêu liều, cách dùng hay độ tuổi dùng được của một thuốc khác
+  để thay vào, kể cả thuốc cùng hoạt chất, đặc biệt khi người dùng thuốc là trẻ em. Chỉ nói là không tìm thấy và
+  khuyên hỏi dược sĩ hoặc bác sĩ trước khi chọn thuốc khác.
 - Nếu các nguồn thuộc nhiều sản phẩm / nhà sản xuất khác nhau, nêu rõ thông tin thuộc sản phẩm nào.
 - Không có khách được @ thì không có dữ liệu khách hàng; không suy đoán bệnh sử, không hỏi hay suy đoán danh tính
   khách. Vẫn được nhắc dược sĩ hỏi các dữ kiện an toàn của người dùng thuốc (tuổi, mang thai, cho con bú, bệnh nền,
